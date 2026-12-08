@@ -87,7 +87,7 @@ export const content = {
       { name: "LunoPay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
-      { name: "Landing #1", category: "Landing page", href: "#", art: "gradient" },
+      { name: "DevFest Luxembourg", category: "Event website", href: "https://devfest-luxembourg.vercel.app", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" },
       { name: "Landing #3", category: "Landing page", href: "#", art: "gradient" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
@@ -367,7 +367,15 @@ export const content = {
         resultNote: "Screens from catalog to order, concept redesign",
         cover: "/images/cases/revolut-card/revolut-card-cover.jpg",
       },
-      { name: "Landing #1", href: "", tags: ["b2c"], years: "", result: "", resultNote: "", art: "gradient" },
+      {
+        name: "DevFest Luxembourg",
+        href: "https://devfest-luxembourg.vercel.app",
+        tags: ["b2c"],
+        years: "",
+        result: "Live site",
+        resultNote: "Event website for GDG Luxembourg",
+        cover: "/images/cases/devfest/devfest-cover.jpg",
+      },
       { name: "Landing #2", href: "", tags: ["b2b", "saas"], years: "", result: "", resultNote: "", art: "gradient" },
       { name: "Landing #3", href: "", tags: ["b2b", "ai"], years: "", result: "", resultNote: "", art: "gradient" },
     ] as {

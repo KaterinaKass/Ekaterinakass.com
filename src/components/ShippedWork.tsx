@@ -194,7 +194,8 @@ function List({ card }: { card: { w: number; h: number } }) {
         style={{ paddingInline: pad, scrollPaddingInline: pad }}
       >
         {shipped.items.map((item, i) => (
-          <a key={i} href={item.href} className={`relative block h-full shrink-0 snap-center ${CARD_CLASS}`} style={{ width: card.w, maxHeight: card.h }} draggable={false}>
+          <a key={i} href={item.href}
+              {...(item.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })} className={`relative block h-full shrink-0 snap-center ${CARD_CLASS}`} style={{ width: card.w, maxHeight: card.h }} draggable={false}>
             <CardBody item={item} index={i} />
           </a>
         ))}
@@ -391,6 +392,7 @@ function Scene() {
             <a
               key={i}
               href={item.href}
+              {...(item.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
               ref={(n) => { if (n) cards.current[i] = n; }}
               onClick={(e) => { if (moved.current) e.preventDefault(); }}
               onDragStart={(e) => e.preventDefault()}

@@ -144,7 +144,7 @@ export function WorkPage() {
               return (
                 <li key={p.name} className="work-row">
                   <Row
-                    {...(live ? { href: p.href } : { "aria-disabled": true })}
+                    {...(live ? { href: p.href, ...(p.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" }) } : { "aria-disabled": true })}
                     onPointerEnter={() => show(i)}
                     className={`group relative grid grid-cols-[1fr_44px] items-center gap-x-5 gap-y-3 overflow-hidden border-b border-line py-7 md:grid-cols-[120px_1.7fr_1.15fr_48px] md:py-9 ${
                       live ? "cursor-pointer" : "cursor-default"
