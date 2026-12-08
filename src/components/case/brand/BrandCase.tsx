@@ -258,7 +258,34 @@ export function BrandCase() {
             <Win src={`${IMG}/web-ent-4.jpg`} h={625} alt="Cyberr enterprise: spend control" />
           </div>
           <Win src={`${IMG}/web-ent-3.jpg`} h={925} alt="Cyberr enterprise: HR efficiency" className="mt-4 md:mt-6" />
-          {/* WHY_MORE */}
+
+          <PartLabel>{t.web.parts.why}</PartLabel>
+          <Win src={`${IMG}/web-why-1.jpg`} h={942} alt="Why Cyberr: hero" />
+          <div className="mt-4 grid items-start gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+            <Win src={`${IMG}/web-why-2.jpg`} h={1167} alt="Why Cyberr: AI matching" />
+            <div className="grid gap-4 md:gap-6">
+              <Win src={`${IMG}/web-plus-1.jpg`} h={942} alt="Cyberr+ program" />
+              <Win src={`${IMG}/web-plus-2.jpg`} h={833} alt="Cyberr+ rewards" />
+            </div>
+          </div>
+
+          <PartLabel>{t.web.parts.more}</PartLabel>
+          <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
+            {(
+              [
+                ["hire-1", 942, "How to hire"],
+                ["jobs-1", 886, "Find jobs"],
+                ["experts-1", 942, "Find experts"],
+                ["train-1", 942, "Test & train"],
+                ["experts-2", 913, "Post a job, hire tomorrow"],
+                ["train-2", 717, "Upskill your team"],
+                ["demo-1", 958, "Demo request"],
+                ["404-1", 933, "404 page"],
+              ] as const
+            ).map(([f, h, a]) => (
+              <Win key={f} src={`${IMG}/web-${f}.jpg`} h={h} alt={`Cyberr: ${a}`} />
+            ))}
+          </div>
         </Stage>
       </Section>
 
