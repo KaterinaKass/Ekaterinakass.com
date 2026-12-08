@@ -84,6 +84,7 @@ export const content = {
     items: [
       { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/Tests-Tests.webp" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
+      { name: "LunoPay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Revolut", category: "Mobile app", href: "#", art: "phone" },
       { name: "Landing #1", category: "Landing page", href: "#", art: "gradient" },
@@ -347,6 +348,15 @@ export const content = {
         result: "10 steps",
         resultNote: "From resume to a profile ready for AI matching",
         cover: "/images/cases/cyberr-onboarding/Onb-review.webp",
+      },
+      {
+        name: "Fintech App Design",
+        href: "/work/fintech-app",
+        tags: ["b2c", "mobile"],
+        years: "",
+        result: "1 tap",
+        resultNote: "Deposit, send, earn and swap across currencies",
+        cover: "/images/cases/fintech-app/fintech-app-cover.png",
       },
       { name: "Revolut", href: "", tags: ["b2c", "mobile"], years: "", result: "", resultNote: "", art: "phone" },
       { name: "Landing #1", href: "", tags: ["b2c"], years: "", result: "", resultNote: "", art: "gradient" },

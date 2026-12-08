@@ -74,6 +74,7 @@ export const contentFr: Content = {
     items: [
       { name: "Cyberr", category: "Tests techniques", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/Tests-Tests.webp" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
+      { name: "LunoPay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       { name: "Revolut", category: "Application mobile", href: "#", art: "phone" as const },
       { name: "Landing #1", category: "Landing page", href: "#", art: "gradient" as const },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" as const },
@@ -275,6 +276,15 @@ export const contentFr: Content = {
         result: "10 étapes",
         resultNote: "Du CV à un profil prêt pour le matching IA",
         cover: "/images/cases/cyberr-onboarding/Onb-review.webp",
+      },
+      {
+        name: "Fintech App Design",
+        href: "/work/fintech-app",
+        tags: ["b2c", "mobile"],
+        years: "",
+        result: "1 geste",
+        resultNote: "Dépôt, envoi, épargne et change entre devises",
+        cover: "/images/cases/fintech-app/fintech-app-cover.png",
       },
       { name: "Revolut", href: "", tags: ["b2c", "mobile"], years: "", result: "", resultNote: "", art: "phone" as const },
       { name: "Landing #1", href: "", tags: ["b2c"], years: "", result: "", resultNote: "", art: "gradient" as const },
