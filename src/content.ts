@@ -90,6 +90,7 @@ export const content = {
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" },
       { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
+      { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -385,6 +386,15 @@ export const content = {
         result: "No Figma",
         resultNote: "Built with Lovable + Claude, with a launch video",
         cover: "/images/cases/cyberr-site/cyberr-cover.jpg",
+      },
+      {
+        name: "Cyberr brand",
+        href: "/work/cyberr-brand",
+        tags: ["b2b", "ai"],
+        years: "",
+        result: "4 formats",
+        resultNote: "Pitch deck, sales decks, brochure, business cards",
+        cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg",
       },
     ] as {
       name: string;
