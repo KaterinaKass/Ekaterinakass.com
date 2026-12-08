@@ -18,6 +18,7 @@ type Text = CaseHeader & {
   cta: { label: string; href: string };
   overview: [string, string];
   points: string[];
+  web: { lead: string; text: string; parts: Record<"pricing" | "home" | "enterprise" | "why" | "more", string> };
   pitch: { lead: string; text: string };
   sales: { lead: string; text: string };
   brochure: { lead: string; text: string };
@@ -31,12 +32,13 @@ const EN: Text = {
   title: "Cyberr brand, from pitch to pocket",
   meta: [
     { label: "Type", value: "Brand collateral" },
-    { label: "Scope", value: "Pitch deck, sales decks, brochure, business cards" },
+    { label: "Scope", value: "Website, pitch deck, sales decks, brochure, business cards" },
     { label: "Audience", value: "Investors, enterprise clients, partners" },
     { label: "Look", value: "Deep space, neon pink to blue" },
   ],
   nav: [
     { id: "overview", label: "Overview" },
+    { id: "website", label: "Website" },
     { id: "pitch", label: "Pitch deck" },
     { id: "sales", label: "Sales decks" },
     { id: "brochure", label: "Brochure" },
@@ -49,11 +51,17 @@ const EN: Text = {
     "Everything speaks one language: deep-space backgrounds, neon gradients, bold type and mono tags. A slide, a brochure page and a business card all feel like the same company.",
   ],
   points: [
+    "The first marketing website: pricing, home, enterprise and more.",
     "Investor pitch deck: story from problem to solution, platform, market and team.",
     "Sales decks per service: contracting, permanent recruitment, payrolling.",
     "Client brochure with product pages and pricing.",
     "Business cards for the Paris office, front and back.",
   ],
+  web: {
+    lead: "The first Cyberr website, in the same neon world.",
+    text: "Before Cyberr moved to its calmer blue look, I designed the whole marketing site in this style: pricing, home, enterprise, why Cyberr, jobs, experts, news and contact. Here are the key blocks.",
+    parts: { pricing: "Pricing", home: "Home", enterprise: "Enterprise", why: "Why Cyberr", more: "More pages" },
+  },
   pitch: {
     lead: "A pitch deck that makes the product feel inevitable.",
     text: "Big statements, product in context, one idea per slide. Slides with numbers are shown with illustrative figures and names.",
@@ -89,12 +97,13 @@ const FR: Text = {
   title: "La marque Cyberr, du pitch à la poche",
   meta: [
     { label: "Type", value: "Supports de marque" },
-    { label: "Périmètre", value: "Pitch deck, présentations commerciales, brochure, cartes de visite" },
+    { label: "Périmètre", value: "Site web, pitch deck, présentations commerciales, brochure, cartes de visite" },
     { label: "Public", value: "Investisseurs, clients, partenaires" },
     { label: "Univers", value: "Espace profond, néon rose à bleu" },
   ],
   nav: [
     { id: "overview", label: "Aperçu" },
+    { id: "website", label: "Site web" },
     { id: "pitch", label: "Pitch deck" },
     { id: "sales", label: "Présentations" },
     { id: "brochure", label: "Brochure" },
@@ -107,11 +116,17 @@ const FR: Text = {
     "Tout parle le même langage : fonds d’espace profond, dégradés néon, typographie forte et étiquettes en mono. Une slide, une page de brochure et une carte de visite appartiennent clairement à la même entreprise.",
   ],
   points: [
+    "Le premier site marketing : tarifs, accueil, entreprises et plus.",
     "Pitch deck investisseurs : du problème à la solution, la plateforme, le marché et l’équipe.",
     "Présentations par service : contracting, recrutement permanent, portage.",
     "Brochure client avec pages produit et grille tarifaire.",
     "Cartes de visite pour le bureau de Paris, recto et verso.",
   ],
+  web: {
+    lead: "Le premier site Cyberr, dans le même univers néon.",
+    text: "Avant le passage de Cyberr à un style bleu plus calme, j’ai conçu tout le site marketing dans ce style : tarifs, accueil, entreprises, pourquoi Cyberr, offres, experts, actualités et contact. Voici les blocs clés.",
+    parts: { pricing: "Tarifs", home: "Accueil", enterprise: "Entreprises", why: "Pourquoi Cyberr", more: "Autres pages" },
+  },
   pitch: {
     lead: "Un pitch deck qui rend le produit évident.",
     text: "Des messages forts, le produit en contexte, une idée par slide. Les slides chiffrées sont montrées avec des chiffres et des noms fictifs.",
@@ -147,6 +162,25 @@ function Shot({ src, w, h, alt, className = "" }: { src: string; w: number; h: n
       <Image src={src} width={w} height={h} alt={alt} sizes="(min-width: 1024px) 60vw, 100vw" className="rv-img-inner block h-auto w-full" />
     </figure>
   );
+}
+
+/** Тёмное окно браузера для макетов сайта (это прежняя версия дизайна, поэтому не ссылка). */
+function Win({ src, h, alt, className = "" }: { src: string; h: number; alt: string; className?: string }) {
+  return (
+    <figure className={`rv-img overflow-hidden rounded-[12px] border border-white/10 bg-[#07071c] shadow-[0_30px_60px_-30px_rgba(0,0,0,.7)] md:rounded-[16px] ${className}`}>
+      <div className="flex h-7 items-center gap-1.5 border-b border-white/10 px-3 md:h-9 md:px-4">
+        <span className="size-2 rounded-full bg-white/20" />
+        <span className="size-2 rounded-full bg-white/20" />
+        <span className="size-2 rounded-full bg-white/20" />
+        <span className="mx-auto rounded-md bg-white/8 px-3 py-0.5 text-[10px] text-white/50 md:text-[11px]">cyberr.ai</span>
+      </div>
+      <Image src={src} width={1440} height={h} alt={alt} sizes="(min-width: 1024px) 60vw, 100vw" className="rv-img-inner block h-auto w-full" />
+    </figure>
+  );
+}
+
+function PartLabel({ children }: { children: ReactNode }) {
+  return <div className={`${brandFonts.mono} mt-12 mb-4 inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] tracking-[0.06em] text-white/80 uppercase first:mt-0 md:mt-16`}>{children}</div>;
 }
 
 function Frame({ children }: { children: ReactNode }) {
@@ -193,6 +227,39 @@ export function BrandCase() {
         <P lead>{t.overview[0]}</P>
         <P>{t.overview[1]}</P>
         <List items={t.points} />
+      </Section>
+
+      <Section id="website" title={s("website")}>
+        <P lead>{t.web.lead}</P>
+        <P>{t.web.text}</P>
+        <Stage className="mt-10">
+          <PartLabel>{t.web.parts.pricing}</PartLabel>
+          <Win src={`${IMG}/web-pricing-1.jpg`} h={958} alt="Cyberr pricing: hero" />
+          <div className="mt-4 grid items-start gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+            <Win src={`${IMG}/web-pricing-2.jpg`} h={1292} alt="Cyberr pricing: freelance plans" />
+            <Win src={`${IMG}/web-pricing-3.jpg`} h={1125} alt="Cyberr pricing: plan comparison" />
+          </div>
+
+          <PartLabel>{t.web.parts.home}</PartLabel>
+          <Win src={`${IMG}/web-home-1.jpg`} h={958} alt="Cyberr home: hero" />
+          <div className="mt-4 grid items-start gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+            <Win src={`${IMG}/web-home-3.jpg`} h={675} alt="Cyberr home: for clients" />
+            <Win src={`${IMG}/web-home-7.jpg`} h={767} alt="Cyberr home: for freelancers" />
+          </div>
+          <div className="mt-4 grid items-start gap-4 md:mt-6 md:grid-cols-[1.1fr_1fr] md:gap-6">
+            <Win src={`${IMG}/web-home-4.jpg`} h={1208} alt="Cyberr home: experts in every domain" />
+            <Win src={`${IMG}/web-home-5.jpg`} h={742} alt="Cyberr home: all-in-one platform" />
+          </div>
+
+          <PartLabel>{t.web.parts.enterprise}</PartLabel>
+          <Win src={`${IMG}/web-ent-1.jpg`} h={917} alt="Cyberr enterprise: hero" />
+          <div className="mt-4 grid items-start gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+            <Win src={`${IMG}/web-ent-2.jpg`} h={579} alt="Cyberr enterprise: account manager" />
+            <Win src={`${IMG}/web-ent-4.jpg`} h={625} alt="Cyberr enterprise: spend control" />
+          </div>
+          <Win src={`${IMG}/web-ent-3.jpg`} h={925} alt="Cyberr enterprise: HR efficiency" className="mt-4 md:mt-6" />
+          {/* WHY_MORE */}
+        </Stage>
       </Section>
 
       <Section id="pitch" title={s("pitch")}>
