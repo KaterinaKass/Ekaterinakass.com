@@ -1,10 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { BackLink, Figure, Label, P, Pair, Section, Words, type Img } from "../CaseUI";
-import { useCaseReveal } from "../useCaseReveal";
-import { useContent, useLocale } from "@/i18n/LocaleProvider";
+import { Figure, P, Pair, Section, type Img } from "../CaseUI";
+import { CaseShell } from "../CaseShell";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 /*
  * Кейс «Fintech App Design» (LunoPay): шапка как у кейсов Cyberr, дальше разделы с короткой подписью
@@ -126,144 +124,59 @@ const TEXT: Record<"en" | "fr", Text> = {
 };
 
 export function FintechCase() {
-  const locale = useLocale();
-  const t = TEXT[locale === "fr" ? "fr" : "en"];
-  const ui = useContent().caseStudy;
-  const [active, setActive] = useState("overview");
-  const headerRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useCaseReveal(headerRef, locale);
-  useCaseReveal(contentRef, locale);
-
-  // заголовок скрыт до загрузки JS (js-intro), чтобы не мигал перед анимацией
-  useLayoutEffect(() => {
-    gsap.set(headerRef.current!.querySelector(".js-intro"), { visibility: "visible" });
-  }, []);
-
-  // подсветка текущего раздела в боковом меню
-  useLayoutEffect(() => {
-    const triggers = gsap.utils.toArray<HTMLElement>("[data-spy]", contentRef.current).map((el) =>
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 45%",
-        end: "bottom 45%",
-        onToggle: (self) => self.isActive && setActive(el.dataset.spy!),
-      }),
-    );
-    return () => triggers.forEach((tr) => tr.kill());
-  }, [locale]);
-
+  const t = TEXT[useLocale() === "fr" ? "fr" : "en"];
   return (
-    <article className="relative z-10 bg-cream">
-      <header ref={headerRef} className="relative overflow-hidden">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+    <CaseShell
+      header={t}
+      hero={<Figure img={IMG.hero} priority sizes="(min-width: 768px) 90vw, 100vw" className="md:rounded-[28px]!" />}
+    >
+      <Section id="overview" title={t.nav[0].label}>
+        {t.overview.map((p, i) => (
+          <P key={i} lead={i === 0}>
+            {p}
+          </P>
+        ))}
+        <Figure img={IMG.overview} className="mt-10" />
+      </Section>
 
-        <div className="js-intro relative">
-          <div className="absolute top-6 left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)]">
-            <BackLink href="/work">{ui.backToWork}</BackLink>
-          </div>
+      <Section id="problem" title={t.nav[1].label}>
+        <P>{t.problem}</P>
+        <Figure img={IMG.problem} className="mt-10" />
+      </Section>
 
-          <div className="mx-[5%] grid gap-12 px-4 pt-32 md:px-[clamp(24px,3.5vw,56px)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[clamp(40px,5vw,96px)] lg:pt-44">
-            <div>
-              <p className="rv mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium tracking-[0.1em] text-accent uppercase md:text-[14px]">
-                <span>{t.eyebrow[0]}</span>
-                <span aria-hidden className="size-1 rounded-full bg-accent" />
-                <span>{t.eyebrow[1]}</span>
-              </p>
-              <h1 className="rv-words font-display text-[clamp(32px,4.4vw,76px)] leading-[0.98] text-ink uppercase">
-                <Words text={t.title} />
-              </h1>
-            </div>
+      <Section id="research" title={t.nav[2].label}>
+        <P>{t.research}</P>
+        <Figure img={IMG.research} className="mt-10" />
+      </Section>
 
-            <dl className="grid grid-cols-1 gap-3 self-start sm:grid-cols-2 md:gap-4">
-              {t.meta.map((m) => (
-                <div key={m.label} className="rv rounded-[20px] border border-line/70 bg-white/45 p-5 md:p-6">
-                  <dt className="mb-3 text-[12px] font-medium tracking-[0.08em] text-muted uppercase md:text-[13px]">{m.label}</dt>
-                  <dd className="text-[15px] leading-[1.45] text-ink md:text-[16px]">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <Section id="process" title={t.nav[3].label}>
+        <P>{t.process}</P>
+        <Figure img={IMG.process} className="mt-10" />
+      </Section>
 
-          <div className="mx-[5%] mt-10 lg:mt-14">
-            <Figure img={IMG.hero} priority sizes="(min-width: 768px) 90vw, 100vw" className="md:rounded-[28px]!" />
-          </div>
-        </div>
-      </header>
+      <Section id="brand" title={t.nav[4].label}>
+        <P>{t.brand}</P>
+        <Figure img={IMG.logo} className="mt-10" />
+        <Pair a={IMG.card} b={IMG.home} />
+        <Figure img={IMG.brand} />
+      </Section>
 
-      <div className="relative mx-[5%] px-4 pt-20 pb-28 md:px-[clamp(24px,3.5vw,56px)] md:pt-28 md:pb-40">
-        <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-[clamp(40px,6vw,120px)]">
-          <aside className="hidden lg:block">
-            <div className="sticky top-32">
-              <Label className="mb-4">{ui.onThisPage}</Label>
-              <nav className="flex flex-col border-l border-line">
-                {t.nav.map((it) => (
-                  <a
-                    key={it.id}
-                    href={`#${it.id}`}
-                    className={`relative -ml-px border-l py-[7px] pl-4 text-[15px] transition-colors duration-300 ${
-                      active === it.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
-                    }`}
-                  >
-                    {it.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </aside>
+      <Section id="visual" title={t.nav[5].label}>
+        <P>{t.visual}</P>
+        <Figure img={IMG.type} className="mt-10" />
+      </Section>
 
-          <div ref={contentRef} className="max-w-[960px] min-w-0">
-            <Section id="overview" title={t.nav[0].label}>
-              {t.overview.map((p, i) => (
-                <P key={i} lead={i === 0}>
-                  {p}
-                </P>
-              ))}
-              <Figure img={IMG.overview} className="mt-10" />
-            </Section>
+      <Section id="screens" title={t.nav[6].label}>
+        <P>{t.screens}</P>
+        <Figure img={IMG.dashboard} className="mt-10" />
+        <Figure img={IMG.cards} className="mt-5" />
+        <Figure img={IMG.screens} className="mt-5" />
+      </Section>
 
-            <Section id="problem" title={t.nav[1].label}>
-              <P>{t.problem}</P>
-              <Figure img={IMG.problem} className="mt-10" />
-            </Section>
-
-            <Section id="research" title={t.nav[2].label}>
-              <P>{t.research}</P>
-              <Figure img={IMG.research} className="mt-10" />
-            </Section>
-
-            <Section id="process" title={t.nav[3].label}>
-              <P>{t.process}</P>
-              <Figure img={IMG.process} className="mt-10" />
-            </Section>
-
-            <Section id="brand" title={t.nav[4].label}>
-              <P>{t.brand}</P>
-              <Figure img={IMG.logo} className="mt-10" />
-              <Pair a={IMG.card} b={IMG.home} />
-              <Figure img={IMG.brand} />
-            </Section>
-
-            <Section id="visual" title={t.nav[5].label}>
-              <P>{t.visual}</P>
-              <Figure img={IMG.type} className="mt-10" />
-            </Section>
-
-            <Section id="screens" title={t.nav[6].label}>
-              <P>{t.screens}</P>
-              <Figure img={IMG.dashboard} className="mt-10" />
-              <Figure img={IMG.cards} className="mt-5" />
-              <Figure img={IMG.screens} className="mt-5" />
-            </Section>
-
-            <Section id="results" title={t.nav[7].label}>
-              <P>{t.results}</P>
-              <Figure img={IMG.results} className="mt-10" />
-            </Section>
-          </div>
-        </div>
-      </div>
-    </article>
+      <Section id="results" title={t.nav[7].label}>
+        <P>{t.results}</P>
+        <Figure img={IMG.results} className="mt-10" />
+      </Section>
+    </CaseShell>
   );
 }

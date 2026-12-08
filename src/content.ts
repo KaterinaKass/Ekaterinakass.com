@@ -86,7 +86,7 @@ export const content = {
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
       { name: "LunoPay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
-      { name: "Revolut", category: "Mobile app", href: "#", art: "phone" },
+      { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "Landing #1", category: "Landing page", href: "#", art: "gradient" },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" },
       { name: "Landing #3", category: "Landing page", href: "#", art: "gradient" },
@@ -329,7 +329,7 @@ export const content = {
     empty: "No projects in this category yet.",
     // years — период работы; result + resultNote — главный итог (крупно + подпись). Пустое поле не показывается.
     // cover / art — превью у курсора, как обложки в «Work I've shipped».
-    // ЗАГЛУШКИ: годы, итоги и теги Revolut и лендингов — заменить настоящими.
+    // ЗАГЛУШКИ: годы, итоги и теги лендингов — заменить настоящими.
     items: [
       {
         name: "Cyberr technical tests",
@@ -358,7 +358,15 @@ export const content = {
         resultNote: "Deposit, send, earn and swap across currencies",
         cover: "/images/cases/fintech-app/fintech-app-cover.png",
       },
-      { name: "Revolut", href: "", tags: ["b2c", "mobile"], years: "", result: "", resultNote: "", art: "phone" },
+      {
+        name: "Revolut custom card",
+        href: "/work/revolut-custom-card",
+        tags: ["b2c", "mobile", "ai"],
+        years: "",
+        result: "11 → 5",
+        resultNote: "Screens from catalog to order, concept redesign",
+        cover: "/images/cases/revolut-card/revolut-card-cover.jpg",
+      },
       { name: "Landing #1", href: "", tags: ["b2c"], years: "", result: "", resultNote: "", art: "gradient" },
       { name: "Landing #2", href: "", tags: ["b2b", "saas"], years: "", result: "", resultNote: "", art: "gradient" },
       { name: "Landing #3", href: "", tags: ["b2b", "ai"], years: "", result: "", resultNote: "", art: "gradient" },
