@@ -3,9 +3,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { List, P, Section } from "../CaseUI";
-import { CaseShell, VisitButton, type CaseHeader } from "../CaseShell";
+import { CaseShell, type CaseHeader } from "../CaseShell";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { BRAND_GRADIENT, brandFonts, CardBackSide, CardFrontSide, GrowthSlide, Logo, MarketSlide, PALETTE, TeamSlide, TractionSlide } from "./BrandArt";
+import { BRAND_GRADIENT, brandFonts, CardBackSide, CardFrontSide, GrowthSlide, MarketSlide, PALETTE, TeamSlide, TractionSlide } from "./BrandArt";
 
 /*
  * Кейс №8 «Cyberr brand»: питч-дек, продающие презентации, брошюра, визитки.
@@ -22,7 +22,7 @@ type Text = CaseHeader & {
   sales: { lead: string; text: string };
   brochure: { lead: string; text: string };
   cards: { lead: string; text: string; front: string; back: string };
-  system: { lead: string; text: string; type: string; typeText: string; tags: string };
+  system: { lead: string; text: string; type: string; typeText: string; tags: string; gradient: string };
   note: string;
 };
 
@@ -78,6 +78,7 @@ const EN: Text = {
     type: "Poppins",
     typeText: "Bold headlines, friendly geometry",
     tags: "Space Mono for tags",
+    gradient: "Brand gradient · #FF2BD6 → #2F7BFF",
   },
   note: "Figures, names and contacts in the rebuilt slides and business cards are fictional, used to protect confidential data.",
 };
@@ -135,6 +136,7 @@ const FR: Text = {
     type: "Poppins",
     typeText: "Titres forts, géométrie accueillante",
     tags: "Space Mono pour les étiquettes",
+    gradient: "Dégradé de marque · #FF2BD6 → #2F7BFF",
   },
   note: "Les chiffres, noms et contacts des slides recréées et des cartes de visite sont fictifs, pour protéger des données confidentielles.",
 };
@@ -277,8 +279,8 @@ export function BrandCase() {
           ))}
         </div>
         <div className="rv mt-4 grid gap-3 md:grid-cols-[2fr_1fr] md:gap-4">
-          <div className="grid min-h-[180px] place-items-center rounded-[20px] p-8" style={{ background: BRAND_GRADIENT }}>
-            <Logo size={64} />
+          <div className="flex min-h-[180px] items-end rounded-[20px] p-7 text-white" style={{ background: BRAND_GRADIENT }}>
+            <div className={`${brandFonts.mono} text-[13px] tracking-[0.04em] uppercase`}>{t.system.gradient}</div>
           </div>
           <div className="rounded-[20px] bg-[#07071c] p-7 text-white">
             <div className={`${brandFonts.display} text-[54px] leading-none font-bold`}>Aa</div>
@@ -289,12 +291,8 @@ export function BrandCase() {
         </div>
       </Section>
 
-      <section className="case-section pt-20 md:pt-28">
-        <div className="rv flex flex-col items-start gap-6 rounded-[28px] bg-ink p-8 text-cream md:flex-row md:items-center md:justify-between md:p-12">
-          <Logo size={48} />
-          <VisitButton {...t.cta} className="shrink-0 bg-cream! text-ink! hover:bg-accent! hover:text-cream!" />
-        </div>
-        <p className="rv mt-6 text-[13px] leading-[1.5] text-muted">{t.note}</p>
+      <section className="case-section pt-12 md:pt-16">
+        <p className="rv text-[13px] leading-[1.5] text-muted">{t.note}</p>
       </section>
     </CaseShell>
   );

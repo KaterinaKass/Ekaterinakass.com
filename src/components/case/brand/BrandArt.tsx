@@ -369,3 +369,4 @@ export const PALETTE = [
 ];
 export const BRAND_GRADIENT = GRAD;
 export const brandFonts = { display: poppins.className, mono: mono.className };
+
