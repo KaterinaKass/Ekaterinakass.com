@@ -87,9 +87,9 @@ export const content = {
       { name: "LunoPay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
-      { name: "DevFest Luxembourg", category: "Event website", href: "https://devfest-luxembourg.vercel.app", cover: "/images/cases/devfest/devfest-cover.jpg" },
+      { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" },
-      { name: "Landing #3", category: "Landing page", href: "#", art: "gradient" },
+      { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -369,7 +369,7 @@ export const content = {
       },
       {
         name: "DevFest Luxembourg",
-        href: "https://devfest-luxembourg.vercel.app",
+        href: "/work/devfest",
         tags: ["b2c"],
         years: "",
         result: "Live site",
@@ -377,7 +377,15 @@ export const content = {
         cover: "/images/cases/devfest/devfest-cover.jpg",
       },
       { name: "Landing #2", href: "", tags: ["b2b", "saas"], years: "", result: "", resultNote: "", art: "gradient" },
-      { name: "Landing #3", href: "", tags: ["b2b", "ai"], years: "", result: "", resultNote: "", art: "gradient" },
+      {
+        name: "Cyberr website",
+        href: "/work/cyberr-site",
+        tags: ["b2b", "ai"],
+        years: "",
+        result: "No Figma",
+        resultNote: "Built with Lovable + Claude, with a launch video",
+        cover: "/images/cases/cyberr-site/cyberr-cover.jpg",
+      },
     ] as {
       name: string;
       href: string;

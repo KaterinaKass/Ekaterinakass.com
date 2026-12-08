@@ -76,9 +76,9 @@ export const contentFr: Content = {
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
       { name: "LunoPay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
-      { name: "DevFest Luxembourg", category: "Site d’événement", href: "https://devfest-luxembourg.vercel.app", cover: "/images/cases/devfest/devfest-cover.jpg" },
+      { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" as const },
-      { name: "Landing #3", category: "Landing page", href: "#", art: "gradient" as const },
+      { name: "Cyberr", category: "Site · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
     ],
   },
 
@@ -297,7 +297,7 @@ export const contentFr: Content = {
       },
       {
         name: "DevFest Luxembourg",
-        href: "https://devfest-luxembourg.vercel.app",
+        href: "/work/devfest",
         tags: ["b2c"],
         years: "",
         result: "Site en ligne",
@@ -305,7 +305,15 @@ export const contentFr: Content = {
         cover: "/images/cases/devfest/devfest-cover.jpg",
       },
       { name: "Landing #2", href: "", tags: ["b2b", "saas"], years: "", result: "", resultNote: "", art: "gradient" as const },
-      { name: "Landing #3", href: "", tags: ["b2b", "ai"], years: "", result: "", resultNote: "", art: "gradient" as const },
+      {
+        name: "Site Cyberr",
+        href: "/work/cyberr-site",
+        tags: ["b2b", "ai"],
+        years: "",
+        result: "Sans Figma",
+        resultNote: "Réalisé avec Lovable + Claude, avec une vidéo de lancement",
+        cover: "/images/cases/cyberr-site/cyberr-cover.jpg",
+      },
     ],
   },
 

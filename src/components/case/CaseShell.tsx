@@ -11,12 +11,33 @@ export type CaseHeader = {
   title: string;
   meta: { label: string; value: string }[];
   nav: { id: string; label: string }[];
+  /** Кнопка перехода на живой сайт под заголовком. */
+  cta?: { label: string; href: string };
 };
 
 /**
  * Общая рамка одностраничного кейса (Fintech, Revolut): шапка с заголовком и карточками фактов,
  * большая обложка, ниже — боковое меню разделов и контент. Разделы — <Section id=…> из CaseUI.
  */
+/** Чёрная кнопка «Visit site ↗»: открывает живой сайт в новой вкладке. */
+export function VisitButton({ label, href, className = "" }: { label: string; href: string; className?: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group inline-flex h-14 items-center gap-3 rounded-full bg-ink pr-2 pl-7 text-[16px] text-cream transition-colors hover:bg-accent md:text-[17px] ${className}`}
+    >
+      {label}
+      <span className="grid size-10 place-items-center rounded-full bg-cream text-ink transition-transform duration-300 group-hover:rotate-45">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+          <path d="M3 11 11 3m0 0H4.5M11 3v6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  );
+}
+
 export function CaseShell({ header, hero, children }: { header: CaseHeader; hero: ReactNode; children: ReactNode }) {
   const locale = useLocale();
   const ui = useContent().caseStudy;
@@ -65,6 +86,7 @@ export function CaseShell({ header, hero, children }: { header: CaseHeader; hero
               <h1 className="rv-words font-display text-[clamp(32px,4.4vw,76px)] leading-[0.98] text-ink uppercase">
                 <Words text={header.title} />
               </h1>
+              {header.cta && <VisitButton {...header.cta} className="rv mt-8 md:mt-10" />}
             </div>
 
             <dl className="grid grid-cols-1 gap-3 self-start sm:grid-cols-2 md:gap-4">
