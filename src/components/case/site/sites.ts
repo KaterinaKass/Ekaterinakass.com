@@ -182,3 +182,87 @@ export const cyberr: SiteData = {
     outro: { title: "Voir le site", text: "Ouvrez cyberr.ai pour voir les animations, les illustrations et les détails qu’une capture ne montre pas." },
   },
 };
+
+/* Belval Digital — цифровое агентство в Белвале (Люксембург). Пока домен .lu не заработал, ссылка ведёт на vercel.app. */
+const belvalImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/belval/belval-${kind}-0${n}.jpg`;
+const BELVAL_URL = "https://belval-digital.vercel.app";
+
+export const belval: SiteData = {
+  host: "belval-digital.lu",
+  desktop: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => belvalImg("desktop", n)),
+  mobile: [1, 2, 3].map((n) => belvalImg("mobile", n)),
+  en: {
+    eyebrow: ["Belval Digital", "Digital agency website"],
+    title: "Belval Digital",
+    meta: [
+      { label: "Client", value: "Digital studio at Technoport, Belval, Luxembourg" },
+      { label: "Type", value: "Agency website with online ordering, live" },
+      { label: "Scope", value: "Brand, design, content, front-end" },
+      { label: "Audience", value: "Small businesses, startups, freelancers" },
+    ],
+    nav: [
+      { id: "overview", label: "Overview" },
+      { id: "desktop", label: "Desktop" },
+      { id: "mobile", label: "Mobile" },
+      { id: "built", label: "How it’s built" },
+    ],
+    cta: { label: "Visit the site", href: BELVAL_URL },
+    overview: [
+      "Belval Digital is a fast, AI-powered digital studio in Luxembourg: websites, branding, Google and AI search visibility, video and photography, with its own studio at Technoport in Belval.",
+      "The site works like a shop window and a shop at once. Visitors see what they get, pick a package or single services, add them to an order and send it in one go. No long forms, no vague quotes.",
+    ],
+    points: [
+      "Bold dark hero with a rotating promise: in AI search, on video, on Google.",
+      "Four ready packages plus 40 services to order one by one, with a cart and order summary.",
+      "Portfolio, visibility, video, photo packages and a fully equipped studio, each as its own clear block.",
+      "A playful mini-game on desktop that ends with a call to book a discovery call.",
+    ],
+    desktop: { title: "Desktop", text: "Dark, cinematic sections alternate with calm light ones, so every service gets its moment without the page feeling heavy." },
+    mobile: { title: "Mobile", text: "Every block was rebuilt for the phone: big tap targets, swipeable cards and the order always one tap away." },
+    built: {
+      title: "Designed and built as a live site, from brand to checkout.",
+      items: [
+        { label: "Stack", text: "HTML, CSS and JavaScript, hosted on Vercel. Fast, light and easy to update." },
+        { label: "Details", text: "Order cart with packages and add-ons, scroll effects, SEO set-up and a self-hosted mini-game." },
+      ],
+    },
+    outro: { title: "See it live", text: "Open Belval Digital, build an order and see how it feels." },
+  },
+  fr: {
+    eyebrow: ["Belval Digital", "Site d’agence digitale"],
+    title: "Belval Digital",
+    meta: [
+      { label: "Client", value: "Studio digital au Technoport, Belval, Luxembourg" },
+      { label: "Type", value: "Site d’agence avec commande en ligne, en ligne" },
+      { label: "Périmètre", value: "Marque, design, contenu, front-end" },
+      { label: "Public", value: "Petites entreprises, startups, indépendants" },
+    ],
+    nav: [
+      { id: "overview", label: "Aperçu" },
+      { id: "desktop", label: "Ordinateur" },
+      { id: "mobile", label: "Mobile" },
+      { id: "built", label: "Réalisation" },
+    ],
+    cta: { label: "Voir le site", href: BELVAL_URL },
+    overview: [
+      "Belval Digital est un studio digital rapide, porté par l’IA, au Luxembourg : sites web, identité de marque, visibilité sur Google et dans la recherche IA, vidéo et photo, avec son propre studio au Technoport de Belval.",
+      "Le site est à la fois une vitrine et une boutique. Le visiteur voit ce qu’il obtient, choisit un pack ou des services à l’unité, les ajoute à sa commande et l’envoie en une fois. Pas de long formulaire, pas de devis flou.",
+    ],
+    points: [
+      "Un premier écran sombre et fort, avec une promesse qui change : dans la recherche IA, en vidéo, sur Google.",
+      "Quatre packs prêts à commander et 40 services à l’unité, avec panier et récapitulatif.",
+      "Portfolio, visibilité, vidéo, packs photo et studio équipé, chacun dans un bloc clair.",
+      "Un mini-jeu ludique sur ordinateur, qui se termine par une invitation à réserver un appel.",
+    ],
+    desktop: { title: "Ordinateur", text: "Des sections sombres et cinématiques alternent avec des sections claires : chaque service a son moment, sans alourdir la page." },
+    mobile: { title: "Mobile", text: "Chaque bloc a été repensé pour le téléphone : grandes zones tactiles, cartes à faire défiler et commande toujours à portée." },
+    built: {
+      title: "Conçu et développé comme un site en ligne, de la marque à la commande.",
+      items: [
+        { label: "Technique", text: "HTML, CSS et JavaScript, hébergé sur Vercel. Rapide, léger et facile à mettre à jour." },
+        { label: "Détails", text: "Panier avec packs et options, effets au scroll, réglages SEO et mini-jeu hébergé sur le site." },
+      ],
+    },
+    outro: { title: "Voir le site", text: "Ouvrez Belval Digital, composez une commande et voyez par vous-même." },
+  },
+};

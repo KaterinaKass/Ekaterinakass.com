@@ -72,12 +72,12 @@ export const contentFr: Content = {
     prev: "Projet précédent",
     next: "Projet suivant",
     items: [
+      { name: "Belval Digital", category: "Site d’agence digitale", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
       { name: "Cyberr", category: "Tests techniques", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/Tests-Tests.webp" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
       { name: "LunoPay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
-      { name: "Landing #2", category: "Landing page", href: "#", art: "gradient" as const },
       { name: "Cyberr", category: "Site · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
       { name: "Cyberr", category: "Marque · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg" },
     ],
@@ -261,6 +261,15 @@ export const contentFr: Content = {
     empty: "Pas encore de projet dans cette catégorie.",
     items: [
       {
+        name: "Belval Digital",
+        href: "/work/belval-digital",
+        tags: ["b2b", "ai"],
+        years: "",
+        result: "Site en ligne",
+        resultNote: "Site d’agence avec packs et commande en ligne",
+        cover: "/images/cases/belval/belval-cover.jpg",
+      },
+      {
         name: "Tests techniques Cyberr",
         href: "/work/cyberr-technical-tests",
         tags: ["b2b", "saas", "ai"],
@@ -305,7 +314,6 @@ export const contentFr: Content = {
         resultNote: "Site de l’événement pour le GDG Luxembourg",
         cover: "/images/cases/devfest/devfest-cover.jpg",
       },
-      { name: "Landing #2", href: "", tags: ["b2b", "saas"], years: "", result: "", resultNote: "", art: "gradient" as const },
       {
         name: "Site Cyberr",
         href: "/work/cyberr-site",
