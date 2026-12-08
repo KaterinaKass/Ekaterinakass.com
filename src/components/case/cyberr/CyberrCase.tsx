@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
 import { scrollToY } from "@/lib/scroll";
 import { BackLink, Figure, Label, Words, type Img } from "../CaseUI";
+import { VisitButton } from "../CaseShell";
 import { FigureVideo, type Vid } from "../FigureVideo";
 import { useCaseReveal } from "../useCaseReveal";
 import { useContent, useLocale } from "@/i18n/LocaleProvider";
@@ -140,6 +141,8 @@ export function CyberrCase({ initialView, data, summary, full }: { initialView: 
               <h1 className="rv-words font-display text-[clamp(32px,4.4vw,76px)] leading-[0.98] text-ink uppercase">
                 <Words text={header.title} />
               </h1>
+              {/* живой продукт — сразу кнопка на сайт */}
+              <VisitButton label={locale === "fr" ? "Voir cyberr.ai" : "Visit cyberr.ai"} href="https://cyberr.ai" className="rv mt-8 md:mt-10" />
             </div>
 
             <dl className="grid grid-cols-1 gap-3 self-start sm:grid-cols-2 md:gap-4">
