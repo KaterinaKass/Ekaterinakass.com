@@ -75,9 +75,9 @@ const EN: Text = {
   },
   social: {
     lead: "Hiring posts that look like Cyberr.",
-    text: "A LinkedIn system for job posts: a navy layout with a light-blue role plate, and a lighter card version for wide posts. Recruiters change the role, the city and the photo.",
+    text: "A LinkedIn system for job posts: a navy layout with a light-blue role plate, and a lighter card version for wide posts. Recruiters change the role, the city and the photo. Employees get a profile banner, and the company page gets a set of covers, one per product promise.",
     hiring: "Hiring posts",
-    profile: "Profile and company banners",
+    profile: "Employee profile and company page banners",
   },
   system: {
     lead: "Fewer colours, more trust.",
@@ -135,9 +135,9 @@ const FR: Text = {
   },
   social: {
     lead: "Des offres d’emploi qui ressemblent à Cyberr.",
-    text: "Un système LinkedIn pour les offres : une mise en page bleu nuit avec un bandeau bleu clair pour le poste, et une version carte plus claire pour les formats larges. Les recruteurs changent le poste, la ville et la photo.",
+    text: "Un système LinkedIn pour les offres : une mise en page bleu nuit avec un bandeau bleu clair pour le poste, et une version carte plus claire pour les formats larges. Les recruteurs changent le poste, la ville et la photo. Les collaborateurs ont une bannière de profil, et la page entreprise une série de couvertures, une par promesse produit.",
     hiring: "Offres d’emploi",
-    profile: "Bannières profil et entreprise",
+    profile: "Bannières profil collaborateur et page entreprise",
   },
   system: {
     lead: "Moins de couleurs, plus de confiance.",
@@ -310,7 +310,15 @@ export function BlueCase() {
               <Shot key={n} src={`${IMG}/hire-wide-0${n}.jpg`} w={1400} h={788} alt="LinkedIn wide hiring post" />
             ))}
           </div>
-          {/* PROFILE_BANNERS */}
+          <Label>{t.social.profile}</Label>
+          <div className="grid gap-3 md:gap-5">
+            <Shot src={`${IMG}/li-profile.jpg`} w={1584} h={524} alt="LinkedIn profile banner for employees" />
+            <div className="grid gap-3 md:grid-cols-2 md:gap-5">
+              {[1, 2, 3, 4].map((n) => (
+                <Shot key={n} src={`${IMG}/li-company-0${n}.jpg`} w={1354} h={321} alt="LinkedIn company page cover" />
+              ))}
+            </div>
+          </div>
         </Stage>
       </Section>
 
