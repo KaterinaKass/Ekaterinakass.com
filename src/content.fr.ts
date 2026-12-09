@@ -80,6 +80,7 @@ export const contentFr: Content = {
       { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Cyberr", category: "Site · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
       { name: "Cyberr", category: "Marque · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg" },
+      { name: "Cyberr", category: "Refonte bleue · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/cyberr-blue-cover.jpg" },
     ],
   },
 
@@ -331,6 +332,15 @@ export const contentFr: Content = {
         result: "4 formats",
         resultNote: "Pitch deck, présentations, brochure, cartes de visite",
         cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg",
+      },
+      {
+        name: "Cyberr blue",
+        href: "/work/cyberr-blue",
+        tags: ["b2b", "ai"],
+        years: "",
+        result: "5 formats",
+        resultNote: "Landing, partenariats, mobile, présentation, LinkedIn",
+        cover: "/images/cases/cyberr-blue/cyberr-blue-cover.jpg",
       },
     ],
   },
