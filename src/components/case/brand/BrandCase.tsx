@@ -23,6 +23,7 @@ type Text = CaseHeader & {
   sales: { lead: string; text: string };
   brochure: { lead: string; text: string };
   cards: { lead: string; text: string; front: string; back: string };
+  social: { lead: string; text: string };
   system: { lead: string; text: string; type: string; typeText: string; tags: string; gradient: string };
   note: string;
 };
@@ -32,7 +33,7 @@ const EN: Text = {
   title: "Cyberr brand, from pitch to pocket",
   meta: [
     { label: "Type", value: "Brand collateral" },
-    { label: "Scope", value: "Website, pitch deck, sales decks, brochure, business cards" },
+    { label: "Scope", value: "Website, pitch deck, sales decks, brochure, business cards, LinkedIn" },
     { label: "Audience", value: "Investors, enterprise clients, partners" },
     { label: "Look", value: "Deep space, neon pink to blue" },
   ],
@@ -43,6 +44,7 @@ const EN: Text = {
     { id: "sales", label: "Sales decks" },
     { id: "brochure", label: "Brochure" },
     { id: "cards", label: "Business cards" },
+    { id: "social", label: "LinkedIn" },
     { id: "system", label: "Visual language" },
   ],
   cta: { label: "Visit cyberr.ai", href: "https://cyberr.ai" },
@@ -56,6 +58,7 @@ const EN: Text = {
     "Sales decks per service: contracting, permanent recruitment, payrolling.",
     "Client brochure with product pages and pricing.",
     "Business cards for the Paris office, front and back.",
+    "LinkedIn hiring templates for every open role.",
   ],
   web: {
     lead: "The first Cyberr website, in the same neon world.",
@@ -80,6 +83,10 @@ const EN: Text = {
     front: "Front",
     back: "Back",
   },
+  social: {
+    lead: "“We are hiring”, in the same neon.",
+    text: "A LinkedIn template system for job posts: one layout, a role plate in brand magenta, the city and an Apply now button. Recruiters swap the role and the photo, and every post still looks like Cyberr.",
+  },
   system: {
     lead: "One visual language across every format.",
     text: "Four colours, one gradient and two typefaces carry the brand from a 16:9 slide to a 55 × 85 mm card.",
@@ -97,7 +104,7 @@ const FR: Text = {
   title: "La marque Cyberr, du pitch à la poche",
   meta: [
     { label: "Type", value: "Supports de marque" },
-    { label: "Périmètre", value: "Site web, pitch deck, présentations commerciales, brochure, cartes de visite" },
+    { label: "Périmètre", value: "Site web, pitch deck, présentations commerciales, brochure, cartes de visite, LinkedIn" },
     { label: "Public", value: "Investisseurs, clients, partenaires" },
     { label: "Univers", value: "Espace profond, néon rose à bleu" },
   ],
@@ -108,6 +115,7 @@ const FR: Text = {
     { id: "sales", label: "Présentations" },
     { id: "brochure", label: "Brochure" },
     { id: "cards", label: "Cartes de visite" },
+    { id: "social", label: "LinkedIn" },
     { id: "system", label: "Langage visuel" },
   ],
   cta: { label: "Voir cyberr.ai", href: "https://cyberr.ai" },
@@ -121,6 +129,7 @@ const FR: Text = {
     "Présentations par service : contracting, recrutement permanent, portage.",
     "Brochure client avec pages produit et grille tarifaire.",
     "Cartes de visite pour le bureau de Paris, recto et verso.",
+    "Templates LinkedIn de recrutement pour chaque poste ouvert.",
   ],
   web: {
     lead: "Le premier site Cyberr, dans le même univers néon.",
@@ -144,6 +153,10 @@ const FR: Text = {
     text: "Le logo sur un horizon néon au recto ; QR code, nom et contacts au verso. Montrées avec des personnes fictives.",
     front: "Recto",
     back: "Verso",
+  },
+  social: {
+    lead: "« We are hiring », dans le même néon.",
+    text: "Un système de templates LinkedIn pour les offres : une seule mise en page, un bandeau magenta avec le poste, la ville et un bouton Apply now. Les recruteurs changent le poste et la photo, et chaque post reste reconnaissable comme Cyberr.",
   },
   system: {
     lead: "Un seul langage visuel, sur tous les formats.",
@@ -353,6 +366,18 @@ export function BrandCase() {
                 <CardBackSide i={i} />
                 <p className="mt-3 text-center text-[13px] text-white/60">{t.cards.back}</p>
               </div>
+            ))}
+          </div>
+        </Stage>
+      </Section>
+
+      <Section id="social" title={s("social")}>
+        <P lead>{t.social.lead}</P>
+        <P>{t.social.text}</P>
+        <Stage className="mt-10">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            {[3, 4, 7, 9, 11, 13, 8, 10].map((n) => (
+              <Shot key={n} src={`${IMG}/li-${String(n).padStart(2, "0")}.jpg`} w={740} h={740} alt="LinkedIn hiring template" />
             ))}
           </div>
         </Stage>
