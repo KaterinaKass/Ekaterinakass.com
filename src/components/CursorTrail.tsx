@@ -3,19 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Светящийся шлейф за мышью — та же техника, что на сайте DevFest (cursor-light.js), только в синих тонах.
+ * Светящийся шлейф за мышью — та же техника и та же палитра, что на сайте DevFest (cursor-light.js).
  * Карта 256×256 в WebGL2 перерисовывается каждый кадр: курсор пишет в неё движение (RG) и «тепло» (B),
  * прошлый кадр сдвигается вдоль движения (шлейф тянется и закручивается) и гаснет.
  * Второй проход красит тепло в синюю палитру; слабое тепло прозрачное, поэтому свет лежит прямо на фоне карточки.
  * Слушает свою карточку (родителя). Только для мыши; при «меньше движения» не включается.
  */
 
-// тепло набирается сразу (без задержки за мышью), шлейф держится чуть дольше, чем на DevFest
-const CFG = { intensity: 1, saturation: 1.15, decay: 0.965, size: 1.5, fade: 0.985 };
-const RADIUS = 1.7; // пятно крупнее, чем на DevFest
-// от слабого к самому горячему. Нижние ступени — ровно цвет карточки (ink #242424), поэтому у края шлейфа нет ореола:
-// синий сайта → голубой → белый центр → розовый → малиновый → фиолетовый
-const PALETTE = ["#242424", "#242424", "#0388ee", "#ffffff", "#ffc4ea", "#ff7cc8", "#b45cff"];
+// настройки и палитра — точно как на сайте DevFest (cursor-light.js, палитра thermal); крупнее только пятно
+const CFG = { intensity: 1.2, saturation: 1.5, sensitivity: 0.8, decay: 0.96, size: 1.5, fade: 0.98 };
+const RADIUS = 1.7; // пятно крупнее, чем на DevFest (по просьбе)
+const PALETTE = ["#000000", "#202020", "#53d5fd", "#fefcdd", "#ffec6a", "#f9d400", "#a61904"];
 const SIM = 256;
 
 const VERT = `#version 300 es
@@ -55,7 +53,7 @@ void main(){
   col = mix(col, uC[6], band(0.87, 0.27, t));
   float lum = dot(col, vec3(0.2126729, 0.7151522, 0.0721750));
   col = clamp(mix(vec3(lum), col, uSat) * uIntensity, 0.0, 1.0);
-  float a = smoothstep(0.18, 0.5, t);
+  float a = smoothstep(0.32, 0.64, t);
   outColor = vec4(col * a, a);
 }`;
 
@@ -154,7 +152,7 @@ export function CursorTrail() {
       const g = gl!;
       const dx = pos[0] - prev[0], dy = pos[1] - prev[1];
       const moving = Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001;
-      if (inside && moving) heat = 1.3;
+      if (inside && moving) heat = Math.min(heat + CFG.sensitivity * dt * 60, 1.3);
       const heatNow = heat;
       heat *= CFG.decay;
       if (heat < 0.001) heat = 0;
