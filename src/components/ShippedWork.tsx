@@ -126,9 +126,14 @@ function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index
       {/* подпись прямо на картинке, без плашки: снизу тёмный градиент, на нём разделы портфолио (как фильтры в Work),
           название проекта и что сделано */}
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_bottom,transparent,rgba(16,16,16,0.55)_45%,rgba(16,16,16,0.88))]" />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-4 text-cream md:p-5">
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-cream md:p-5">
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="text-[18px] leading-tight font-semibold md:text-[20px]">{item.name}</span>
+          <span className="text-[13px] leading-snug text-cream/70 md:text-[14px]">{item.category}</span>
+        </span>
+        {/* разделы портфолио — справа, на одной линии с названием */}
         {tags.length > 0 && (
-          <span className="flex flex-wrap gap-1.5">
+          <span className="flex shrink-0 flex-wrap justify-end gap-1.5">
             {tags.map((t) => (
               <span key={t} className="rounded-full border border-cream/35 px-2.5 py-1 text-[11px] leading-none font-medium tracking-[0.04em] uppercase md:text-[12px]">
                 {t}
@@ -136,10 +141,6 @@ function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index
             ))}
           </span>
         )}
-        <span className="flex flex-col gap-1">
-          <span className="text-[18px] leading-tight font-semibold md:text-[20px]">{item.name}</span>
-          <span className="text-[13px] leading-snug text-cream/70 md:text-[14px]">{item.category}</span>
-        </span>
       </span>
     </>
   );
