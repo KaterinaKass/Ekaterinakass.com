@@ -61,6 +61,8 @@ const MOTION = {
     tidyDuration: 620,    // возврат на место
     tidyStagger: 25,      // мс × номер тега
     tidyEase: "cubic-bezier(0.22, 1, 0.36, 1)",
+    hoverDropX: 1.2,      // падение при наведении: лёгкий случайный толчок вбок ±0.6
+    hoverSpin: 0.08,      // и вращение ±0.04
   },
   marqueePerTool: 4,      // лента: 4 с на каждый логотип (6 → 24 с)
 } as const;
@@ -437,6 +439,10 @@ function SkillsTile({ className }: { className: string }) {
   const [active, setActive] = useState<string | null>(null);
   const [mode, setMode] = useState<"sorted" | "physics" | "restoring">("sorted");
   const [calm, setCalm] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+  const hovering = useRef(false);
+  const modeRef = useRef<"sorted" | "physics" | "restoring">("sorted");
+  modeRef.current = mode;
   const tile = useRef<HTMLDivElement>(null);
   const els = useRef(new Map<string, HTMLLIElement>());
   const sim = useRef<{ stop: () => void } | null>(null);
@@ -445,6 +451,7 @@ function SkillsTile({ className }: { className: string }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- настройка «меньше движения» известна только в браузере
     setCalm(!window.matchMedia(MOTION_OK).matches);
+    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     return () => sim.current?.stop();
   }, []);
 
@@ -453,7 +460,8 @@ function SkillsTile({ className }: { className: string }) {
     else els.current.delete(label);
   }, []);
 
-  const explode = async () => {
+  /** soft — падение при наведении: теги просто осыпаются вниз, без взрыва от кнопки. */
+  const explode = async (soft = false) => {
     const box = tile.current;
     if (!box || sim.current || active) return;
     const { Engine, Bodies, Body, Composite } = await import("matter-js");
@@ -471,11 +479,16 @@ function SkillsTile({ className }: { className: string }) {
         friction: S.friction,
         frictionAir: S.frictionAir,
       });
-      const dx = cx - origin.x, dy = cy - origin.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      const speed = Math.min(S.maxSpeed, S.speedK / dist);
-      Body.setVelocity(body, { x: (dx / dist) * speed + (Math.random() - 0.5) * S.jitterX, y: (dy / dist) * speed });
-      Body.setAngularVelocity(body, (Math.random() - 0.5) * S.spin);
+      if (soft) {
+        Body.setVelocity(body, { x: (Math.random() - 0.5) * S.hoverDropX, y: 0 });
+        Body.setAngularVelocity(body, (Math.random() - 0.5) * S.hoverSpin);
+      } else {
+        const dx = cx - origin.x, dy = cy - origin.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const speed = Math.min(S.maxSpeed, S.speedK / dist);
+        Body.setVelocity(body, { x: (dx / dist) * speed + (Math.random() - 0.5) * S.jitterX, y: (dy / dist) * speed });
+        Body.setAngularVelocity(body, (Math.random() - 0.5) * S.spin);
+      }
       return { el, body, cx, cy };
     });
     const w = rect.width, h = rect.height;
@@ -500,12 +513,16 @@ function SkillsTile({ className }: { className: string }) {
     };
     raf = requestAnimationFrame(step);
     sim.current = { stop: () => raf && cancelAnimationFrame(raf) };
+    modeRef.current = "physics";
     setMode("physics");
+    // курсор ушёл, пока грузилась физика — сразу возвращаем теги
+    if (soft && !hovering.current) tidy();
   };
 
   const tidy = () => {
     sim.current?.stop();
     sim.current = null;
+    modeRef.current = "restoring";
     setMode("restoring");
     let total = 0;
     [...els.current.values()].forEach((el, i) => {
@@ -516,18 +533,36 @@ function SkillsTile({ className }: { className: string }) {
       total = Math.max(total, S.tidyDuration + delay);
       el.animate([{ transform: from }, { transform: "translate(0px, 0px) rotate(0rad)" }], { duration: S.tidyDuration, delay, easing: S.tidyEase, fill: "backwards" });
     });
-    window.setTimeout(() => setMode("sorted"), total);
+    window.setTimeout(() => {
+      modeRef.current = "sorted";
+      setMode("sorted");
+      // курсор вернулся, пока теги вставали на место, — роняем снова
+      if (hovering.current && canHover && !calm) explode(true);
+    }, total);
+  };
+
+  // мышь: наведение роняет теги, уход курсора ставит их на место
+  const onEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch" || !canHover || calm) return;
+    hovering.current = true;
+    if (modeRef.current === "sorted") explode(true);
+  };
+  const onLeave = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") return;
+    hovering.current = false;
+    if (modeRef.current === "physics") tidy();
   };
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: S.dragDistance } }));
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} className={`${TILE} flex items-center border-line bg-[#efe7e1] p-5 md:p-[26px] ${className}`}>
-      {!calm && (
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE} flex items-center border-line bg-[#efe7e1] p-5 md:p-[26px] ${className}`}>
+      {/* кнопка — только для тача: с мышью теги падают от наведения */}
+      {!calm && !canHover && (
         <button
           type="button"
-          onClick={sorted ? explode : tidy}
+          onClick={sorted ? () => explode() : tidy}
           disabled={mode === "restoring"}
           aria-label={sorted ? copy.explode : copy.tidy}
           title={sorted ? copy.explode : copy.tidy}
@@ -581,8 +616,8 @@ function ToolsTile({ className }: { className: string }) {
       <div className="relative w-full overflow-hidden">
         <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
-            <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-[10px] pr-8">
-              <Image src={`/images/tools/${name.toLowerCase()}.webp`} alt={i < copy.tools.length ? name : ""} width={52} height={52} className="size-[52px] object-contain" draggable={false} />
+            <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-[10px] pr-10">
+              <Image src={`/images/tools/${name.toLowerCase()}.webp`} alt={i < copy.tools.length ? name : ""} width={64} height={64} className="size-[56px] object-contain md:size-[64px]" draggable={false} />
               <span className="text-[12px] font-medium whitespace-nowrap text-cream/70">{name}</span>
             </div>
           ))}

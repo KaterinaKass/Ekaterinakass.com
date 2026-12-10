@@ -63,6 +63,9 @@ export function cardJitter(k: number) {
 export const CARD_ENTER = { start: MOTION.cardStart, stagger: MOTION.cardStagger, dur: MOTION.cardDur, scaleFrom: MOTION.scaleFrom };
 
 const JITTER = shipped.items.map((_, k) => cardJitter(k));
+/** Сдвиг въезда для сцены: при многих карточках сжимаем его, чтобы последняя успела встать до конца фазы въезда
+ *  (иначе хвостовые карточки замирают на середине анимации, каждая на своей высоте). */
+const STAGGER = Math.min(MOTION.cardStagger, (0.97 - MOTION.cardStart - MOTION.cardDur - MOTION.jitterDur) / Math.max(1, N - 1));
 
 const cardW = (w: number) => clamp(Math.round(0.3 * w), 420, 700);
 
@@ -261,7 +264,7 @@ function Scene() {
       const centerY = MOTION.headSpace + (vh - MOTION.headSpace - MOTION.footSpace) / 2 - vh / 2;
       cards.current.forEach((card, k) => {
         const c = k - (N - 1) / 2, j = JITTER[k];
-        const u = clamp((enter - (MOTION.cardStart + MOTION.cardStagger * k)) / (MOTION.cardDur + j.dur), 0, 1);
+        const u = clamp((enter - (MOTION.cardStart + STAGGER * k)) / (MOTION.cardDur + j.dur), 0, 1);
         const e = backOut(u);
         const x = x0 + k * step + j.x * (1 - e) + shift * settled + MOTION.cursorShift * mx * c * (1 - settled);
         const y = centerY + (1 - e) * vh;
@@ -355,7 +358,23 @@ function Scene() {
       render();
     };
 
+    // горизонтальный свайп мыши Apple / трекпада (и Shift + колесо) листает вставший ряд
+    const wheel = (e: WheelEvent) => {
+      if (settled < 0.8 || !pinned()) return;
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return; // вертикаль — обычная прокрутка страницы
+      e.preventDefault();
+      (e as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true; // Lenis не крутит страницу
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerWidth : 1;
+      const tr = travel();
+      cancelAnimationFrame(navRaf);
+      navIdx = null;
+      drag = clamp(drag - dx * unit, -tr * (1 - rail), tr * rail);
+      render();
+    };
+
     const l = layer.current!;
+    window.addEventListener("wheel", wheel, { passive: false, capture: true }); // раньше Lenis
     l.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move, { passive: false });
     window.addEventListener("pointerup", up);
@@ -365,6 +384,7 @@ function Scene() {
     window.addEventListener("resize", update);
     update();
     return () => {
+      window.removeEventListener("wheel", wheel, { capture: true });
       l.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
