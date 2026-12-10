@@ -183,9 +183,9 @@ export const cyberr: SiteData = {
   },
 };
 
-/* Belval Digital — цифровое агентство в Белвале (Люксембург). Пока домен .lu не заработал, ссылка ведёт на vercel.app. */
+/* Belval Digital — цифровое агентство в Белвале (Люксембург). Ссылка — на основной домен .lu. */
 const belvalImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/belval/belval-${kind}-0${n}.jpg`;
-const BELVAL_URL = "https://belval-digital.vercel.app";
+const BELVAL_URL = "https://belval-digital.lu";
 
 export const belval: SiteData = {
   host: "belval-digital.lu",
