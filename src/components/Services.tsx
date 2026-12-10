@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { backOut, CARD_ENTER, cardJitter, SideLines } from "./ShippedWork";
+import { CursorTrail } from "./CursorTrail";
 import { ServiceArt } from "./ServiceArt";
-import { ArrowIcon, SliderArrows } from "./SliderArrows";
+import { SliderArrows } from "./SliderArrows";
 
 const DRAG_THRESHOLD = 5; // px до начала перетаскивания мышью
 const RUBBER = 0.35; // сопротивление, когда ленту тянут за край
@@ -254,43 +255,6 @@ export function Services() {
         scrollTrigger: { trigger: q(".svc-outro")[0], start: "top 85%" },
       });
     });
-
-    // кружок за курсором: появляется над карточкой, едет за мышью (только десктоп с мышью)
-    mm.add("(min-width: 768px) and (pointer: fine)", () => {
-      const wrap = root.querySelector<HTMLElement>(".svc-slider")!;
-      const cta = root.querySelector<HTMLElement>(".svc-cta")!;
-      gsap.set(cta, { xPercent: -50, yPercent: -50, scale: 0 });
-      const xTo = gsap.quickTo(cta, "x", { duration: 0.4, ease: "power3" });
-      const yTo = gsap.quickTo(cta, "y", { duration: 0.4, ease: "power3" });
-      let shown = false;
-      const move = (e: PointerEvent) => {
-        if (e.pointerType !== "mouse") return;
-        const r = wrap.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        const target = e.target as HTMLElement;
-        const over = !!target.closest(".svc-card");
-        if (over && !shown) {
-          gsap.set(cta, { x, y });
-          gsap.to(cta, { scale: 1, duration: 0.45, ease: "back.out(1.8)", overwrite: "auto" });
-        } else if (!over && shown) {
-          gsap.to(cta, { scale: 0, duration: 0.3, ease: "power2.in", overwrite: "auto" });
-        }
-        shown = over;
-        xTo(x);
-        yTo(y);
-      };
-      const leave = () => {
-        shown = false;
-        gsap.to(cta, { scale: 0, duration: 0.3, ease: "power2.in", overwrite: "auto" });
-      };
-      wrap.addEventListener("pointermove", move);
-      wrap.addEventListener("pointerleave", leave);
-      return () => {
-        wrap.removeEventListener("pointermove", move);
-        wrap.removeEventListener("pointerleave", leave);
-      };
-    });
   });
 
   return (
@@ -317,10 +281,12 @@ export function Services() {
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
-                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw] md:cursor-none"
+                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
               >
-                {/* живая полутоновая картинка в синих тонах; наведение — свет и «магнит» за курсором */}
+                {/* мягкий светящийся синий фон */}
                 <ServiceArt variant={i} />
+                {/* свет-шлейф за мышью, как на сайте DevFest, в синих тонах */}
+                <CursorTrail />
                 <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_50%,rgba(3,11,38,.55),transparent_75%)]" />
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
@@ -330,14 +296,6 @@ export function Services() {
             ))}
           </div>
 
-          {/* кружок у курсора над карточкой */}
-          <span
-            aria-hidden
-            className="svc-cta pointer-events-none absolute top-0 left-0 z-[300] hidden size-[132px] flex-col items-center justify-center gap-2 rounded-full bg-cream/85 px-4 text-center text-[18px] leading-[1.1] font-medium text-ink backdrop-blur-sm md:flex"
-          >
-            {services.hoverCta}
-            <ArrowIcon dir="right" />
-          </span>
         </div>
 
         {/* под карточками: стрелки (только десктоп), ниже текст в две колонки */}

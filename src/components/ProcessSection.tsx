@@ -387,6 +387,7 @@ function ResultsTile({ className }: { className: string }) {
 
   return (
     <div ref={tile} className={`${TILE} bg-dots flex min-h-[300px] flex-col border-accent p-[26px] text-cream lg:min-h-0 ${className}`}>
+      <DotsHover />
       {copy.results.map((item, i) => (
         <div
           key={item.value + i}
@@ -405,9 +406,105 @@ function ResultsTile({ className }: { className: string }) {
   );
 }
 
+/* ---------- точки фона карточки с цифрами: «линза» и волна под курсором ---------- */
+
+// шаг и точка — как у .bg-dots в globals.css, чтобы холст ложился точно поверх фона
+const DOT_STEP = 18;
+const DOT_R = 1.25;
+const LENS = 120; // радиус влияния курсора, px
+
+function DotsHover() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const cv = canvas.current!;
+    const host = cv.parentElement!;
+    const ctx = cv.getContext("2d")!;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const calm = !window.matchMedia(MOTION_OK).matches;
+    let w = 0, h = 0, dpr = 1, raf = 0;
+    const m = { x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0 };
+    const t0 = performance.now();
+
+    const size = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = host.clientWidth;
+      h = host.clientHeight;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    };
+
+    const frame = (now: number) => {
+      raf = 0;
+      m.x += (m.tx - m.x) * 0.18;
+      m.y += (m.ty - m.y) * 0.18;
+      m.s += (m.ts - m.s) * 0.1;
+      const t = (now - t0) / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      if (m.s > 0.005) {
+        const x0 = Math.max(0, Math.floor((m.x - LENS) / DOT_STEP)), x1 = Math.ceil((m.x + LENS) / DOT_STEP);
+        const y0 = Math.max(0, Math.floor((m.y - LENS) / DOT_STEP)), y1 = Math.ceil((m.y + LENS) / DOT_STEP);
+        for (let j = y0; j <= y1; j++) {
+          for (let i = x0; i <= x1; i++) {
+            const px = i * DOT_STEP + DOT_STEP / 2, py = j * DOT_STEP + DOT_STEP / 2;
+            const dx = px - m.x, dy = py - m.y;
+            const d = Math.hypot(dx, dy);
+            if (d > LENS) continue;
+            let f = 1 - d / LENS;
+            f = f * f * (3 - 2 * f) * m.s;
+            // мягкая волна, бегущая от курсора
+            const wave = calm ? 0 : (Math.sin(d * 0.09 - t * 4.5) * 0.5 + 0.5) * 0.35;
+            const k = Math.min(1, f * (0.75 + wave));
+            // «линза»: точки чуть расходятся от курсора и растут
+            const push = (f * 7) / (d || 1);
+            ctx.fillStyle = `rgba(247,241,237,${0.16 + 0.7 * k})`;
+            ctx.beginPath();
+            ctx.arc(px + dx * push, py + dy * push, DOT_R + 2 * k, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      if (m.s > 0.005 || m.ts) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const r = host.getBoundingClientRect();
+      m.tx = e.clientX - r.left - host.clientLeft;
+      m.ty = e.clientY - r.top - host.clientTop;
+      if (m.s < 0.01) {
+        m.x = m.tx;
+        m.y = m.ty;
+      }
+      m.ts = 1;
+      kick();
+    };
+    const leave = () => {
+      m.ts = 0;
+      kick();
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(host);
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerleave", leave);
+    return () => {
+      ro.disconnect();
+      host.removeEventListener("pointermove", move);
+      host.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />;
+}
+
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
-const PILL = "inline-flex select-none items-center rounded-full border border-accent/45 bg-white px-3.5 py-2 text-[13px] leading-none text-ink md:px-4 md:py-[10px] md:text-[14px]";
+const PILL = "inline-flex select-none items-center rounded-full bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
 
 function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
