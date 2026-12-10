@@ -105,6 +105,10 @@ function Header({ className = "" }: { className?: string }) {
 }
 
 function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index: number }) {
+  // разделы портфолио берём из страницы Work: у проекта с тем же href — его теги, подписи — как у фильтров
+  const { work } = useContent();
+  const project = work.items.find((w) => w.href === item.href);
+  const tags = (project?.tags ?? []).map((id) => work.categories.find((c) => c.id === id)?.label).filter(Boolean) as string[];
   return (
     <>
       {item.cover ? (
@@ -119,10 +123,23 @@ function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index
           <span className="font-display text-[72px] leading-none text-line">{String(index + 1).padStart(2, "0")}</span>
         </span>
       )}
-      <span className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(transparent,rgba(36,36,36,0.35))]" />
-      <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 rounded-xl bg-cream/90 px-4 py-3 backdrop-blur-md">
-        <span className="text-[16px] leading-tight font-medium text-ink">{item.name}</span>
-        <span className="text-[14px] leading-tight text-muted">{item.category}</span>
+      {/* подпись прямо на картинке, без плашки: снизу тёмный градиент, на нём разделы портфолио (как фильтры в Work),
+          название проекта и что сделано */}
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_bottom,transparent,rgba(16,16,16,0.55)_45%,rgba(16,16,16,0.88))]" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-4 text-cream md:p-5">
+        {tags.length > 0 && (
+          <span className="flex flex-wrap gap-1.5">
+            {tags.map((t) => (
+              <span key={t} className="rounded-full border border-cream/35 px-2.5 py-1 text-[11px] leading-none font-medium tracking-[0.04em] uppercase md:text-[12px]">
+                {t}
+              </span>
+            ))}
+          </span>
+        )}
+        <span className="flex flex-col gap-1">
+          <span className="text-[18px] leading-tight font-semibold md:text-[20px]">{item.name}</span>
+          <span className="text-[13px] leading-snug text-cream/70 md:text-[14px]">{item.category}</span>
+        </span>
       </span>
     </>
   );
