@@ -60,11 +60,11 @@ export const content = {
     next: "Next service",
     // названия услуг — как на intrepide.lu
     items: [
-      { title: "Branding", image: "/placeholders/service-1.svg" },
-      { title: "Web", image: "/placeholders/service-2.svg" },
-      { title: "Content creation", image: "/placeholders/service-3.svg" },
-      { title: "Digital marketing", image: "/images/cases/placeholders/gradient-1.webp" },
-      { title: "Studio photo + video", image: "/images/cases/placeholders/gradient-2.webp" },
+      { title: "Branding" },
+      { title: "Web" },
+      { title: "Content creation" },
+      { title: "Digital marketing" },
+      { title: "Studio photo + video" },
     ],
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
@@ -114,8 +114,8 @@ export const content = {
       { value: "#1", product: "Project name", label: "replace with your result" },
     ],
     skills: ["Product discovery", "User research", "Prototyping", "Design systems", "Dev handoff", "WCAG accessibility", "AI workflows"],
-    // логотипы лежат в public/images/tools/<имя в нижнем регистре>.webp
-    tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Lightroom", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
+    // логотипы лежат в public/images/apps/<имя в нижнем регистре, пробелы → дефис>.webp (иконки со скруглением как у iOS)
+    tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
     explode: "Shake up the skills",
     tidy: "Put the skills back",
   },

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { backOut, CARD_ENTER, cardJitter, SideLines } from "./ShippedWork";
+import { ServiceArt } from "./ServiceArt";
 import { ArrowIcon, SliderArrows } from "./SliderArrows";
 
 const DRAG_THRESHOLD = 5; // px до начала перетаскивания мышью
@@ -311,22 +312,18 @@ export function Services() {
             data-mode={mode}
             className="svc-track flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 [scrollbar-width:none] data-[drag=on]:cursor-grabbing data-[drag=on]:select-none data-[mode=rail]:cursor-grab data-[mode=rail]:snap-none data-[mode=rail]:overflow-visible md:gap-6 md:scroll-px-[5%] md:px-[5%] [&::-webkit-scrollbar]:hidden"
           >
-            {services.items.map((s) => (
+            {services.items.map((s, i) => (
               <a
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
                 className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw] md:cursor-none"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.image}
-                  alt=""
-                  draggable={false}
-                  className="absolute inset-0 h-full w-full object-cover transition-[filter,scale] duration-500 ease-out md:grayscale md:group-hover:scale-[1.03] md:group-hover:grayscale-0 md:group-focus-visible:grayscale-0"
-                />
-                <span aria-hidden className="absolute inset-0 bg-ink/25" />
-                <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-60 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                {/* живая полутоновая картинка в синих тонах; наведение — свет и «магнит» за курсором */}
+                <ServiceArt variant={i} />
+                <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_50%,rgba(3,11,38,.55),transparent_75%)]" />
+                <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                   {s.title}
                 </h3>
               </a>

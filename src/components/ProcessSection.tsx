@@ -617,7 +617,7 @@ function ToolsTile({ className }: { className: string }) {
         <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
             <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-[10px] pr-10">
-              <Image src={`/images/tools/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={64} height={64} className="size-[56px] object-contain md:size-[64px]" draggable={false} />
+              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={72} height={72} className="size-[60px] object-contain [filter:drop-shadow(0_0_1px_rgba(255,255,255,.45))] md:size-[72px]" draggable={false} />
               <span className="text-[12px] font-medium whitespace-nowrap text-cream/70">{name}</span>
             </div>
           ))}
