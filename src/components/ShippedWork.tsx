@@ -12,7 +12,8 @@ const N = shipped.items.length;
 
 // Числа из reference/sarottofabio-shipped-cards/MECHANIC.md
 const MOTION = {
-  sceneVh: (n: number) => 220 + (n - 1) * 60 - 15, // высота сцены, vh (5 карточек → 445, у нас 6 → 505)
+  scrollCards: 3,       // вертикальная прокрутка листает ряд только до 3-й работы, дальше страница едет вниз; остальные — стрелками, свайпом, мышью
+  sceneVh: (n: number) => 220 + (n - 1) * 60 - 15, // высота сцены, vh: въезд + лента на n карточек
   progressLead: 0.15,   // прогресс стартует с запасом 0.15 экрана
   enterScreens: 1.2,    // въезд карточек занимает 1.2 экрана прокрутки
   railPerCard: 0.6,     // лента: 0.6 экрана на каждую следующую карточку
@@ -87,7 +88,9 @@ const sceneCardW = (W: number, vh: number) => {
 const sceneGeom = (W: number, vh: number) => {
   const w = sceneCardW(W, vh), vw = w * MOTION.rowScale, step = vw + SCENE.gap(W), edge = SCENE.edge(W);
   const travel = Math.max(0, (N - 1) * step + vw - (W - 2 * edge));
-  return { w, h: Math.round((w * 3) / 4), vw, step, edge, travel, x0: edge + vw / 2 - W / 2 };
+  // сколько ряд проезжает от прокрутки страницы: пока 3-я работа целиком не встанет в кадр
+  const scroll = Math.min(travel, Math.max(0, (MOTION.scrollCards - 1) * step + vw - (W - 2 * edge)));
+  return { w, h: Math.round((w * 3) / 4), vw, step, edge, travel, scroll, x0: edge + vw / 2 - W / 2 };
 };
 const railStep = (W: number) => sceneGeom(W, window.innerHeight).step;
 
@@ -238,6 +241,7 @@ function Scene() {
     let mx = 0;    // курсор по X, −1…1
 
     const travel = () => sceneGeom(window.innerWidth, window.innerHeight).travel;
+    const scrollTravel = () => sceneGeom(window.innerWidth, window.innerHeight).scroll;
     const pinned = () => {
       const r = el.getBoundingClientRect();
       return r.top <= 1 && r.bottom >= window.innerHeight - 1;
@@ -247,12 +251,12 @@ function Scene() {
       const vh = window.innerHeight;
       const p = clamp(-el.getBoundingClientRect().top, 0, el.offsetHeight - vh) + MOTION.progressLead * vh;
       enter = clamp(p / (MOTION.enterScreens * vh), 0, 1);
-      rail = clamp((p - MOTION.enterScreens * vh) / ((N - 1) * MOTION.railPerCard * vh), 0, 1);
+      rail = clamp((p - MOTION.enterScreens * vh) / ((MOTION.scrollCards - 1) * MOTION.railPerCard * vh), 0, 1);
     }
 
     function render() {
       const W = window.innerWidth, vh = window.innerHeight;
-      const { w, h, step, x0, travel: tr } = sceneGeom(W, vh);
+      const { w, h, step, x0, travel: tr, scroll: st } = sceneGeom(W, vh);
       settled = clamp((enter - MOTION.dragFrom) / 0.1, 0, 1);
 
       const l = layer.current!;
@@ -260,7 +264,7 @@ function Scene() {
       l.style.cursor = dragging ? "grabbing" : settled > 0.8 ? "grab" : "default";
 
       // лента: от левого края до момента, когда последняя карточка у правого края; мышью — в тех же пределах
-      const shift = clamp(-tr * rail + drag, -tr, 0);
+      const shift = clamp(-st * rail + drag, -tr, 0);
       const centerY = MOTION.headSpace + (vh - MOTION.headSpace - MOTION.footSpace) / 2 - vh / 2;
       cards.current.forEach((card, k) => {
         const c = k - (N - 1) / 2, j = JITTER[k];
@@ -312,7 +316,7 @@ function Scene() {
         if (dragging) {
           e.preventDefault();
           const tr = travel();
-          drag = clamp(d0 + dx, -tr * (1 - rail), tr * rail);
+          drag = clamp(d0 + dx, -(tr - scrollTravel() * rail), scrollTravel() * rail);
           if (Math.abs(dx) > MOTION.clickCancel) moved.current = true;
         }
       }
@@ -329,13 +333,13 @@ function Scene() {
     let navIdx: number | null = null; // карточка, к которой ряд сейчас едет (быстрые клики складываются)
     nav.current = (dir) => {
       if (settled < 0.8) return;
-      const { step, travel: tr } = sceneGeom(window.innerWidth, window.innerHeight);
+      const { step, travel: tr, scroll: st } = sceneGeom(window.innerWidth, window.innerHeight);
       const maxIdx = Math.ceil(tr / step - 0.01);
-      const offset = -clamp(-tr * rail + drag, -tr, 0); // насколько ряд уже сдвинут влево, px
+      const offset = -clamp(-st * rail + drag, -tr, 0); // насколько ряд уже сдвинут влево, px
       const base = navIdx ?? (dir > 0 ? Math.floor(offset / step + 0.01) : Math.ceil(offset / step - 0.01));
       const idx = clamp(base + dir, 0, maxIdx);
       navIdx = idx;
-      const target = clamp(clamp(-idx * step, -tr, 0) + tr * rail, -tr * (1 - rail), tr * rail);
+      const target = clamp(clamp(-idx * step, -tr, 0) + st * rail, -(tr - st * rail), st * rail);
       const from = drag;
       const t0 = performance.now();
       cancelAnimationFrame(navRaf);
@@ -352,8 +356,8 @@ function Scene() {
     const key = (e: KeyboardEvent) => {
       if (settled < 0.8 || !pinned()) return;
       const step = railStep(window.innerWidth), tr = travel();
-      if (e.key === "ArrowLeft") drag = clamp(drag + step, -tr * (1 - rail), tr * rail);
-      else if (e.key === "ArrowRight") drag = clamp(drag - step, -tr * (1 - rail), tr * rail);
+      if (e.key === "ArrowLeft") drag = clamp(drag + step, -(tr - scrollTravel() * rail), scrollTravel() * rail);
+      else if (e.key === "ArrowRight") drag = clamp(drag - step, -(tr - scrollTravel() * rail), scrollTravel() * rail);
       else return;
       render();
     };
@@ -369,7 +373,7 @@ function Scene() {
       const tr = travel();
       cancelAnimationFrame(navRaf);
       navIdx = null;
-      drag = clamp(drag - dx * unit, -tr * (1 - rail), tr * rail);
+      drag = clamp(drag - dx * unit, -(tr - scrollTravel() * rail), scrollTravel() * rail);
       render();
     };
 
@@ -398,7 +402,7 @@ function Scene() {
   }, []);
 
   return (
-    <section id="shipped" ref={wrap} className="relative z-[45] w-full bg-cream" style={{ height: `${MOTION.sceneVh(N)}vh` }}>
+    <section id="shipped" ref={wrap} className="relative z-[45] w-full bg-cream" style={{ height: `${MOTION.sceneVh(MOTION.scrollCards)}vh` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <SideLines />
         <div ref={titleLayer} className="pointer-events-none absolute inset-0 z-[1] flex justify-center pt-[10vh]" style={{ opacity: 0 }}>

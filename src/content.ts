@@ -277,7 +277,7 @@ export const content = {
     subject: "Subject",
     subjects: ["Project inquiry", "New opportunity", "Collaboration", "Speaking / press", "Something else"],
     message: "Message",
-    placeholders: { name: "Jane Doe", email: "janedoe@company.com", message: "A few lines about what you have in mind..." },
+    placeholders: { name: "Your name", email: "Your email", message: "A few lines about what you have in mind..." },
     send: "Send message",
     sending: "Sending…",
     close: "Close",

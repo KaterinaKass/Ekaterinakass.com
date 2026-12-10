@@ -49,11 +49,11 @@ function Icon({ name }: { name: keyof typeof ICON_SCALE }) {
       )}
       {name === "x" && (
         <>
-          {/* рамка — как у LinkedIn, знак X внутри уменьшен вдвое; толщина линии та же */}
+          {/* рамка — как у LinkedIn; знак X внутри — контуром, линия тоньше рамки, чтобы не сливался в пятно */}
           <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" />
-          <g transform="translate(12 12) scale(0.5) translate(-12 -12)" strokeWidth={4 / k}>
-            <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+          <g strokeWidth={1.5 / k}>
+            <path d="M7.5 7.5h2.4l6.6 9h-2.4z" />
+            <path d="M7.6 16.5l3.6 -3.9m1.6 -1.7l3.6 -3.4" />
           </g>
         </>
       )}

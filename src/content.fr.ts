@@ -211,7 +211,7 @@ export const contentFr: Content = {
     subject: "Objet",
     subjects: ["Demande de projet", "Nouvelle opportunité", "Collaboration", "Conférence / presse", "Autre chose"],
     message: "Message",
-    placeholders: { name: "Marie Dupont", email: "marie@entreprise.com", message: "Quelques lignes sur ce que vous avez en tête..." },
+    placeholders: { name: "Votre nom", email: "Votre e-mail", message: "Quelques lignes sur ce que vous avez en tête..." },
     send: "Envoyer le message",
     sending: "Envoi…",
     close: "Fermer",
