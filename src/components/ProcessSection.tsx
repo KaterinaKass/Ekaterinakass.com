@@ -286,8 +286,9 @@ export const TONES = {
   plain: { tile: "border-accent/30 bg-[#eef4fd] text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
 } satisfies Record<string, { tile: string; text: string; dots: Tone }>;
 
-// наведение: плитка мягко приподнимается, под ней появляется голубая тень (translate не мешает входной анимации GSAP)
-const TILE = "process-tile group relative overflow-hidden rounded-2xl border transition-[translate,box-shadow] duration-500 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_26px_50px_-26px_rgba(3,136,238,.6)]";
+// наведение: плитка мягко приподнимается (кроме плитки навыков — там при наведении падают теги), под ней появляется голубая тень (translate не мешает входной анимации GSAP)
+const TILE_BASE = "process-tile group relative overflow-hidden rounded-2xl border";
+const TILE = `${TILE_BASE} transition-[translate,box-shadow] duration-500 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_26px_50px_-26px_rgba(3,136,238,.6)]`;
 
 function PillarTile({ pillar, tone, className }: { pillar: (typeof copy.pillars)[number]; tone: keyof typeof TONES; className: string }) {
   const t = TONES[tone];
@@ -654,7 +655,7 @@ function SkillsTile({ className }: { className: string }) {
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE} flex items-center border-accent/30 bg-[#eef4fd] p-5 md:p-[26px] ${className}`}>
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-accent/30 bg-[#eef4fd] p-5 md:p-[26px] ${className}`}>
       {/* кнопка — только для тача: с мышью теги падают от наведения */}
       {!calm && !canHover && (
         <button

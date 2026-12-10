@@ -227,6 +227,8 @@ export function Services() {
         ease: "power2.out",
         scrollTrigger: { trigger: el.querySelector(".svc-head"), start: "top 85%" },
       });
+      // все карточки должны приземлиться к 0.8 фазы: иначе последняя ещё летит (выше остальных), когда прокрутка останавливается
+      const stagger = Math.min(CARD_ENTER.stagger, (0.8 - CARD_ENTER.start - CARD_ENTER.dur - 0.06) / Math.max(1, cards.length - 1));
       cards.forEach((card, k) => {
         const j = cardJitter(k);
         gsap.set(card, { zIndex: (cards.length - k) * 20 });
@@ -234,7 +236,7 @@ export function Services() {
           card,
           { y: () => window.innerHeight * ENTER_RISE, x: j.x, rotation: j.rot, scale: CARD_ENTER.scaleFrom },
           { y: 0, x: 0, rotation: 0, scale: 1, duration: CARD_ENTER.dur + j.dur },
-          CARD_ENTER.start + CARD_ENTER.stagger * k,
+          CARD_ENTER.start + stagger * k,
         );
       });
       tl.to({}, { duration: Math.max(0, 1 - tl.duration()) }); // общая длина фазы — 1, как у сцены проектов
@@ -280,9 +282,9 @@ export function Services() {
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
-                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-accent select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
+                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
               >
-                {/* однотонный синий сайта; при наведении — свет-шлейф за мышью, как на DevFest, в сине-розовых тонах */}
+                {/* однотонный тёмный, как блок «Recommended by great teams»; при наведении — свет-шлейф за мышью, как на DevFest, в сине-розовых тонах */}
                 <CursorTrail />
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
