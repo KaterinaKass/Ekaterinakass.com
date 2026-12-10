@@ -115,7 +115,7 @@ export const content = {
     ],
     skills: ["Product discovery", "User research", "Prototyping", "Design systems", "Dev handoff", "WCAG accessibility", "AI workflows"],
     // логотипы лежат в public/images/tools/<имя в нижнем регистре>.webp
-    tools: ["Figma", "Stitch", "Lovable", "Claude", "Gemini", "Photoshop", "Lightroom", "Lottie"],
+    tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Lightroom", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
     explode: "Shake up the skills",
     tidy: "Put the skills back",
   },
