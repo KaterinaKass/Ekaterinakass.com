@@ -3,117 +3,50 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Живая картинка карточки услуги: полутоновая сетка точек в синих тонах сайта.
- * У каждой услуги своя фигура (variant): 0 — сфера, 1 — перспективная сетка, 2 — волны, 3 — график роста, 4 — кольца объектива.
- * Наведение: точки у курсора растут, светлеют и расходятся (магнит), за курсором идёт мягкий свет, картинка чуть сдвигается (параллакс).
- * Кадры рисуются, только пока карточка видна; при «меньше движения» — один статичный кадр.
+ * Фон карточки услуги: мягкий светящийся синий — несколько размытых пятен света, которые медленно плывут.
+ * У каждой карточки своя раскладка пятен (variant), палитра одна — синие тона сайта.
+ * Наведение: под курсором плавно разгорается мягкий голубой свет и чуть подтягивает к себе главное пятно.
+ * Кадры рисуются, только пока карточка видна; при «меньше движения» — статичный кадр.
  */
 
-const GAP = 11; // шаг сетки, px (CSS)
-const REACH = 210; // радиус влияния курсора, px
-const PUSH = 26; // насколько точки расходятся от курсора, px
-const PARALLAX = 14; // сдвиг картинки за курсором, px
+type Blob = { x: number; y: number; r: number; c: string; sx: number; sy: number; ph: number };
 
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-const smooth = (a: number, b: number, v: number) => {
-  const t = clamp01((v - a) / (b - a));
-  return t * t * (3 - 2 * t);
+// цвета пятен: от глубокого синего до светлого голубого
+const C = {
+  deep: "18,52,180",
+  accent: "3,136,238",
+  sky: "90,170,255",
+  ice: "170,215,255",
+  violet: "70,80,220",
 };
 
-/** Яркость 0…1 в точке (u, v ∈ −1…1, v вниз) в момент t (секунды). */
-const SHAPES: ((u: number, v: number, t: number) => number)[] = [
-  // 0 — Branding: светящаяся сфера с бегущим бликом и кольцом-орбитой
-  (u, v, t) => {
-    const r2 = u * u + v * v;
-    const R = 0.62;
-    let b = 0;
-    if (r2 < R * R) {
-      const z = Math.sqrt(R * R - r2) / R;
-      const lx = Math.cos(t * 0.5) * 0.6, ly = -0.5, lz = 0.62;
-      const nx = u / R, ny = v / R;
-      b = clamp01(nx * lx + ny * ly + z * lz) * 0.95 + 0.08;
-    }
-    // орбита
-    const ox = u, oy = (v - 0.02) / 0.28;
-    const ring = Math.abs(Math.hypot(ox, oy) - 0.86);
-    const front = Math.sin(Math.atan2(oy, ox) + t * 0.8) * 0.5 + 0.5;
-    b = Math.max(b, (1 - smooth(0, 0.05, ring)) * (0.35 + 0.65 * front) * (r2 < R * R && v < 0.02 ? 0.2 : 1));
-    return b;
-  },
-  // 1 — Web: перспективный пол из сетки, уходящий к горизонту, и окно браузера над ним
-  (u, v, t) => {
-    let b = 0;
-    const H = 0.12; // линия горизонта
-    if (v > H) {
-      const d = v - H;
-      const z = 0.32 / d; // глубина
-      const KX = 8, KZ = 16; // частота линий: поперёк и вдоль
-      const gx = u * z * KX, gz = z * KZ + t * 2.2;
-      // толщина линии в единицах сетки ≈ одна точка на экране
-      const wx = 0.045 * KX * z, wz = 0.045 * KZ * (0.32 / (d * d));
-      const fx = Math.abs(gx - Math.round(gx)), fz = Math.abs(gz - Math.round(gz));
-      const lx = wx < 0.4 ? 1 - smooth(wx * 0.4, wx, fx) : 0; // у горизонта линии слишком густые — гасим
-      const lz = wz < 0.4 ? 1 - smooth(wz * 0.4, wz, fz) : 0;
-      b = Math.max(lx, lz * 0.85) * clamp01(d * 4) * (0.5 + 0.5 * clamp01(d * 1.3));
-    }
-    b = Math.max(b, (1 - smooth(0, 0.05, Math.abs(v - H))) * 0.7); // светящийся горизонт
-    // окно браузера
-    const wx = Math.abs(u) - 0.5, wy = Math.abs(v + 0.48) - 0.3;
-    const inside = wx < 0 && wy < 0;
-    const edge = inside && (wx > -0.035 || wy > -0.035 || Math.abs(v + 0.66) < 0.02);
-    if (edge) b = Math.max(b, 0.95);
-    else if (inside) {
-      const row = Math.floor((v + 0.6) * 9 + t * 0.0);
-      const line = (v + 0.58) % 0.11 < 0.05 && u > -0.42 && u < -0.42 + 0.3 + ((row * 37) % 5) * 0.1;
-      b = Math.max(b * 0.3, line ? 0.55 : 0.12);
-    }
-    return b;
-  },
-  // 2 — Content creation: переплетённые текучие волны
-  (u, v, t) => {
-    let b = 0;
-    for (let i = 0; i < 4; i++) {
-      const y = Math.sin(u * (2.2 + i * 0.6) + t * (0.7 + i * 0.25) + i * 1.7) * (0.22 + i * 0.04) + (i - 1.5) * 0.24;
-      const d = Math.abs(v - y);
-      b = Math.max(b, (1 - smooth(0, 0.09, d)) * (0.55 + i * 0.15));
-    }
-    return b;
-  },
-  // 3 — Digital marketing: растущие столбики и линия роста
-  (u, v, t) => {
-    let b = 0;
-    const n = 7;
-    const col = Math.floor((u + 0.84) / (1.68 / n));
-    if (col >= 0 && col < n) {
-      const cx = -0.84 + (col + 0.5) * (1.68 / n);
-      const h = 0.2 + (col / (n - 1)) * 0.95 + Math.sin(t * 1.2 + col) * 0.07;
-      const top = 0.72 - h;
-      if (Math.abs(u - cx) < 0.075 && v > top && v < 0.72) b = 0.35 + 0.4 * (col / (n - 1));
-    }
-    const cy = 0.55 - (u + 0.9) * 0.72 - Math.pow(u + 0.9, 2) * 0.12 + Math.sin(u * 5 + t * 1.5) * 0.03;
-    b = Math.max(b, (1 - smooth(0, 0.05, Math.abs(v - cy))) * (u > -0.9 && u < 0.88 ? 1 : 0));
-    // точка-маркер, бегущая по линии
-    const mu = -0.9 + ((t * 0.25) % 1) * 1.78;
-    const my = 0.55 - (mu + 0.9) * 0.72 - Math.pow(mu + 0.9, 2) * 0.12 + Math.sin(mu * 5 + t * 1.5) * 0.03;
-    b = Math.max(b, 1 - smooth(0.04, 0.1, Math.hypot(u - mu, v - my)));
-    return b;
-  },
-  // 4 — Studio photo + video: кольца объектива с лепестками диафрагмы
-  (u, v, t) => {
-    const r = Math.hypot(u, v);
-    const a = Math.atan2(v, u);
-    let b = 0;
-    for (const R of [0.78, 0.66]) b = Math.max(b, 1 - smooth(0, 0.035, Math.abs(r - R)));
-    const open = 0.32 + Math.sin(t * 0.9) * 0.08;
-    const blades = 6;
-    const k = ((a + t * 0.2) / (Math.PI * 2)) * blades;
-    const petal = open / Math.cos(((k - Math.floor(k)) - 0.5) * (Math.PI * 2 / blades));
-    if (r < 0.6 && r > petal) b = Math.max(b, 0.32 + 0.35 * ((k - Math.floor(k))));
-    if (r <= petal) b = Math.max(b, 0.1 + 0.9 * (1 - smooth(0, petal, r)) * 0.6);
-    // блик на стекле
-    b = Math.max(b, (1 - smooth(0, 0.09, Math.hypot(u + 0.16, v + 0.2))) * 0.9);
-    return b;
-  },
+// x, y, r — доли размера карточки; sx, sy — амплитуда плавания
+const LAYOUTS: Blob[][] = [
+  [
+    { x: 0.3, y: 0.35, r: 0.55, c: C.accent, sx: 0.08, sy: 0.06, ph: 0 },
+    { x: 0.75, y: 0.7, r: 0.6, c: C.deep, sx: 0.06, sy: 0.08, ph: 2 },
+    { x: 0.6, y: 0.25, r: 0.35, c: C.sky, sx: 0.07, sy: 0.05, ph: 4 },
+  ],
+  [
+    { x: 0.7, y: 0.3, r: 0.55, c: C.accent, sx: 0.07, sy: 0.07, ph: 1 },
+    { x: 0.25, y: 0.75, r: 0.6, c: C.violet, sx: 0.08, sy: 0.05, ph: 3 },
+    { x: 0.45, y: 0.55, r: 0.3, c: C.ice, sx: 0.06, sy: 0.06, ph: 5 },
+  ],
+  [
+    { x: 0.5, y: 0.8, r: 0.65, c: C.accent, sx: 0.09, sy: 0.04, ph: 2 },
+    { x: 0.2, y: 0.25, r: 0.45, c: C.deep, sx: 0.05, sy: 0.07, ph: 0 },
+    { x: 0.8, y: 0.35, r: 0.35, c: C.sky, sx: 0.06, sy: 0.06, ph: 4 },
+  ],
+  [
+    { x: 0.35, y: 0.6, r: 0.55, c: C.violet, sx: 0.07, sy: 0.06, ph: 3 },
+    { x: 0.75, y: 0.4, r: 0.55, c: C.accent, sx: 0.06, sy: 0.08, ph: 1 },
+    { x: 0.55, y: 0.85, r: 0.3, c: C.ice, sx: 0.08, sy: 0.04, ph: 5 },
+  ],
+  [
+    { x: 0.5, y: 0.45, r: 0.5, c: C.accent, sx: 0.06, sy: 0.06, ph: 4 },
+    { x: 0.15, y: 0.8, r: 0.5, c: C.deep, sx: 0.07, sy: 0.05, ph: 2 },
+    { x: 0.85, y: 0.15, r: 0.4, c: C.sky, sx: 0.05, sy: 0.07, ph: 0 },
+  ],
 ];
 
 export function ServiceArt({ variant }: { variant: number }) {
@@ -124,94 +57,72 @@ export function ServiceArt({ variant }: { variant: number }) {
     const canvas = canvasRef.current!;
     const host = wrap.current!.parentElement!; // сама карточка: курсор ловим на ней
     const ctx = canvas.getContext("2d")!;
-    const shape = SHAPES[variant % SHAPES.length];
+    const blobs = LAYOUTS[variant % LAYOUTS.length];
     const calm = !window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = false, last = 0;
-    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0 };
-    const t0 = performance.now() - variant * 3700;
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      w = r.width;
-      h = r.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      draw(performance.now());
-    };
+    // рисуем в низком разрешении: свет размытый, браузер плавно растянет — дёшево и без ступенек
+    const SCALE = 0.25;
+    let w = 0, h = 0, raf = 0, visible = false, last = 0;
+    const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, s: 0, ts: 0 };
+    const t0 = performance.now() - variant * 4100;
 
     function draw(now: number) {
       if (!w) return;
-      const t = calm ? 2 : (now - t0) / 1000;
-      // курсор и сила эффекта — плавно
-      mouse.x += (mouse.tx - mouse.x) * 0.16;
-      mouse.y += (mouse.ty - mouse.y) * 0.16;
-      mouse.s += (mouse.ts - mouse.s) * 0.08;
+      const t = calm ? 3 : (now - t0) / 1000;
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      mouse.s += (mouse.ts - mouse.s) * 0.05;
+      const m = Math.min(w, h);
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // фон: глубокий синий с подсветкой
-      const g = ctx.createRadialGradient(w * 0.7, h * 0.85, 0, w * 0.7, h * 0.85, Math.max(w, h));
-      g.addColorStop(0, "#0b3fa8");
-      g.addColorStop(0.55, "#061a52");
-      g.addColorStop(1, "#030b26");
+      ctx.globalCompositeOperation = "source-over";
+      const g = ctx.createLinearGradient(0, 0, w * 0.3, h);
+      g.addColorStop(0, "#071a4d");
+      g.addColorStop(1, "#04102f");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
-      // свет за курсором
-      if (mouse.s > 0.01) {
-        const sg = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, REACH * 1.6);
-        sg.addColorStop(0, `rgba(40,160,255,${0.55 * mouse.s})`);
-        sg.addColorStop(1, "rgba(3,136,238,0)");
+
+      ctx.globalCompositeOperation = "lighter";
+      blobs.forEach((b, i) => {
+        let x = b.x + Math.sin(t * 0.22 + b.ph) * b.sx;
+        let y = b.y + Math.cos(t * 0.18 + b.ph * 1.3) * b.sy;
+        const pull = mouse.s * (i === 0 ? 0.22 : 0.1); // пятна мягко тянутся к курсору
+        x += (mouse.x - x) * pull;
+        y += (mouse.y - y) * pull;
+        const r = b.r * m * (1 + Math.sin(t * 0.3 + b.ph) * 0.06);
+        const rg = ctx.createRadialGradient(x * w, y * h, 0, x * w, y * h, r);
+        rg.addColorStop(0, `rgba(${b.c},0.55)`);
+        rg.addColorStop(0.5, `rgba(${b.c},0.22)`);
+        rg.addColorStop(1, `rgba(${b.c},0)`);
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, w, h);
+      });
+
+      // мягкий свет под курсором
+      if (mouse.s > 0.005) {
+        const r = m * 0.55;
+        const sg = ctx.createRadialGradient(mouse.x * w, mouse.y * h, 0, mouse.x * w, mouse.y * h, r);
+        sg.addColorStop(0, `rgba(120,190,255,${0.35 * mouse.s})`);
+        sg.addColorStop(0.6, `rgba(60,140,255,${0.1 * mouse.s})`);
+        sg.addColorStop(1, "rgba(60,140,255,0)");
         ctx.fillStyle = sg;
         ctx.fillRect(0, 0, w, h);
       }
-
-      // параллакс: фигура слегка уходит от курсора
-      const px = mouse.s * ((mouse.x / w - 0.5) * -PARALLAX);
-      const py = mouse.s * ((mouse.y / h - 0.5) * -PARALLAX);
-      const scale = Math.min(w, h) / 2;
-      const cx = w / 2, cy = h / 2;
-      const r0 = GAP * 0.42;
-      for (let y = GAP / 2; y < h; y += GAP) {
-        for (let x = GAP / 2; x < w; x += GAP) {
-          const u = (x - cx - px) / scale, v = (y - cy - py) / scale;
-          let b = shape(u, v, t);
-          let dx = 0, dy = 0;
-          if (mouse.s > 0.01) {
-            const mx = x - mouse.x, my = y - mouse.y;
-            const d = Math.hypot(mx, my);
-            if (d < REACH) {
-              const f = (1 - d / REACH) * mouse.s;
-              const ff = f * f;
-              b = Math.min(1, b + ff * 0.9);
-              const k = (ff * PUSH) / (d || 1);
-              dx = mx * k;
-              dy = my * k;
-            }
-          }
-          if (b < 0.04) continue;
-          const rad = r0 * (0.25 + 0.75 * Math.min(1, b));
-          // цвет: от синего акцента к ледяному белому
-          const c = Math.min(1, b);
-          const R = Math.round(3 + (220 - 3) * c * c);
-          const G = Math.round(110 + (236 - 110) * c);
-          const B = Math.round(238 + (255 - 238) * c);
-          ctx.fillStyle = `rgba(${R},${G},${B},${0.35 + 0.65 * c})`;
-          ctx.beginPath();
-          ctx.arc(x + dx, y + dy, rad, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      // лёгкие «сканлайны» для цифрового вида
-      ctx.fillStyle = "rgba(255,255,255,0.025)";
-      for (let y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
+      ctx.globalCompositeOperation = "source-over";
     }
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = Math.max(8, Math.round(r.width * SCALE));
+      h = Math.max(8, Math.round(r.height * SCALE));
+      canvas.width = w;
+      canvas.height = h;
+      draw(performance.now());
+    };
 
     const loop = (now: number) => {
       raf = 0;
       if (!visible) return;
-      // ~40 кадров в секунду достаточно для плавности
-      if (now - last > 24) {
+      if (now - last > 30) {
         last = now;
         draw(now);
       }
@@ -225,14 +136,19 @@ export function ServiceArt({ variant }: { variant: number }) {
     const move = (e: PointerEvent) => {
       if (!fine || e.pointerType === "touch") return;
       const r = canvas.getBoundingClientRect();
-      mouse.tx = e.clientX - r.left;
-      mouse.ty = e.clientY - r.top;
+      mouse.tx = (e.clientX - r.left) / r.width;
+      mouse.ty = (e.clientY - r.top) / r.height;
       if (mouse.s < 0.01) {
         mouse.x = mouse.tx;
         mouse.y = mouse.ty;
       }
       mouse.ts = 1;
-      if (calm) draw(performance.now());
+      if (calm) {
+        mouse.s = 1;
+        mouse.x = mouse.tx;
+        mouse.y = mouse.ty;
+        draw(performance.now());
+      }
     };
     const leave = () => {
       mouse.ts = 0;

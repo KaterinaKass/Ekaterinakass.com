@@ -283,19 +283,19 @@ export function DotIconField({ icon, tone }: { icon: ReactNode; tone: Tone }) {
 export const TONES = {
   accent: { tile: "border-accent bg-accent text-cream", text: "text-cream/80", dots: { rgb: [247, 241, 237], base: 0.09, hover: 0.22 } },
   dark: { tile: "border-ink bg-ink text-cream", text: "text-cream/70", dots: { rgb: [247, 241, 237], base: 0.07, hover: 0.18 } },
-  plain: { tile: "border-line bg-[#efe7e1] text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
+  plain: { tile: "border-accent/30 bg-[#eef4fd] text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
 } satisfies Record<string, { tile: string; text: string; dots: Tone }>;
 
-const TILE = "process-tile relative overflow-hidden rounded-2xl border";
+// наведение: плитка мягко приподнимается, под ней появляется голубая тень (translate не мешает входной анимации GSAP)
+const TILE = "process-tile group relative overflow-hidden rounded-2xl border transition-[translate,box-shadow] duration-500 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_26px_50px_-26px_rgba(3,136,238,.6)]";
 
 function PillarTile({ pillar, tone, className }: { pillar: (typeof copy.pillars)[number]; tone: keyof typeof TONES; className: string }) {
   const t = TONES[tone];
   const icon = ICONS[pillar.icon];
   return (
     <div className={`${TILE} flex min-h-[220px] flex-col p-[26px] lg:min-h-0 ${t.tile} ${className}`}>
-      <DotIconField icon={icon} tone={t.dots} />
       <div className="relative z-[1] mt-auto">
-        <div className="mb-4">
+        <div className="mb-4 origin-bottom-left transition-transform duration-500 ease-out md:group-hover:-translate-y-1 md:group-hover:scale-110">
           <LineIcon>{icon}</LineIcon>
         </div>
         <h3 className="mb-[10px] text-[24px] leading-[1.05] font-semibold tracking-[-0.02em]">{pillar.title}</h3>
@@ -407,7 +407,7 @@ function ResultsTile({ className }: { className: string }) {
 
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
-const PILL = "inline-flex select-none items-center rounded-full border border-line bg-cream px-3.5 py-2 text-[13px] leading-none text-ink md:px-4 md:py-[10px] md:text-[14px]";
+const PILL = "inline-flex select-none items-center rounded-full border border-accent/45 bg-white px-3.5 py-2 text-[13px] leading-none text-ink md:px-4 md:py-[10px] md:text-[14px]";
 
 function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
@@ -557,7 +557,7 @@ function SkillsTile({ className }: { className: string }) {
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE} flex items-center border-line bg-[#efe7e1] p-5 md:p-[26px] ${className}`}>
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE} flex items-center border-accent/30 bg-[#eef4fd] p-5 md:p-[26px] ${className}`}>
       {/* кнопка — только для тача: с мышью теги падают от наведения */}
       {!calm && !canHover && (
         <button
