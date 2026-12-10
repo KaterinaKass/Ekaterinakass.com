@@ -10,9 +10,12 @@ import { useEffect, useRef } from "react";
  * Слушает свою карточку (родителя). Только для мыши; при «меньше движения» не включается.
  */
 
-const CFG = { intensity: 1.1, saturation: 1.3, sensitivity: 0.8, decay: 0.97, size: 1.5, fade: 0.985 }; // шлейф держится чуть дольше, чем на DevFest
-// от тёмного к самому горячему: синий → голубой → почти белый
-const PALETTE = ["#000000", "#06143d", "#0388ee", "#eaf6ff", "#9fd6ff", "#4fb0ff", "#1b4fd6"];
+// тепло набирается сразу (без задержки за мышью), шлейф держится чуть дольше, чем на DevFest
+const CFG = { intensity: 1, saturation: 1.15, decay: 0.965, size: 1.5, fade: 0.985 };
+const RADIUS = 1.7; // пятно крупнее, чем на DevFest
+// от слабого к самому горячему. Нижние ступени — ровно синий карточки (#0388ee), поэтому у края шлейфа нет тёмного ореола:
+// синий → голубой → белый центр → розовый → малиновый → фиолетовый
+const PALETTE = ["#0388ee", "#0388ee", "#62bcff", "#ffffff", "#ffc4ea", "#ff7cc8", "#b45cff"];
 const SIM = 256;
 
 const VERT = `#version 300 es
@@ -52,7 +55,7 @@ void main(){
   col = mix(col, uC[6], band(0.87, 0.27, t));
   float lum = dot(col, vec3(0.2126729, 0.7151522, 0.0721750));
   col = clamp(mix(vec3(lum), col, uSat) * uIntensity, 0.0, 1.0);
-  float a = smoothstep(0.32, 0.64, t);
+  float a = smoothstep(0.18, 0.5, t);
   outColor = vec4(col * a, a);
 }`;
 
@@ -144,14 +147,14 @@ export function CursorTrail() {
         canvas.width = W;
         canvas.height = H;
       }
-      radiusPx = 150 * (Math.max(h, 460) / 500);
+      radiusPx = 150 * RADIUS * (Math.max(h, 460) / 500);
     };
 
     const frame = (dt: number) => {
       const g = gl!;
       const dx = pos[0] - prev[0], dy = pos[1] - prev[1];
       const moving = Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001;
-      if (inside && moving) heat = Math.min(heat + CFG.sensitivity * dt * 60, 1.3);
+      if (inside && moving) heat = 1.3;
       const heatNow = heat;
       heat *= CFG.decay;
       if (heat < 0.001) heat = 0;

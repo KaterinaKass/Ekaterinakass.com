@@ -5,7 +5,6 @@ import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { backOut, CARD_ENTER, cardJitter, SideLines } from "./ShippedWork";
 import { CursorTrail } from "./CursorTrail";
-import { ServiceArt } from "./ServiceArt";
 import { SliderArrows } from "./SliderArrows";
 
 const DRAG_THRESHOLD = 5; // px до начала перетаскивания мышью
@@ -281,13 +280,10 @@ export function Services() {
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
-                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
+                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-accent select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
               >
-                {/* мягкий светящийся синий фон */}
-                <ServiceArt variant={i} />
-                {/* свет-шлейф за мышью, как на сайте DevFest, в синих тонах */}
+                {/* однотонный синий сайта; при наведении — свет-шлейф за мышью, как на DevFest, в сине-розовых тонах */}
                 <CursorTrail />
-                <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_50%,rgba(3,11,38,.55),transparent_75%)]" />
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                   {s.title}
