@@ -11,10 +11,10 @@ import { attachNameHover, HOVER_MQ } from "@/lib/nameHover";
 
 /** Выравнивание оптического размера: на сетке 24 Instagram — 16, LinkedIn — 18, «@» — круг 20.
  *  Квадраты приводим к 17.6, круг к 18.2 (круг выглядит меньше квадрата той же ширины); линия остаётся 2. */
-const ICON_SCALE = { instagram: 1.1, linkedin: 0.978, mail: 0.91 } as const;
+const ICON_SCALE = { instagram: 1.1, linkedin: 0.978, mail: 0.91, x: 1.1 } as const;
 
 /** Иконки соцсетей как в референсе: 48px, контурные знаки (сетка 24, линия 2) без круга вокруг. */
-function Icon({ name }: { name: "instagram" | "linkedin" | "mail" }) {
+function Icon({ name }: { name: keyof typeof ICON_SCALE }) {
   const k = ICON_SCALE[name];
   return (
     <svg
@@ -45,6 +45,12 @@ function Icon({ name }: { name: "instagram" | "linkedin" | "mail" }) {
           <path d="M12 16v-5" />
           <path d="M16 16v-3a2 2 0 1 0 -4 0" />
           <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" />
+        </>
+      )}
+      {name === "x" && (
+        <>
+          <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
         </>
       )}
       {name === "mail" && (

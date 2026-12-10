@@ -3,6 +3,8 @@
 const EMAIL = "kass.ekaterina@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/kass.ekaterina/";
 const LINKEDIN = "https://www.linkedin.com/in/ekaterinakass/";
+// ссылка на X (Twitter) для футера
+const X_URL = "https://x.com/Ekaterina_Kass";
 
 export const content = {
   contact: { email: EMAIL, linkedin: LINKEDIN },
@@ -171,8 +173,8 @@ export const content = {
     socials: [
       { label: "Instagram", href: INSTAGRAM, icon: "instagram" },
       { label: "LinkedIn", href: LINKEDIN, icon: "linkedin" },
-      { label: "Email", href: `mailto:${EMAIL}`, icon: "mail" },
-    ] as { label: string; href: string; icon: "instagram" | "linkedin" | "mail" }[],
+      { label: "X", href: X_URL, icon: "x" },
+    ] as { label: string; href: string; icon: "instagram" | "linkedin" | "mail" | "x" }[],
     // [обычный текст, название жирным]
     creditLeft: ["Designed in ", "Figma"],
     creditRight: ["Built with ", "Claude Code"],
