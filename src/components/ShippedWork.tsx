@@ -209,14 +209,15 @@ function List({ card }: { card: { w: number; h: number } }) {
     strip.current?.scrollBy({ left: dir * (card.w + 16), behavior: smooth ? "smooth" : "auto" });
   };
   return (
-    <section id="shipped" className="relative z-[45] flex h-svh w-full flex-col items-center gap-[clamp(16px,3vh,32px)] bg-cream pt-[10vh] pb-[112px] lg:pb-[clamp(12px,3.5vh,36px)]">
+    <section id="shipped" className="relative z-[45] flex h-svh w-full flex-col items-center gap-[clamp(16px,3vh,32px)] bg-cream pt-[10vh] pb-[112px] max-md:h-auto max-md:gap-6 max-md:pt-16 max-md:pb-6 lg:pb-[clamp(12px,3.5vh,36px)]">
+      {/* телефон: секция по высоте содержимого (карточки альбомные и невысокие), иначе вокруг пустой экран; планшет — на весь экран */}
       <SideLines />
       <Header className="relative z-[3] shrink-0" />
       {/* -my-20 / py-20: запас под тень карточек, иначе лента (overflow) срезает её; раскладка не меняется */}
       <div
         ref={strip}
-        className="relative z-[3] -my-20 flex min-h-0 w-full flex-1 snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden py-20 overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        style={{ paddingInline: pad, scrollPaddingInline: pad }}
+        className="relative z-[3] -my-20 flex min-h-0 w-full flex-1 max-md:h-[var(--strip-h)] max-md:flex-none snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden py-20 overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ paddingInline: pad, scrollPaddingInline: pad, "--strip-h": `${card.h + 160}px` } as React.CSSProperties}
       >
         {shipped.items.map((item, i) => (
           <a key={i} href={item.href}

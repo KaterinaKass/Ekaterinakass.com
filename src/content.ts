@@ -93,7 +93,7 @@ export const content = {
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
-      { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg" },
+      { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover.jpg" },
       { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/cyberr-blue-cover.jpg" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
@@ -406,7 +406,7 @@ export const content = {
         years: "",
         result: "4 formats",
         resultNote: "Pitch deck, sales decks, brochure, business cards",
-        cover: "/images/cases/cyberr-brand/cyberr-brand-cover.jpg",
+        cover: "/images/cases/cyberr-brand/brand-cover.jpg",
       },
       {
         name: "Cyberr blue",
