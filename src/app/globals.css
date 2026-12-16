@@ -129,6 +129,15 @@ html.font-neue .font-wide {
   background-size: 18px 18px;
 }
 
+/* футер: точки только вверху, ниже плавно уходят в сплошной синий — под кнопками и текстом фон чистый */
+.bg-dots-fade {
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(to bottom, transparent 0%, var(--accent) 38%),
+    radial-gradient(rgba(247, 241, 237, 0.16) 1.25px, transparent 1.5px);
+  background-size: 100% 100%, 18px 18px;
+}
+
 /* Стрелка «вниз-вверх» на кнопке превью */
 @keyframes bob {
   0%, 100% { transform: translateY(-3px); }
