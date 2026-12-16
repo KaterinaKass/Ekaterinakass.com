@@ -7,10 +7,10 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { ContactForm } from "./ContactForm";
 
 /** Две вертикальные линии-рамки поверх всей страницы — на мобильном и на десктопе, как в референсе.
- *  При загрузке вырастают сверху вниз (анимация .frame-line в globals.css). Стоят на 5%, как края сетки проектов и футера. */
+ *  На телефоне скрыты. При загрузке вырастают сверху вниз (анимация .frame-line в globals.css). Стоят на 5%, как края сетки проектов и футера. */
 export function FrameLines() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-[5%] right-[5%] z-40">
+    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-[5%] right-[5%] z-40 hidden md:block">
       <span className="frame-line absolute inset-y-0 left-0 w-px bg-[#ACACAC]" />
       <span className="frame-line absolute inset-y-0 right-0 w-px bg-[#ACACAC]" />
     </div>

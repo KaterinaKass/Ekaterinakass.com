@@ -151,7 +151,7 @@ function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index
 /** Вертикальные линии рамки внутри блока: лежат под карточками (общие линии FrameLines блок перекрывает). */
 export function SideLines() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[5%] left-[5%] z-[2]">
+    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[5%] left-[5%] z-[2] hidden md:block">
       <span className="absolute inset-y-0 left-0 w-px bg-[#ACACAC]" />
       <span className="absolute inset-y-0 right-0 w-px bg-[#ACACAC]" />
     </div>

@@ -148,7 +148,8 @@ export function Footer() {
           <span className="flex justify-center"><SplitChars text={hero.firstLine} charClass="footer-name-char" /></span>
           <span className="flex justify-center"><SplitChars text={hero.secondLine} charClass="footer-name-char" /></span>
         </p>
-        <div className="pointer-events-none absolute top-1/2 left-1/2 h-full -translate-x-1/2 -translate-y-1/2 md:h-[calc(100%-2*var(--bob))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
+        {/* на мобильном персонаж на 40% выше блока с именем, чтобы его было лучше видно */}
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140%] md:h-[calc(100%-2*var(--bob))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
           <PixelAssemble
             src={footer.avatar}
             aspect={footer.avatarAspect}
