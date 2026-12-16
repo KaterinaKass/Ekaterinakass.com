@@ -7,11 +7,13 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Melissa Weston",
     "role": "Country Manager Germany, Tise",
+    "photo": "/images/testimonials/melissa-weston.jpg",
     "text": "I had the pleasure of working with Ekaterina during a website design project, and she brought solid Figma skills and a calm, organised approach to the collaboration. She was reliable, receptive to feedback, and committed to delivering on the brief. Anyone looking for a dependable designer with a good foundation in product design would be in safe hands."
   },
   {
     "name": "Laurent Halimi",
     "role": "Founder & CEO, Cyberr.ai",
+    "photo": "/images/testimonials/laurent-halimi.jpg",
     "text": "I had the opportunity to work with Ekaterina as a UX Designer, where she contributed to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
   },
   {
