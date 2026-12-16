@@ -280,8 +280,6 @@ export function Services() {
     // а свои линии (SideLines) блок рисует под карточками
     <div ref={root} className="relative z-[45]">
       <section id="services" className="relative w-full overflow-hidden bg-cream pt-16 pb-24 md:pt-[120px] md:pb-[160px]">
-        {/* сетка, как в первом экране: только вверху, к карточкам плавно уходит в фон */}
-        <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[460px] [mask-image:linear-gradient(to_bottom,black_0%,black_35%,transparent_100%)] md:h-[560px]" />
         <SideLines />
         {/* заголовок и подзаголовок — тем же стилем, что у «Work I've shipped» */}
         <div className="svc-head relative z-[3] px-6 text-center md:px-[5%]">
@@ -308,6 +306,8 @@ export function Services() {
               >
                 {/* тёмная карточка с мягким синим свечением, стеклянная 3D-иконка справа, текст слева снизу.
                     Наведение: синий свет идёт за курсором, край карточки подсвечивается рядом с курсором, иконка наклоняется к мыши */}
+                {/* сетка, как в первом экране: сверху карточки, к названию плавно уходит в фон */}
+                <span aria-hidden className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_0%,black_25%,transparent_70%)]" style={{ backgroundImage: "linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "1.92vw 1.92vw" }} />
                 <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 md:group-hover:opacity-100" style={{ background: "radial-gradient(380px circle at var(--mx,70%) var(--my,30%), rgba(3,136,238,.32), transparent 65%)" }} />
                 <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl p-px opacity-0 transition-opacity duration-500 md:group-hover:opacity-100" style={{ background: "radial-gradient(240px circle at var(--mx,70%) var(--my,30%), rgba(140,200,255,.95), transparent 70%)", WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude" }} />
                 <span aria-hidden className="pointer-events-none absolute top-[6%] right-[4%] w-[50%] mix-blend-screen [perspective:700px]">
