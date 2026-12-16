@@ -14,19 +14,19 @@ export const testimonials: Testimonial[] = [
     "name": "Melissa Weston",
     "role": "Country Manager Germany, Tise",
     "photo": "/images/testimonials/melissa-weston-v2.jpg",
-    "text": "I had the pleasure of working with Ekaterina during a website design project, and she brought solid Figma skills and a calm, organised approach to the collaboration. She was reliable, receptive to feedback, and committed to delivering on the brief. Anyone looking for a dependable designer with a good foundation in product design would be in safe hands."
+    "text": "I have the pleasure of working with Ekaterina on a website design project, and she brings solid Figma skills and a calm, organised approach to our collaboration. She is reliable, receptive to feedback, and committed to delivering on the brief. Anyone looking for a dependable designer with a good foundation in product design would be in safe hands."
   },
   {
     "name": "Laurent Halimi",
     "role": "Founder & CEO, Cyberr.ai",
     "photo": "/images/testimonials/laurent-halimi-v3.jpg",
-    "text": "I had the opportunity to work with Ekaterina as a UX Designer, where she contributed to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
+    "text": "I have the opportunity to work with Ekaterina as a UX Designer, and she contributes to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
   },
   {
     "name": "Daniel Oliveira",
     "role": "Full Stack Developer",
     "photo": "/images/testimonials/daniel-oliveira.jpg",
-    "text": "Ekaterina always finds a way to turn ideas into truly fresh and innovative solutions. She definitely is a huge asset to any team thanks to her ability to unlock a new perspective on any challenge.\n\nDuring our collaboration on product and design initiatives, she consistently brought clarity, creativity, and strong attention to detail. I highly recommend her to any team looking for a talented and forward-thinking designer."
+    "text": "Ekaterina always finds a way to turn ideas into truly fresh and innovative solutions. She definitely is a huge asset to any team thanks to her ability to unlock a new perspective on any challenge.\n\nIn our collaboration on product and design initiatives, she consistently brings clarity, creativity, and strong attention to detail. I highly recommend her to any team looking for a talented and forward-thinking designer."
   },
   {
     "name": "Mehdi Joubeir",
@@ -168,11 +168,5 @@ export const testimonials: Testimonial[] = [
     "name": "Osmar P.",
     "role": "Senior Software Engineer",
     "text": "I highly recommend Ekaterina as a product designer and teammate. We worked together on product and UI features at Cyberr, where she helped shape flows and visuals in a way that made implementation much clearer and smoother. She has a strong eye for detail, prepares design work thoughtfully for development, and cares about consistency across visuals, assets, and light and dark mode. Beyond her design skills, Ekaterina is kind, collaborative, and easy to work with, which makes a real difference in fast-moving product teams."
-  },
-  {
-    "name": "Vitor Leonardo Esser",
-    "role": "Software Engineer",
-    "photo": "/images/testimonials/vitor-leonardo-esser.jpg",
-    "text": "We worked at Cyberr on the same team, where I focused on development and she led the design efforts. She was responsible for prototyping and refining the designs for our landing page as well as the entire cybersecurity recruitment platform.\n\nHer work consistently balanced creativity with usability, and she always went the extra mile to make sure our designs were both visually appealing and practical for users. Collaborating with her made the development process smoother, as she communicated her ideas clearly and thoughtfully.\n\nI highly recommend Ekaterina for any design role. Her skills, dedication, and attention to detail make her a valuable asset to any team."
   }
 ];
