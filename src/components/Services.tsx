@@ -232,7 +232,7 @@ export function Services() {
       const cards = gsap.utils.toArray<HTMLElement>(".svc-card", el);
       const tl = gsap.timeline({
         defaults: { ease: backOut },
-        scrollTrigger: { trigger: el.querySelector(".svc-slider"), start: "top 90%", end: "top 20%", scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el.querySelector(".svc-slider"), start: "top 95%", end: "bottom 85%", scrub: true, invalidateOnRefresh: true },
       });
       // заголовок: проявляется и поднимается на 28px с масштабом 0.97 → 1, как у «Work I've shipped»
       gsap.from(el.querySelector(".svc-head"), {
@@ -243,6 +243,7 @@ export function Services() {
         ease: "power2.out",
         scrollTrigger: { trigger: el.querySelector(".svc-head"), start: "top 85%" },
       });
+      // ряд приземляется, как только целиком виден на экране (end: низ ряда на 85% высоты экрана).
       // все карточки должны приземлиться к 0.8 фазы: иначе последняя ещё летит (выше остальных), когда прокрутка останавливается
       const stagger = Math.min(CARD_ENTER.stagger, (0.8 - CARD_ENTER.start - CARD_ENTER.dur - 0.06) / Math.max(1, cards.length - 1));
       cards.forEach((card, k) => {
