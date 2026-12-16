@@ -283,7 +283,7 @@ export function DotIconField({ icon, tone }: { icon: ReactNode; tone: Tone }) {
 export const TONES = {
   accent: { tile: "border-accent bg-accent text-cream", text: "text-cream/80", dots: { rgb: [247, 241, 237], base: 0.09, hover: 0.22 } },
   dark: { tile: "border-ink bg-ink text-cream", text: "text-cream/70", dots: { rgb: [247, 241, 237], base: 0.07, hover: 0.18 } },
-  plain: { tile: "border-accent/30 bg-[#eef4fd] text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
+  plain: { tile: "border-black/[7%] bg-white text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
 } satisfies Record<string, { tile: string; text: string; dots: Tone }>;
 
 // наведение: плитка мягко приподнимается (кроме плитки навыков — там при наведении падают теги), под ней появляется голубая тень (translate не мешает входной анимации GSAP)
@@ -389,6 +389,8 @@ function ResultsTile({ className }: { className: string }) {
   return (
     <div ref={tile} className={`${TILE} bg-dots flex min-h-[300px] flex-col border-accent p-[26px] text-cream lg:min-h-0 ${className}`}>
       <DotsHover />
+      {/* слева, под цифрами, точки приглушены синим градиентом; справа видны как были */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-accent from-10% via-accent/80 via-40% to-accent/0 to-75%" />
       {copy.results.map((item, i) => (
         <div
           key={item.value + i}
@@ -655,7 +657,7 @@ function SkillsTile({ className }: { className: string }) {
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-accent/30 bg-[#eef4fd] p-5 md:p-[26px] ${className}`}>
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-black/[7%] bg-white p-5 md:p-[26px] ${className}`}>
       {/* кнопка — только для тача: с мышью теги падают от наведения */}
       {!calm && !canHover && (
         <button

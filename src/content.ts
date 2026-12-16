@@ -62,12 +62,12 @@ export const content = {
     next: "Next service",
     // названия услуг — как на intrepide.lu
     items: [
-      { title: "Branding" },
-      { title: "Web" },
-      { title: "Content creation" },
-      { title: "Digital marketing" },
-      { title: "Photo production" },
-      { title: "Video production" },
+      { title: "Branding", icon: "branding", tags: "Logo · Identity · Guidelines" },
+      { title: "Web", icon: "web", tags: "Websites · Landing pages · UX/UI" },
+      { title: "Content creation", icon: "content", tags: "Social · Decks · Visuals" },
+      { title: "Digital marketing", icon: "marketing", tags: "Campaigns · Ads · LinkedIn" },
+      { title: "Photo production", icon: "photo", tags: "Shoots · Retouch · Art direction" },
+      { title: "Video production", icon: "video", tags: "Reels · Motion · Editing" },
     ],
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",

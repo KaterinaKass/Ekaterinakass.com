@@ -53,12 +53,12 @@ export const contentFr: Content = {
     next: "Service suivant",
     // названия услуг — как на intrepide.lu
     items: [
-      { title: "Branding" },
-      { title: "Web" },
-      { title: "Création de contenu" },
-      { title: "Marketing digital" },
-      { title: "Production photo" },
-      { title: "Production vidéo" },
+      { title: "Branding", icon: "branding", tags: "Logo · Identité · Charte" },
+      { title: "Web", icon: "web", tags: "Sites · Landing pages · UX/UI" },
+      { title: "Création de contenu", icon: "content", tags: "Réseaux · Présentations · Visuels" },
+      { title: "Marketing digital", icon: "marketing", tags: "Campagnes · Pubs · LinkedIn" },
+      { title: "Production photo", icon: "photo", tags: "Shootings · Retouche · Direction artistique" },
+      { title: "Production vidéo", icon: "video", tags: "Reels · Motion · Montage" },
     ],
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",

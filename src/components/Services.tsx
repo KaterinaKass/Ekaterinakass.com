@@ -282,14 +282,23 @@ export function Services() {
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
-                className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[35vw]"
+                className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[6%] bg-[#17161d] select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[35vw]"
+                style={{ backgroundImage: "radial-gradient(60% 70% at 78% 30%, rgba(3,136,238,.22), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(170,60,255,.16), transparent 70%)" }}
               >
-                {/* однотонный тёмный, как блок «Recommended by great teams»; при наведении — свет-шлейф за мышью, как на DevFest */}
+                {/* тёмная карточка с мягким синим свечением, стеклянная 3D-иконка справа, текст слева снизу; при наведении — шлейф, как на DevFest */}
                 <CursorTrail />
+                <img
+                  src={`/images/services/${s.icon}.webp`}
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  className="pointer-events-none absolute top-[6%] right-[4%] w-[50%] mix-blend-screen transition-transform duration-500 ease-out md:group-hover:-translate-y-2 md:group-hover:scale-[1.05] md:group-hover:-rotate-3"
+                />
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[28px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(28px,2.8vw,44px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
-                  {s.title}
-                </h3>
+                <div className="pointer-events-none absolute right-5 bottom-5 left-5 md:right-6 md:bottom-6 md:left-6">
+                  <h3 className="font-display text-[26px] leading-[1.05] text-cream uppercase md:text-[clamp(24px,2.3vw,36px)]">{s.title}</h3>
+                  <p className="mt-2 text-[13px] leading-snug text-cream/55 md:text-[14px]">{s.tags}</p>
+                </div>
               </a>
             ))}
           </div>
