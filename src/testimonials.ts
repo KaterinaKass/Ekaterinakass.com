@@ -113,9 +113,9 @@ export const testimonials: Testimonial[] = [
     "text": "I had a chance to work with Ekaterina on several projects back in the days when I was a software engineer myself. It was a great time, Ekaterina sees the essence of things very well and creates amazing designs based on her vision. She never stops and constantly improves her skills, learns new techniques and tools and brings best practices into everyday work. In the end it always looks fresh, bold and clear, and at the same time just beautiful.\n\nGreat flexibility and professionalism allows her to do her job with lightning-fast speed, and her kindness and love for people will not leave any team indifferent. I highly recommend Ekaterina as a highly qualified specialist in UI/UX with excellent soft skills.  I envy her new team :)"
   },
   {
-    "name": "Jason Y.",
+    "name": "Jason Yeo",
     "role": "Career Coach",
-    "photo": "/images/testimonials/jason-y.jpg",
+    "photo": "/images/testimonials/jason-yeo.jpg",
     "text": "Ekaterina’s infectious positive energy made her a joy to have in the team. Her attitude towards striving for excellence in her own abilities made my job a ton easier when she is attending my training sessions. I hope we will get a chance to work together again."
   },
   {

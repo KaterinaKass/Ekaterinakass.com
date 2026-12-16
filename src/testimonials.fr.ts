@@ -76,7 +76,7 @@ export const testimonialsFr: Record<string, { role: string; text: string }> = {
     role: "Chief Technology Officer",
     text: "J'ai eu l'occasion de travailler avec Ekaterina sur plusieurs projets, à l'époque où j'étais moi-même ingénieur logiciel. C'était une super période : Ekaterina saisit très bien l'essence des choses et crée des designs remarquables à partir de sa propre vision. Elle ne s'arrête jamais, améliore sans cesse ses compétences, apprend de nouvelles techniques et de nouveaux outils, et intègre les bonnes pratiques à son travail au quotidien. Au final, le résultat est toujours frais, audacieux et clair, et en même temps tout simplement beau.\n\nSa grande flexibilité et son professionnalisme lui permettent de travailler à une vitesse fulgurante, et sa gentillesse et son amour des gens ne laisseront aucune équipe indifférente. Je recommande vivement Ekaterina, spécialiste UI/UX hautement qualifiée, dotée d'excellentes soft skills. J'envie sa nouvelle équipe :)",
   },
-  "Jason Y.": {
+  "Jason Yeo": {
     role: "Coach de carrière",
     text: "L'énergie positive et communicative d'Ekaterina faisait d'elle une vraie joie à avoir dans l'équipe. Sa volonté constante de viser l'excellence dans ses propres compétences m'a énormément facilité la tâche lorsqu'elle participait à mes sessions de formation. J'espère que nous aurons l'occasion de travailler à nouveau ensemble.",
   },
