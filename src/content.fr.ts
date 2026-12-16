@@ -74,7 +74,7 @@ export const contentFr: Content = {
     next: "Projet suivant",
     items: [
       { name: "Belval Digital", category: "Site d’agence digitale", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
-      { name: "Extra Pay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
+      { name: "Extra Pay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
       { name: "Cyberr", category: "Tests techniques", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover.webp" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
@@ -296,7 +296,7 @@ export const contentFr: Content = {
         years: "",
         result: "1 geste",
         resultNote: "Dépôt, envoi, épargne et change entre devises",
-        cover: "/images/cases/fintech-app/fintech-app-cover.png",
+        cover: "/images/cases/fintech-app/extra-pay-cover.jpg",
       },
       {
         name: "Carte personnalisée Revolut",

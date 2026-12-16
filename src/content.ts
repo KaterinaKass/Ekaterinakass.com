@@ -87,7 +87,7 @@ export const content = {
     items: [
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
-      { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
+      { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
       { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover.webp" },
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
@@ -370,7 +370,7 @@ export const content = {
         years: "",
         result: "1 tap",
         resultNote: "Deposit, send, earn and swap across currencies",
-        cover: "/images/cases/fintech-app/fintech-app-cover.png",
+        cover: "/images/cases/fintech-app/extra-pay-cover.jpg",
       },
       {
         name: "Revolut custom card",
