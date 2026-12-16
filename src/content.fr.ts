@@ -99,7 +99,7 @@ export const contentFr: Content = {
       { value: "22", product: "LinkedIn", label: "recommandations" },
       { value: "#1", product: "Nom du projet", label: "remplacez par votre résultat" },
     ],
-    skills: ["Product discovery", "Recherche utilisateur", "Prototypage", "Design systems", "Handoff aux devs", "Accessibilité WCAG", "Workflows IA"],
+    skills: ["Product discovery", "Recherche utilisateur", "Prototypage", "Design systems", "Développement front-end", "Design visuel", "Branding", "Design marketing", "Design pour les réseaux sociaux", "Accessibilité WCAG", "Workflows IA"],
     tools: content.process.tools,
     explode: "Secouer les compétences",
     tidy: "Remettre les compétences en place",

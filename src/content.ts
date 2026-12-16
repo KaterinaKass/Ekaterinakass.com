@@ -116,7 +116,7 @@ export const content = {
       { value: "22", product: "LinkedIn", label: "recommendations" },
       { value: "#1", product: "Project name", label: "replace with your result" },
     ],
-    skills: ["Product discovery", "User research", "Prototyping", "Design systems", "Dev handoff", "WCAG accessibility", "AI workflows"],
+    skills: ["Product discovery", "User research", "Prototyping", "Design systems", "Front-end development", "Visual design", "Branding", "Marketing design", "Social media design", "WCAG accessibility", "AI workflows"],
     // логотипы лежат в public/images/apps/<имя в нижнем регистре, пробелы → дефис>.webp (иконки со скруглением как у iOS)
     tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
     explode: "Shake up the skills",
