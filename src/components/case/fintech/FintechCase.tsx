@@ -5,7 +5,7 @@ import { CaseShell } from "../CaseShell";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 /*
- * Кейс «Fintech App Design» (LunoPay): шапка как у кейсов Cyberr, дальше разделы с короткой подписью
+ * Кейс «Fintech App Design» (Extra Pay): шапка как у кейсов Cyberr, дальше разделы с короткой подписью
  * и готовыми бордами. Тексты EN / FR — в TEXT ниже, картинки — public/images/cases/fintech-app/.
  */
 
@@ -13,18 +13,18 @@ const DIR = "/images/cases/fintech-app";
 const img = (n: string, h: number, alt: string): Img => ({ src: `${DIR}/fintech-app-${n}.webp`, w: 2800, h, alt });
 
 const IMG = {
-  hero: img("01", 2139, "LunoPay home screen on an iPhone"),
+  hero: img("01", 2139, "Extra Pay home screen on an iPhone"),
   overview: img("02", 3094, "Client request and project overview"),
   process: img("03", 2763, "Design process: research, wireframes, UI design"),
   card: img("04", 2022, "Cards screen on a phone"),
   problem: img("05", 2209, "Problem and solution"),
-  logo: img("06", 3714, "LunoPay logo and app icon"),
+  logo: img("06", 3714, "Extra Pay logo and app icon"),
   home: img("07", 2635, "Home screen with balances"),
   type: img("08", 4814, "Typography and color palette"),
   cards: img("09", 3523, "Add card flow and Diamond card"),
   research: img("10", 3131, "User research insights"),
   dashboard: img("11", 3306, "Dashboard, analytics and quick actions"),
-  brand: img("12", 6728, "LunoPay brand in context"),
+  brand: img("12", 6728, "Extra Pay brand in context"),
   screens: img("13", 12975, "Key screens of the app"),
   results: img("14", 3016, "Results and impact"),
 };
@@ -46,7 +46,7 @@ type Text = {
 
 const TEXT: Record<"en" | "fr", Text> = {
   en: {
-    eyebrow: ["LunoPay", "Fintech app"],
+    eyebrow: ["Extra Pay", "Fintech app"],
     title: "Fintech App Design",
     meta: [
       { label: "Product", value: "Mobile banking and currency exchange" },
@@ -65,11 +65,11 @@ const TEXT: Record<"en" | "fr", Text> = {
       { id: "results", label: "Results" },
     ],
     overview: [
-      "LunoPay is a digital finance app for people who hold money in more than one currency. Cards, balances, transfers and exchange live in one calm place.",
+      "Extra Pay is a digital finance app for people who hold money in more than one currency. Cards, balances, transfers and exchange live in one calm place.",
       "The goal was a premium, trustworthy experience where the most frequent actions take one tap.",
     ],
     problem:
-      "Finance apps tend to be slow and overloaded. People juggle several tools to send money, compare rates and track spending. LunoPay brings it into one fast, secure flow.",
+      "Finance apps tend to be slow and overloaded. People juggle several tools to send money, compare rates and track spending. Extra Pay brings it into one fast, secure flow.",
     research:
       "Research showed where the friction was: confusing conversion steps, hidden fees and multi-step transfers. Most users wanted one dashboard for every account.",
     process:
@@ -84,7 +84,7 @@ const TEXT: Record<"en" | "fr", Text> = {
       "After rounds of testing, the refined experience made exchange and transfers faster and clearer for frequent users.",
   },
   fr: {
-    eyebrow: ["LunoPay", "Application fintech"],
+    eyebrow: ["Extra Pay", "Application fintech"],
     title: "Fintech App Design",
     meta: [
       { label: "Produit", value: "Banque mobile et change de devises" },
@@ -103,11 +103,11 @@ const TEXT: Record<"en" | "fr", Text> = {
       { id: "results", label: "Résultats" },
     ],
     overview: [
-      "LunoPay est une application financière pour celles et ceux qui gèrent leur argent dans plusieurs devises. Cartes, soldes, virements et change réunis dans un seul espace serein.",
+      "Extra Pay est une application financière pour celles et ceux qui gèrent leur argent dans plusieurs devises. Cartes, soldes, virements et change réunis dans un seul espace serein.",
       "L’objectif : une expérience premium et fiable, où les actions les plus fréquentes se font en un geste.",
     ],
     problem:
-      "Les applications financières sont souvent lentes et surchargées. Pour envoyer de l’argent, comparer les taux et suivre ses dépenses, on jongle entre plusieurs outils. LunoPay réunit tout dans un parcours rapide et sécurisé.",
+      "Les applications financières sont souvent lentes et surchargées. Pour envoyer de l’argent, comparer les taux et suivre ses dépenses, on jongle entre plusieurs outils. Extra Pay réunit tout dans un parcours rapide et sécurisé.",
     research:
       "La recherche a révélé les points de friction : étapes de conversion confuses, frais cachés, virements en plusieurs étapes. La plupart des utilisateurs voulaient un seul tableau de bord pour tous leurs comptes.",
     process:
