@@ -66,7 +66,8 @@ export const content = {
       { title: "Web" },
       { title: "Content creation" },
       { title: "Digital marketing" },
-      { title: "Studio photo + video" },
+      { title: "Photo production" },
+      { title: "Video production" },
     ],
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
@@ -85,8 +86,8 @@ export const content = {
     next: "Next project",
     items: [
       { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
-      { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/Tests-Tests.webp" },
-      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
+      { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover.webp" },
+      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover.webp" },
       { name: "LunoPay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
@@ -252,7 +253,7 @@ export const content = {
       },
       {
         name: "DevFest Luxembourg",
-        role: "Organiser & Creative Director",
+        role: "Creative Director",
         image: "/images/community/devfest-luxembourg.webp",
         alt: "DevFest Luxembourg logo",
         logo: true,
@@ -267,7 +268,7 @@ export const content = {
     linkedinLabel: "LinkedIn",
     // [жирная часть, обычная часть]
     ctaTitle: ["Let me know", "what you need!"],
-    ctaText: "I am always curious to work on interesting new projects! 📩",
+    ctaText: "I'm always curious about interesting projects.",
   },
 
   contactForm: {
@@ -351,7 +352,7 @@ export const content = {
         years: "",
         result: "Skills, not CVs",
         resultNote: "Practical tests for security hiring",
-        cover: "/images/cases/cyberr-tests/Tests-Tests.webp",
+        cover: "/images/cases/cyberr-tests/tests-cover.webp",
       },
       {
         name: "Cyberr onboarding",
@@ -360,7 +361,7 @@ export const content = {
         years: "",
         result: "10 steps",
         resultNote: "From resume to a profile ready for AI matching",
-        cover: "/images/cases/cyberr-onboarding/Onb-review.webp",
+        cover: "/images/cases/cyberr-onboarding/onb-cover.webp",
       },
       {
         name: "Fintech App Design",

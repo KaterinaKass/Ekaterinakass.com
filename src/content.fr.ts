@@ -57,7 +57,8 @@ export const contentFr: Content = {
       { title: "Web" },
       { title: "Création de contenu" },
       { title: "Marketing digital" },
-      { title: "Studio photo + vidéo" },
+      { title: "Production photo" },
+      { title: "Production vidéo" },
     ],
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",
@@ -73,8 +74,8 @@ export const contentFr: Content = {
     next: "Projet suivant",
     items: [
       { name: "Belval Digital", category: "Site d’agence digitale", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
-      { name: "Cyberr", category: "Tests techniques", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/Tests-Tests.webp" },
-      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/Onb-review.webp" },
+      { name: "Cyberr", category: "Tests techniques", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover.webp" },
+      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover.webp" },
       { name: "LunoPay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
@@ -194,14 +195,14 @@ export const contentFr: Content = {
     communityTitle: ["Communauté", "& événements"],
     community: [
       { ...content.about.community[0], role: "Responsable de la communauté", alt: "Meetup Friends of Figma Luxembourg", cta: "Voir nos événements" },
-      { ...content.about.community[1], role: "Organisatrice et directrice de la création", alt: "Logo DevFest Luxembourg", cta: "Visiter devfest.lu" },
+      { ...content.about.community[1], role: "Directrice de la création", alt: "Logo DevFest Luxembourg", cta: "Visiter devfest.lu" },
     ],
     background:
       "Mon parcours en web design m’a menée vers ce métier, puis j’ai obtenu un MSc en Interaction Design. J’adore voyager, rencontrer de nouvelles personnes et découvrir de nouvelles cultures.",
     cv: { label: "Télécharger le CV", href: content.about.cv.href },
     linkedinLabel: "LinkedIn",
     ctaTitle: ["Dites-moi", "ce dont vous avez besoin !"],
-    ctaText: "Je suis toujours curieuse de travailler sur de nouveaux projets intéressants ! 📩",
+    ctaText: "Les projets intéressants m’attirent toujours.",
   },
 
   contactForm: {
@@ -277,7 +278,7 @@ export const contentFr: Content = {
         years: "",
         result: "Les compétences, pas le CV",
         resultNote: "Des tests pratiques pour recruter en cybersécurité",
-        cover: "/images/cases/cyberr-tests/Tests-Tests.webp",
+        cover: "/images/cases/cyberr-tests/tests-cover.webp",
       },
       {
         name: "Onboarding Cyberr",
@@ -286,7 +287,7 @@ export const contentFr: Content = {
         years: "",
         result: "10 étapes",
         resultNote: "Du CV à un profil prêt pour le matching IA",
-        cover: "/images/cases/cyberr-onboarding/Onb-review.webp",
+        cover: "/images/cases/cyberr-onboarding/onb-cover.webp",
       },
       {
         name: "Fintech App Design",

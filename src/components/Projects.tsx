@@ -164,8 +164,8 @@ export function Projects() {
         ))}
 
         {/* декоративные боковые линии, вырастают сверху вниз */}
-        <span className="grid-border absolute top-0 left-0 h-full w-px bg-line" />
-        <span className="grid-border absolute top-0 right-0 h-full w-px bg-line" />
+        <span className="grid-border absolute top-0 left-0 hidden h-full w-px bg-line md:block" />
+        <span className="grid-border absolute top-0 right-0 hidden h-full w-px bg-line md:block" />
 
         {/* кнопка у курсора: размеры и шрифт как у кнопки меню на десктопе, белая с чёрной обводкой */}
         <div

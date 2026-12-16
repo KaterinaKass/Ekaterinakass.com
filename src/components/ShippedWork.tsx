@@ -112,7 +112,7 @@ function CardBody({ item, index }: { item: (typeof shipped.items)[number]; index
   return (
     <>
       {item.cover ? (
-        <Image src={item.cover} alt={`${item.name} — ${item.category}`} fill sizes="(max-width: 767px) 68vw, 700px" className="object-cover object-top" draggable={false} />
+        <Image src={item.cover} alt={`${item.name} — ${item.category}`} fill sizes="(max-width: 767px) 86vw, 700px" className="object-cover object-top" draggable={false} />
       ) : item.art === "phone" ? (
         <PhoneCover />
       ) : item.art === "gradient" ? (
@@ -173,8 +173,9 @@ function readLayout() {
   const W = window.innerWidth;
   if (W >= 768 && !touch && !reduced) return "scene";
   if (W >= 768) return `${cardW(W)}x${Math.round((cardW(W) * 3) / 4)}`;
-  const w = Math.round(0.68 * W);
-  return `${w}x${Math.round((w * 4) / 3)}`;
+  // телефон: карточка широкая (86 % экрана) и альбомная 4:3, как сами обложки — так они видны целиком, без обрезки
+  const w = Math.round(0.86 * W);
+  return `${w}x${Math.round((w * 3) / 4)}`;
 }
 let layoutCache: string | null = null;
 const noop = () => () => {};

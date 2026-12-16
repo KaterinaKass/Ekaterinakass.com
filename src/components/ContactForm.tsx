@@ -15,7 +15,8 @@ const EASE = "expo.out"; // тот же, что у кнопки меню
 // подписи — тот же стиль, что у подписей в кейсах (CaseUI: 12/13px, medium, uppercase, разрядка 0.08em)
 const labelBase = "text-[12px] font-medium tracking-[0.08em] uppercase md:text-[13px]";
 // поля — основной текст сайта (16px, без разрядки)
-const fieldBase = "w-full rounded-xl border bg-transparent px-4 py-3 text-[16px] outline-none transition-colors";
+// на телефоне поля не ниже 52px: цель для пальца с запасом сверх 44px (WCAG 2.5.5, уровень AAA)
+const fieldBase = "w-full min-h-[52px] rounded-xl border bg-transparent px-4 py-3 text-[16px] outline-none transition-colors md:min-h-0";
 
 // dark — светлый текст на синем/чёрном (всплывающая форма), light — тёмный текст на белом (страница About).
 // Подсказка-ошибка — «облачко» контрастного цвета (кремовое на чёрном, чёрное на белом), как пузырь у курсора и Hello в первом экране.
@@ -188,7 +189,7 @@ export function ContactFormBody({
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="mt-3 text-[16px] font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+            className="mt-3 min-h-11 text-[16px] font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
           >
             {t.sent.again}
           </button>
@@ -302,7 +303,7 @@ export function ContactFormBody({
               disabled={status === "sending"}
               aria-busy={status === "sending"}
               // размеры и шрифт — как у CTA-кнопок сайта (ShippedWork), цвет и обводка — как у кнопки меню
-              className="flex items-center justify-center rounded-full border border-[#0C6CB6] bg-accent px-6 py-[14px] text-[16px] leading-none font-medium text-cream transition-[transform,opacity] duration-200 hover:scale-[1.04] disabled:cursor-wait disabled:opacity-70 disabled:hover:scale-100"
+              className="flex min-h-[56px] items-center justify-center rounded-full border border-[#0C6CB6] bg-accent px-6 py-[14px] text-[17px] leading-none font-medium md:min-h-0 md:text-[16px] text-cream transition-[transform,opacity] duration-200 hover:scale-[1.04] disabled:cursor-wait disabled:opacity-70 disabled:hover:scale-100"
             >
               {status === "sending" ? t.sending : t.send}
             </button>
@@ -421,7 +422,7 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
           formRef={body}
           itemClass="cf-item"
           lenisPrevent
-          className="relative z-10 flex max-h-svh flex-1 flex-col gap-5 overflow-y-auto px-6 pt-8 pb-10 md:max-h-[90svh] md:p-10"
+          className="relative z-10 flex max-h-svh flex-1 flex-col gap-5 overflow-y-auto px-5 pt-8 pb-10 md:max-h-[90svh] md:p-10"
           header={
             <div className="cf-item flex shrink-0 items-start justify-between gap-6">
               <h2 id="cf-title" className="font-display text-[32px] leading-none uppercase">
@@ -431,10 +432,11 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
                 type="button"
                 onClick={onClose}
                 aria-label={t.close}
-                className="relative mt-1 block size-8 shrink-0 transition-opacity hover:opacity-70"
+                // кнопка 44×44 (цель для пальца по AAA), крестик тот же; отрицательные отступы держат его на прежнем месте
+                className="relative -mt-1.5 -mr-2.5 block size-11 shrink-0 transition-opacity hover:opacity-70"
               >
-                <span className="absolute top-1/2 left-1 h-[1.5px] w-6 rotate-45 bg-cream" />
-                <span className="absolute top-1/2 left-1 h-[1.5px] w-6 -rotate-45 bg-cream" />
+                <span className="absolute top-1/2 left-2.5 h-[1.5px] w-6 rotate-45 bg-cream" />
+                <span className="absolute top-1/2 left-2.5 h-[1.5px] w-6 -rotate-45 bg-cream" />
               </button>
             </div>
           }
