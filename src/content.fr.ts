@@ -79,7 +79,7 @@ export const contentFr: Content = {
       { name: "LunoPay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/fintech-app-cover.png" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Site d’événement", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
-      { name: "Cyberr", category: "Site · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/cyberr-cover.jpg" },
+      { name: "Cyberr", category: "Site · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
       { name: "Cyberr", category: "Marque · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover.jpg" },
       { name: "Cyberr", category: "Refonte bleue · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover.jpg" },
     ],
@@ -323,7 +323,7 @@ export const contentFr: Content = {
         years: "",
         result: "Sans Figma",
         resultNote: "Réalisé avec Lovable + Claude, avec une vidéo de lancement",
-        cover: "/images/cases/cyberr-site/cyberr-cover.jpg",
+        cover: "/images/cases/cyberr-site/site-cover.jpg",
       },
       {
         name: "Marque Cyberr",
