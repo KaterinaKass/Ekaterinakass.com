@@ -413,10 +413,12 @@ function Skills() {
       <div className={WRAP}>
         <div className={INNER}>
           <h2 className="mb-10 text-[9.8vw] leading-[1.08] font-normal text-ink md:mb-[56px] md:text-[clamp(32px,5vw,64px)] md:leading-[1.14]">
-            <span className="block font-semibold">
+            {/* на десктопе заголовок в одну строку, на телефоне в две */}
+            <span className="block font-semibold md:inline">
               <SplitChars text={copy.skillsTitle[0]} charClass="skills-char" />
             </span>
-            <span className="block">
+            <span className="hidden md:inline"> </span>
+            <span className="block md:inline">
               <SplitChars text={copy.skillsTitle[1]} charClass="skills-char" />
             </span>
           </h2>
@@ -533,10 +535,12 @@ function Community() {
       <div className={WRAP}>
         <div className={INNER}>
           <h2 className="mb-10 text-[9.8vw] leading-[1.08] font-normal text-ink md:mb-[56px] md:text-[clamp(32px,5vw,64px)] md:leading-[1.14]">
-            <span className="block font-semibold">
+            {/* на десктопе заголовок в одну строку, на телефоне в две */}
+            <span className="block font-semibold md:inline">
               <SplitChars text={copy.communityTitle[0]} charClass="community-char" />
             </span>
-            <span className="block">
+            <span className="hidden md:inline"> </span>
+            <span className="block md:inline">
               <SplitChars text={copy.communityTitle[1]} charClass="community-char" />
             </span>
           </h2>
