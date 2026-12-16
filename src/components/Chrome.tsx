@@ -352,10 +352,24 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
             className="relative z-10 flex h-12 w-full shrink-0 items-center justify-between gap-6 pr-4 pl-5 text-[13px] lg:h-11 lg:justify-start lg:text-[17px]"
           >
             <span>{open ? menu.close : menu.open}</span>
-            <span className="relative block h-3 w-5" aria-hidden>
-              <span className={`absolute left-0 h-[1.5px] w-full bg-cream transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[2px]"}`} />
-              <span className={`absolute left-0 h-[1.5px] w-full bg-cream transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[9px]"}`} />
-            </span>
+            {/* иконка вектором: на iPhone (плотность ×3) повёрнутые div-линии толщиной 1.5px рисовались неровно и крестик выглядел кривым.
+                Обе линии лежат по центру, закрыто — разведены вверх/вниз, открыто — повёрнуты на ±45° вокруг общего центра */}
+            <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden className="block overflow-visible">
+              {[-1, 1].map((d) => (
+                <line
+                  key={d}
+                  x1="1"
+                  y1="7"
+                  x2="19"
+                  y2="7"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="transition-transform duration-300 ease-out [transform-box:view-box] [transform-origin:10px_7px]"
+                  style={{ transform: open ? `rotate(${d * 45}deg) scaleX(0.8)` : `translateY(${d * 3.5}px)` }}
+                />
+              ))}
+            </svg>
           </button>
         </div>
       </div>
