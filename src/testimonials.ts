@@ -19,6 +19,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Daniel Oliveira",
     "role": "Full Stack Developer",
+    "photo": "/images/testimonials/daniel-oliveira.jpg",
     "text": "Ekaterina always finds a way to turn ideas into truly fresh and innovative solutions. She definitely is a huge asset to any team thanks to her ability to unlock a new perspective on any challenge.\n\nDuring our collaboration on product and design initiatives, she consistently brought clarity, creativity, and strong attention to detail. I highly recommend her to any team looking for a talented and forward-thinking designer."
   },
   {
