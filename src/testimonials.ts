@@ -31,6 +31,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Vitor Leonardo Esser",
     "role": "Software Engineer",
+    "photo": "/images/testimonials/vitor-leonardo-esser.jpg",
     "text": "We worked at Cyberr on the same team, where I focused on development and she led the design efforts. She was responsible for prototyping and refining the designs for our landing page as well as the entire cybersecurity recruitment platform.\n\nHer work consistently balanced creativity with usability, and she always went the extra mile to make sure our designs were both visually appealing and practical for users. Collaborating with her made the development process smoother, as she communicated her ideas clearly and thoughtfully.\n\nI highly recommend Ekaterina for any design role. Her skills, dedication, and attention to detail make her a valuable asset to any team."
   },
   {
