@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { BackLink, Label, Words } from "./CaseUI";
+import { Label, Words } from "./CaseUI";
 import { useCaseReveal } from "./useCaseReveal";
 import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
@@ -72,9 +72,6 @@ export function CaseShell({ header, hero, children }: { header: CaseHeader; hero
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
 
         <div className="js-intro relative">
-          <div className="absolute top-6 left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)]">
-            <BackLink href="/work">{ui.backToWork}</BackLink>
-          </div>
 
           <div className="mx-[5%] grid gap-12 px-4 pt-32 md:px-[clamp(24px,3.5vw,56px)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[clamp(40px,5vw,96px)] lg:pt-44">
             <div>

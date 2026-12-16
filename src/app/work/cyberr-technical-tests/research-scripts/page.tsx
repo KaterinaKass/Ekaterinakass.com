@@ -71,7 +71,6 @@ function ResearchScriptsEn() {
       <header className="relative overflow-hidden">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
         <div className="relative mx-[5%] px-4 pt-6 md:px-[clamp(24px,3.5vw,56px)] lg:pt-8">
-          <BackLink href={CASE_HREF}>Back to case study</BackLink>
           <div className="mx-auto max-w-[880px] pt-24 pb-16 lg:pt-32 lg:pb-24">
             <p className="rv mb-6 text-[12px] font-medium tracking-[0.1em] text-accent uppercase md:text-[14px]">Cyberr Technical Tests</p>
             <h1 className="rv-words font-display text-[clamp(36px,6vw,96px)] leading-[0.98] text-ink uppercase">

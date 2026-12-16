@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useContent, useLocale, useSetLocale } from "@/i18n/LocaleProvider";
 import { LOCALES, LOCALE_LABELS } from "@/i18n/config";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -69,6 +70,46 @@ function LangSwitch({ full = false, dark = false, className = "" }: { full?: boo
         );
       })}
     </div>
+  );
+}
+
+/** Куда ведёт «Назад», если вернуться по истории нельзя: на уровень выше (кейс → /work, /work и /about → главная). */
+function parentOf(path: string) {
+  const parts = path.replace(/\/+$/, "").split("/").filter(Boolean);
+  return parts.length > 1 ? "/" + parts.slice(0, -1).join("/") : "/";
+}
+
+/**
+ * Кнопка «Назад» на внутренних страницах: всегда в левом верхнем углу, на одной линии с кнопкой Menu.
+ * Возвращает туда, откуда пришли (если пришли с этого же сайта), иначе — на уровень выше.
+ */
+function BackPill() {
+  const path = usePathname();
+  const router = useRouter();
+  const locale = useLocale();
+  const label = locale === "fr" ? "Retour" : "Back";
+  const parent = parentOf(path);
+  const onClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const nav = (window as unknown as { navigation?: { canGoBack?: boolean } }).navigation;
+    const fromHere = nav?.canGoBack ?? document.referrer.startsWith(location.origin);
+    if (fromHere && window.history.length > 1) router.back();
+    else router.push(parent);
+  };
+  return (
+    <a
+      href={parent}
+      onClick={onClick}
+      aria-label={label}
+      className="group fixed top-4 left-4 z-[60] flex h-10 items-center gap-2 rounded-full border border-ink bg-cream pr-4 pl-1 text-[14px] font-medium text-ink shadow-[0_6px_24px_rgba(0,0,0,.06)] transition-colors duration-300 hover:bg-ink hover:text-cream md:top-6 md:left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)] lg:h-11 lg:text-[16px]"
+    >
+      <span className="grid size-8 place-items-center rounded-full lg:size-9">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-x-0.5" aria-hidden>
+          <path d="M13 7H1m0 0 5-5M1 7l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+      {label}
+    </a>
   );
 }
 
@@ -221,6 +262,7 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
 
   return (
     <>
+      {linkBase && <BackPill />}
       <div
         ref={backdrop}
         onClick={() => setOpen(false)}
