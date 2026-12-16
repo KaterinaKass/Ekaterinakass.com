@@ -29,12 +29,6 @@ export const testimonials: Testimonial[] = [
     "text": "I highly recommend Ekaterina, with whom I had the pleasure of working at Cyberr.\n\nShe brought strong graphic quality to our presentations and successfully standardized our visual identity across both documentation and our SaaS platform. I have consistently received very positive feedback regarding her work from the different teams involved.\n\nResponsive, reliable, calm, and a pleasure to work with, I strongly recommend her."
   },
   {
-    "name": "Vitor Leonardo Esser",
-    "role": "Software Engineer",
-    "photo": "/images/testimonials/vitor-leonardo-esser.jpg",
-    "text": "We worked at Cyberr on the same team, where I focused on development and she led the design efforts. She was responsible for prototyping and refining the designs for our landing page as well as the entire cybersecurity recruitment platform.\n\nHer work consistently balanced creativity with usability, and she always went the extra mile to make sure our designs were both visually appealing and practical for users. Collaborating with her made the development process smoother, as she communicated her ideas clearly and thoughtfully.\n\nI highly recommend Ekaterina for any design role. Her skills, dedication, and attention to detail make her a valuable asset to any team."
-  },
-  {
     "name": "Anyue Wang",
     "role": "Applied AI Engineer",
     "photo": "/images/testimonials/anyue-wang.jpg",
@@ -173,5 +167,11 @@ export const testimonials: Testimonial[] = [
     "name": "Osmar P.",
     "role": "Senior Software Engineer",
     "text": "I highly recommend Ekaterina as a product designer and teammate. We worked together on product and UI features at Cyberr, where she helped shape flows and visuals in a way that made implementation much clearer and smoother. She has a strong eye for detail, prepares design work thoughtfully for development, and cares about consistency across visuals, assets, and light and dark mode. Beyond her design skills, Ekaterina is kind, collaborative, and easy to work with, which makes a real difference in fast-moving product teams."
+  },
+  {
+    "name": "Vitor Leonardo Esser",
+    "role": "Software Engineer",
+    "photo": "/images/testimonials/vitor-leonardo-esser.jpg",
+    "text": "We worked at Cyberr on the same team, where I focused on development and she led the design efforts. She was responsible for prototyping and refining the designs for our landing page as well as the entire cybersecurity recruitment platform.\n\nHer work consistently balanced creativity with usability, and she always went the extra mile to make sure our designs were both visually appealing and practical for users. Collaborating with her made the development process smoother, as she communicated her ideas clearly and thoughtfully.\n\nI highly recommend Ekaterina for any design role. Her skills, dedication, and attention to detail make her a valuable asset to any team."
   }
 ];
