@@ -89,6 +89,13 @@ function BackPill() {
   const locale = useLocale();
   const label = locale === "fr" ? "Retour" : "Back";
   const parent = parentOf(path);
+  // над синим футером кнопка становится как кнопки футера: прозрачная с белой обводкой
+  const [onFooter, setOnFooter] = useState(false);
+  useEffect(() => {
+    if (!document.querySelector("#contact")) return;
+    const st = ScrollTrigger.create({ trigger: "#contact", start: "top 60px", end: "bottom top", onToggle: (self) => setOnFooter(self.isActive) });
+    return () => st.kill();
+  }, [path]);
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const nav = (window as unknown as { navigation?: { canGoBack?: boolean } }).navigation;
@@ -101,7 +108,11 @@ function BackPill() {
       href={parent}
       onClick={onClick}
       aria-label={label}
-      className="group fixed top-4 left-4 z-[60] flex h-10 items-center gap-2 rounded-full border border-ink bg-cream pr-4 pl-1 text-[14px] font-medium text-ink shadow-[0_6px_24px_rgba(0,0,0,.06)] transition-colors duration-300 hover:bg-ink hover:text-cream md:top-6 md:left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)] lg:h-11 lg:text-[16px]"
+      className={`group fixed top-4 left-4 z-[60] flex h-10 items-center gap-2 rounded-full border pr-4 pl-1 text-[14px] font-medium transition-colors duration-300 md:top-6 ${
+        onFooter
+          ? "border-cream/70 bg-transparent text-cream hover:border-cream hover:bg-cream hover:text-accent"
+          : "border-ink bg-cream text-ink shadow-[0_6px_24px_rgba(0,0,0,.06)] hover:bg-ink hover:text-cream"
+      } md:left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)] lg:h-11 lg:text-[16px]`}
     >
       <span className="grid size-8 place-items-center rounded-full lg:size-9">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-x-0.5" aria-hidden>
