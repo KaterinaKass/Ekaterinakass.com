@@ -26,7 +26,8 @@ type Particle = {
 
 const DURATION = 0.75; // сек, полёт одного пикселя
 const SPREAD = 0.9; // сек, разброс стартов по рядам
-const FADE = 0.35; // сек, переход от пикселей к чёткой картинке
+const FADE = 0.25; // сек, переход от пикселей к чёткой картинке
+const SETTLE = 0.25; // сек: чёткая картинка проявляется, пока последние пиксели ещё «доезжают» (без паузы в конце)
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
@@ -131,7 +132,8 @@ export function PixelAssemble({ src, aspect, className = "", columns = 36, wideO
       state = "playing";
       setup();
       const parts = buildParticles();
-      const total = SPREAD + 0.25 + DURATION;
+      // последние пиксели к этому моменту уже почти на месте (easeOutCubic), дальше — сразу переход в чёткую картинку
+      const total = SPREAD + 0.25 + DURATION - SETTLE;
       const t0 = performance.now();
 
       const frame = (now: number) => {

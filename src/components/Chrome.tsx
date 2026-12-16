@@ -281,11 +281,10 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
       />
 
       {/* top/высота совпадают с блоком подписи в Hero.tsx */}
-      <div
-        ref={pill}
-        data-menu-pill
-        className="fixed bottom-10 left-1/2 z-[60] -translate-x-1/2 lg:top-8 lg:right-[calc(5%+24px)] lg:bottom-auto lg:left-auto lg:translate-x-0"
-      >
+      {/* внешний слой только ставит кнопку на место (центр снизу / правый верх); анимации (появление в Hero, уход в футере)
+          двигают внутренний слой, чтобы GSAP не «запекал» сдвиг -50% и кнопка не съезжала при смене ширины окна */}
+      <div className="fixed bottom-10 left-1/2 z-[60] -translate-x-1/2 lg:top-8 lg:right-[calc(5%+24px)] lg:bottom-auto lg:left-auto lg:translate-x-0">
+      <div ref={pill} data-menu-pill className="relative">
         {/* переключатель языка слева от кнопки, на одной линии с ней (десктоп) */}
         <LangSwitch className="absolute top-0 right-[calc(100%+12px)] hidden h-11 lg:flex" />
 
@@ -359,6 +358,7 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
             </span>
           </button>
         </div>
+      </div>
       </div>
 
       <ContactForm open={formOpen} onClose={closeForm} />
