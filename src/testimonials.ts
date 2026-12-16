@@ -97,6 +97,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Ilia Kuznetsov",
     "role": "Senior Full-Stack / Frontend Engineer",
+    "photo": "/images/testimonials/ilia-kuznetsov.jpg",
     "text": "I am writing to provide a heartfelt recommendation for Ekaterina, a talented designer I had the pleasure of working with during our time at Docler Holding. As a Senior Frontend Developer, I had the opportunity to collaborate closely with Ekaterina on the \"MSC\" project, and it was an incredibly positive and fruitful experience.\n\nBeyond their professional abilities, Ekaterina's warm and friendly personality fostered a supportive and enjoyable work environment. Their positive attitude, approachability, and willingness to help others made every workday a pleasant experience. I particularly appreciated our morning coffee chats, which not only rejuvenated our spirits but also set the tone for a productive and collaborative day ahead.\n\nAdditionally, I had the pleasure of collaborating with Ekaterina during a hackathon at Docler Holding, where her creativity and problem-solving skills truly shone. Ekaterina's ability to think outside the box and generate innovative design solutions was impressive.\n\nSincerely,\n\nIlia Kuznetsov,\n\nSenior Frontend Developer\n\nInvestre"
   },
   {
