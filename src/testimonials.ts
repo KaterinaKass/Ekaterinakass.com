@@ -13,7 +13,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Laurent Halimi",
     "role": "Founder & CEO, Cyberr.ai",
-    "photo": "/images/testimonials/laurent-halimi.jpg",
+    "photo": "/images/testimonials/laurent-halimi-v2.jpg",
     "text": "I had the opportunity to work with Ekaterina as a UX Designer, where she contributed to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
   },
   {
