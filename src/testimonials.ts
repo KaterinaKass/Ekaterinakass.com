@@ -5,6 +5,12 @@ export type Testimonial = { name: string; role: string; photo?: string; text: st
 
 export const testimonials: Testimonial[] = [
   {
+    "name": "Artem Antonenko",
+    "role": "CTO of Skillbourg.com",
+    "photo": "/images/testimonials/artem-antonenko.jpg",
+    "text": "I had the pleasure of working with Kate for two years at Docler Holding. Kate was an invaluable asset to our team, consistently demonstrating creativity, initiative, and a positive attitude.\n\nKate brought a fresh and innovative perspective to every project, infusing her designs with a unique blend of creativity and practicality. Her ability to think outside the box resulted in visually stunning and engaging designs that never failed to impress. Kate was never afraid to push boundaries and explore new ideas, making her an exceptional contributor to our team.\n\nIn addition to her design skills, Kate was also highly proactive and took the initiative to organize various events for our team. Her dedication to fostering a positive and collaborative work environment was evident in her efforts to bring the team together through team-building activities and celebrations. Her ability to balance her workload while coordinating these events was truly admirable.\n\nWhat truly sets Kate apart is her humble and positive demeanor. Despite her outstanding skills and accomplishments, Kate always remained approachable, open to feedback, and eager to learn and grow. Her humility and willingness to collaborate with others made her a pleasure to work with, and she truly contributed to the positive atmosphere within our team.\n\nI have no doubt that Kate will continue to thrive and excel in her future endeavors. Her creativity, initiative, and positive attitude make her a valuable asset to any organization. I wholeheartedly recommend Kate and am confident that she will make a significant impact wherever she goes."
+  },
+  {
     "name": "Melissa Weston",
     "role": "Country Manager Germany, Tise",
     "photo": "/images/testimonials/melissa-weston-v2.jpg",
@@ -57,12 +63,6 @@ export const testimonials: Testimonial[] = [
     "role": "Staff Software Engineer",
     "photo": "/images/testimonials/eduardo-moniz.jpg",
     "text": "Ekaterina is a great designer with a positive attitude"
-  },
-  {
-    "name": "Artem Antonenko",
-    "role": "CTO of Skillbourg.com",
-    "photo": "/images/testimonials/artem-antonenko.jpg",
-    "text": "I had the pleasure of working with Kate for two years at Docler Holding. Kate was an invaluable asset to our team, consistently demonstrating creativity, initiative, and a positive attitude.\n\nKate brought a fresh and innovative perspective to every project, infusing her designs with a unique blend of creativity and practicality. Her ability to think outside the box resulted in visually stunning and engaging designs that never failed to impress. Kate was never afraid to push boundaries and explore new ideas, making her an exceptional contributor to our team.\n\nIn addition to her design skills, Kate was also highly proactive and took the initiative to organize various events for our team. Her dedication to fostering a positive and collaborative work environment was evident in her efforts to bring the team together through team-building activities and celebrations. Her ability to balance her workload while coordinating these events was truly admirable.\n\nWhat truly sets Kate apart is her humble and positive demeanor. Despite her outstanding skills and accomplishments, Kate always remained approachable, open to feedback, and eager to learn and grow. Her humility and willingness to collaborate with others made her a pleasure to work with, and she truly contributed to the positive atmosphere within our team.\n\nI have no doubt that Kate will continue to thrive and excel in her future endeavors. Her creativity, initiative, and positive attitude make her a valuable asset to any organization. I wholeheartedly recommend Kate and am confident that she will make a significant impact wherever she goes."
   },
   {
     "name": "Tiago Medeiros",
