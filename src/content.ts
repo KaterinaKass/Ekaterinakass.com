@@ -94,7 +94,7 @@ export const content = {
       { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
       { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg" },
       { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
-      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v2.webp" },
+      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -361,7 +361,7 @@ export const content = {
         years: "",
         result: "10 steps",
         resultNote: "From resume to a profile ready for AI matching",
-        cover: "/images/cases/cyberr-onboarding/onb-cover-v2.webp",
+        cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp",
       },
       {
         name: "Fintech App Design",

@@ -280,6 +280,8 @@ export function Services() {
     // а свои линии (SideLines) блок рисует под карточками
     <div ref={root} className="relative z-[45]">
       <section id="services" className="relative w-full overflow-hidden bg-cream pt-16 pb-24 md:pt-[120px] md:pb-[160px]">
+        {/* сетка, как в первом экране: только вверху, к карточкам плавно уходит в фон */}
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[460px] [mask-image:linear-gradient(to_bottom,black_0%,black_35%,transparent_100%)] md:h-[560px]" />
         <SideLines />
         {/* заголовок и подзаголовок — тем же стилем, что у «Work I've shipped» */}
         <div className="svc-head relative z-[3] px-6 text-center md:px-[5%]">
