@@ -88,7 +88,7 @@ export const contentFr: Content = {
   process: {
     title: ["Le processus", "fait le produit."],
     intro:
-      "Un bon produit n’est jamais un heureux hasard. Il naît de questions posées tôt, de preuves honnêtes et du courage de dire non à ce qui ne sert pas l’utilisateur. Et un prototypage très rapide avec des outils d’IA, appuyé sur un design system.",
+      "Un bon produit n’est jamais un heureux hasard. Il naît de questions posées tôt, de preuves honnêtes et du\ncourage de dire non à ce qui ne sert pas l’utilisateur. Et un prototypage très rapide avec des outils d’IA.",
     pillars: [
       { icon: "research", title: "Guidé par la recherche", text: "Chaque décision part de preuves : entretiens, tests utilisateurs et analytics passent avant la première maquette." },
       { icon: "systems", title: "Systèmes évolutifs", text: "Des composants et des tokens pensés pour durer au-delà d’une fonctionnalité. Un design system est une infrastructure partagée par toute l’équipe." },

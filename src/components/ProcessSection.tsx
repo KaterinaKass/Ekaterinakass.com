@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { DndContext, DragOverlay, PointerSensor, closestCenter, defaultDropAnimationSideEffects, useSensor, useSensors, type DropAnimation } from "@dnd-kit/core";
 import { SortableContext, arrayMove, useSortable } from "@dnd-kit/sortable";
 import { content } from "@/content";
@@ -283,7 +283,7 @@ export function DotIconField({ icon, tone }: { icon: ReactNode; tone: Tone }) {
 export const TONES = {
   accent: { tile: "border-accent bg-accent text-cream", text: "text-cream/80", dots: { rgb: [247, 241, 237], base: 0.09, hover: 0.22 } },
   dark: { tile: "border-ink bg-ink text-cream", text: "text-cream/70", dots: { rgb: [247, 241, 237], base: 0.07, hover: 0.18 } },
-  plain: { tile: "border-black/[7%] bg-white text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
+  plain: { tile: "border-accent/40 bg-white text-ink", text: "text-muted", dots: { rgb: [36, 36, 36], base: 0.05, hover: 0.14 } },
 } satisfies Record<string, { tile: string; text: string; dots: Tone }>;
 
 // наведение: плитка мягко приподнимается (кроме плитки навыков — там при наведении падают теги), под ней появляется голубая тень (translate не мешает входной анимации GSAP)
@@ -657,7 +657,7 @@ function SkillsTile({ className }: { className: string }) {
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-black/[7%] bg-white p-5 md:p-[26px] ${className}`}>
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-accent/40 bg-white p-5 md:p-[26px] ${className}`}>
       {/* кнопка — только для тача: с мышью теги падают от наведения */}
       {!calm && !canHover && (
         <button
@@ -761,7 +761,16 @@ export function ProcessSection() {
                 <SplitChars text={copy.title[1]} charClass="process-char" />
               </span>
             </h2>
-            <p className="process-fade max-w-[420px] text-[16px] leading-[1.5] text-muted md:text-[18px]">{copy.intro}</p>
+            <p className="process-fade max-w-[420px] text-[16px] leading-[1.5] text-muted md:text-[18px]">
+              {/* \n в тексте — перенос строки только на десктопе */}
+              {copy.intro.split("\n").map((part, k) => (
+                <Fragment key={k}>
+                  {k > 0 && <br className="hidden md:block" />}
+                  {k > 0 && <span className="md:hidden"> </span>}
+                  {part}
+                </Fragment>
+              ))}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:auto-rows-[minmax(140px,auto)]">
