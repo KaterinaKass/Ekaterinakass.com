@@ -282,12 +282,12 @@ export function Services() {
                 key={s.title}
                 href={services.hoverHref}
                 draggable={false}
-                className="svc-card group relative block aspect-square w-[calc(100vw-48px)] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[40vw]"
+                className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[35vw]"
               >
                 {/* однотонный тёмный, как блок «Recommended by great teams»; при наведении — свет-шлейф за мышью, как на DevFest */}
                 <CursorTrail />
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[32px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(36px,4.2vw,60px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                <h3 className="font-display absolute top-1/2 left-1/2 w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 text-center text-[28px] leading-[1.05] text-cream uppercase transition-opacity duration-300 md:text-[clamp(28px,2.8vw,44px)] md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                   {s.title}
                 </h3>
               </a>

@@ -6,6 +6,20 @@ import { testimonials as all } from "@/testimonials";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { SplitText } from "gsap/SplitText";
 import { SplitChars } from "./SplitChars";
+import Image from "next/image";
+
+function Avatar({ photo }: { photo?: string }) {
+  const box = "relative size-14 shrink-0 overflow-hidden rounded-full ring-1 ring-cream/15 md:size-16";
+  if (photo) return <span className={box}><Image src={photo} alt="" fill sizes="64px" className="object-cover" /></span>;
+  return (
+    <span className={`${box} bg-gradient-to-br from-[#5aa4ff] to-accent`} aria-hidden>
+      <svg viewBox="0 0 64 64" className="absolute inset-0 size-full">
+        <circle cx="32" cy="26" r="11" fill="#fff" fillOpacity=".92" />
+        <path d="M10 62c2-13 11-21 22-21s20 8 22 21z" fill="#fff" fillOpacity=".92" />
+      </svg>
+    </span>
+  );
+}
 
 gsap.registerPlugin(SplitText);
 
@@ -249,8 +263,9 @@ export function Testimonials() {
           <svg className="reviews-fade mb-8 hidden text-accent md:block" width="36" height="28" viewBox="0 0 36 28" fill="currentColor" aria-hidden>
             <path d="M0 16.5C0 7.9 4.9 1.9 13.3 0l1.4 3.6C9.9 5.2 7.5 8.3 7.2 12.4H14V28H0V16.5Zm21 0C21 7.9 25.9 1.9 34.3 0l1.4 3.6c-4.8 1.6-7.2 4.7-7.5 8.8H35V28H21V16.5Z" />
           </svg>
-          {/* аватарки скрыты: только имя и должность */}
+          {/* аватарка с LinkedIn; у кого фото нет — нарисованная нейтральная персона */}
           <div className="reviews-person reviews-fade flex items-center gap-4 max-md:min-h-[65px]">
+            <Avatar key={t.name} photo={t.photo} />
             <div className="min-w-0">
               <p className="text-[18px] leading-tight font-medium text-cream">{t.name}</p>
               <p className="mt-1 text-[14px] leading-snug text-cream/50">{t.role}</p>
