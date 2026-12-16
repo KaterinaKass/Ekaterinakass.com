@@ -86,15 +86,15 @@ export const content = {
     next: "Next project",
     items: [
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
-      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover.jpg" },
+      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v2.jpg" },
       { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
-      { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover.webp" },
+      { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
-      { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover.jpg" },
-      { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover.jpg" },
-      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover.webp" },
+      { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg" },
+      { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
+      { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v2.webp" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -343,7 +343,7 @@ export const content = {
         years: "",
         result: "Live site",
         resultNote: "Agency site with packages and online ordering",
-        cover: "/images/cases/belval/belval-cover.jpg",
+        cover: "/images/cases/belval/belval-cover-v2.jpg",
       },
       {
         name: "Cyberr technical tests",
@@ -352,7 +352,7 @@ export const content = {
         years: "",
         result: "Skills, not CVs",
         resultNote: "Practical tests for security hiring",
-        cover: "/images/cases/cyberr-tests/tests-cover.webp",
+        cover: "/images/cases/cyberr-tests/tests-cover-v2.webp",
       },
       {
         name: "Cyberr onboarding",
@@ -361,7 +361,7 @@ export const content = {
         years: "",
         result: "10 steps",
         resultNote: "From resume to a profile ready for AI matching",
-        cover: "/images/cases/cyberr-onboarding/onb-cover.webp",
+        cover: "/images/cases/cyberr-onboarding/onb-cover-v2.webp",
       },
       {
         name: "Fintech App Design",
@@ -406,7 +406,7 @@ export const content = {
         years: "",
         result: "4 formats",
         resultNote: "Pitch deck, sales decks, brochure, business cards",
-        cover: "/images/cases/cyberr-brand/brand-cover.jpg",
+        cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg",
       },
       {
         name: "Cyberr blue",
@@ -415,7 +415,7 @@ export const content = {
         years: "",
         result: "5 formats",
         resultNote: "Landing, partnership, mobile, deck, LinkedIn",
-        cover: "/images/cases/cyberr-blue/blue-cover.jpg",
+        cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg",
       },
     ] as {
       name: string;
