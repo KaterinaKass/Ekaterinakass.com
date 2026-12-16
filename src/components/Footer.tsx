@@ -144,12 +144,12 @@ export function Footer() {
         {/* обёртка имени — опора для персонажа: он по высоте ровно в блок с именем и не выходит за него
             (на десктопе с запасом под покачивание) */}
         <div ref={nameBox} className="relative">
-        <p className="footer-name font-display cursor-default text-center text-[26vw] leading-[0.9] whitespace-nowrap text-[#009AF7] uppercase select-none md:text-[clamp(40px,14vw,240px)]">
+        <p className="footer-name font-display cursor-default text-center text-[26vw] leading-[0.9] whitespace-nowrap text-[#009AF7] uppercase select-none md:text-[16.5vw] lg:text-[clamp(40px,14vw,240px)]">
           <span className="flex justify-center"><SplitChars text={hero.firstLine} charClass="footer-name-char" /></span>
           <span className="flex justify-center"><SplitChars text={hero.secondLine} charClass="footer-name-char" /></span>
         </p>
         {/* на мобильном персонаж на 40% выше блока с именем, чтобы его было лучше видно */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140%] md:h-[calc(100%-2*var(--bob))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140%] lg:h-[calc(100%-2*var(--bob))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
           <PixelAssemble
             src={footer.avatar}
             aspect={footer.avatarAspect}

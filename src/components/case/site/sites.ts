@@ -2,14 +2,14 @@ import type { SiteData } from "./SiteCase";
 
 /* Кейсы живых сайтов: DevFest Luxembourg (№5) и Cyberr (№7). Скриншоты сняты с живых сайтов. */
 
-const devfestImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/devfest/devfest-${kind}-0${n}.jpg`;
+const devfestImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/devfest/devfest-${kind}-v2-0${n}.jpg`;
 const cyberrImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/cyberr-site/cyberr-${kind}-0${n}.jpg`;
 
 const DEVFEST_URL = "https://devfest-luxembourg.vercel.app";
 const CYBERR_URL = "https://cyberr.ai";
 
 export const devfest: SiteData = {
-  host: "devfest-luxembourg.vercel.app",
+  host: "devfest.lu",
   desktop: [1, 2, 3, 4, 5, 6].map((n) => devfestImg("desktop", n)),
   mobile: [1, 2, 3].map((n) => devfestImg("mobile", n)),
   en: {
