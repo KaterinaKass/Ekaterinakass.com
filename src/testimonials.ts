@@ -37,6 +37,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Anyue Wang",
     "role": "Applied AI Engineer",
+    "photo": "/images/testimonials/anyue-wang.jpg",
     "text": "Ekaterina is an exceptional UI/UX designer and a wonderful colleague to work with. She is hardworking, patient, and open-minded, always willing to explore new ideas and perspectives.\n\nShe manages urgent tasks efficiently without compromising quality, and her calm, thoughtful approach makes even challenging situations easier to handle. Beyond her technical skills, she brings insightful and inspiring ideas that truly elevate the team's work."
   },
   {
