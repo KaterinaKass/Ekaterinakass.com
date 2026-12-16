@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { backOut, CARD_ENTER, cardJitter, SideLines } from "./ShippedWork";
-import { CursorTrail } from "./CursorTrail";
 import { SliderArrows } from "./SliderArrows";
 
 const DRAG_THRESHOLD = 5; // px до начала перетаскивания мышью
@@ -31,6 +30,23 @@ const noop = () => () => {};
  * Десктоп: карточки 40vw, ч/б, при наведении цветные и название ярче, за курсором едет кружок «View work»,
  * стрелки под карточками. Телефон: карточки на всю ширину (−48px), сразу цветные, листание свайпом.
  */
+/** Наведение на карточку услуги: координаты курсора для света и наклон иконки (только мышь). */
+function spot(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  el.style.setProperty("--mx", `${x * 100}%`);
+  el.style.setProperty("--my", `${y * 100}%`);
+  el.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y) * 22}deg`);
+  el.style.setProperty("--tz", "30px");
+}
+function unspot(e: React.PointerEvent<HTMLElement>) {
+  for (const k of ["--rx", "--ry", "--tz"]) e.currentTarget.style.removeProperty(k);
+}
+
 export function Services() {
   const { services } = useContent();
   const root = useRef<HTMLDivElement>(null);
@@ -283,17 +299,23 @@ export function Services() {
                 href={services.hoverHref}
                 draggable={false}
                 className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[6%] bg-[#17161d] select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[35vw]"
-                style={{ backgroundImage: "radial-gradient(60% 70% at 78% 30%, rgba(3,136,238,.22), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(170,60,255,.16), transparent 70%)" }}
+                style={{ backgroundImage: "radial-gradient(60% 70% at 78% 30%, rgba(3,136,238,.2), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(3,136,238,.1), transparent 70%)" }}
+                onPointerMove={spot}
+                onPointerLeave={unspot}
               >
-                {/* тёмная карточка с мягким синим свечением, стеклянная 3D-иконка справа, текст слева снизу; при наведении — шлейф, как на DevFest */}
-                <CursorTrail />
-                <img
-                  src={`/images/services/${s.icon}.webp`}
-                  alt=""
-                  aria-hidden
-                  draggable={false}
-                  className="pointer-events-none absolute top-[6%] right-[4%] w-[50%] mix-blend-screen transition-transform duration-500 ease-out md:group-hover:-translate-y-2 md:group-hover:scale-[1.05] md:group-hover:-rotate-3"
-                />
+                {/* тёмная карточка с мягким синим свечением, стеклянная 3D-иконка справа, текст слева снизу.
+                    Наведение: синий свет идёт за курсором, край карточки подсвечивается рядом с курсором, иконка наклоняется к мыши */}
+                <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 md:group-hover:opacity-100" style={{ background: "radial-gradient(380px circle at var(--mx,70%) var(--my,30%), rgba(3,136,238,.32), transparent 65%)" }} />
+                <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl p-px opacity-0 transition-opacity duration-500 md:group-hover:opacity-100" style={{ background: "radial-gradient(240px circle at var(--mx,70%) var(--my,30%), rgba(140,200,255,.95), transparent 70%)", WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude" }} />
+                <span aria-hidden className="pointer-events-none absolute top-[6%] right-[4%] w-[50%] mix-blend-screen [perspective:700px]">
+                  <img
+                    src={`/images/services/${s.icon}.webp`}
+                    alt=""
+                    draggable={false}
+                    className="block w-full transition-[transform,filter] duration-300 ease-out md:group-hover:brightness-125"
+                    style={{ transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px))" }}
+                  />
+                </span>
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
                 <div className="pointer-events-none absolute right-5 bottom-5 left-5 md:right-6 md:bottom-6 md:left-6">
                   <h3 className="font-display text-[26px] leading-[1.05] text-cream uppercase md:text-[clamp(24px,2.3vw,36px)]">{s.title}</h3>
