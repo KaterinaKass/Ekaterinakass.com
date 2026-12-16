@@ -10,11 +10,6 @@ export const testimonials: Testimonial[] = [
     "text": "I had the pleasure of working with Ekaterina during a website design project, and she brought solid Figma skills and a calm, organised approach to the collaboration. She was reliable, receptive to feedback, and committed to delivering on the brief. Anyone looking for a dependable designer with a good foundation in product design would be in safe hands."
   },
   {
-    "name": "Osmar P.",
-    "role": "Senior Software Engineer",
-    "text": "I highly recommend Ekaterina as a product designer and teammate. We worked together on product and UI features at Cyberr, where she helped shape flows and visuals in a way that made implementation much clearer and smoother. She has a strong eye for detail, prepares design work thoughtfully for development, and cares about consistency across visuals, assets, and light and dark mode. Beyond her design skills, Ekaterina is kind, collaborative, and easy to work with, which makes a real difference in fast-moving product teams."
-  },
-  {
     "name": "Laurent Halimi",
     "role": "Founder & CEO, Cyberr.ai",
     "text": "I had the opportunity to work with Ekaterina as a UX Designer, where she contributed to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
@@ -167,5 +162,10 @@ export const testimonials: Testimonial[] = [
     "role": "Entrepreneur",
     "photo": "/images/testimonials/roman-os.jpg",
     "text": "Ekaterina is high experienced, reliably, versatile  . Able to understand what are needed and quickly produce excellent results."
+  },
+  {
+    "name": "Osmar P.",
+    "role": "Senior Software Engineer",
+    "text": "I highly recommend Ekaterina as a product designer and teammate. We worked together on product and UI features at Cyberr, where she helped shape flows and visuals in a way that made implementation much clearer and smoother. She has a strong eye for detail, prepares design work thoughtfully for development, and cares about consistency across visuals, assets, and light and dark mode. Beyond her design skills, Ekaterina is kind, collaborative, and easy to work with, which makes a real difference in fast-moving product teams."
   }
 ];
