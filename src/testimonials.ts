@@ -25,6 +25,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Mehdi Joubeir",
     "role": "Managing Director at Cyberr, Benelux",
+    "photo": "/images/testimonials/mehdi-joubeir.jpg",
     "text": "I highly recommend Ekaterina, with whom I had the pleasure of working at Cyberr.\n\nShe brought strong graphic quality to our presentations and successfully standardized our visual identity across both documentation and our SaaS platform. I have consistently received very positive feedback regarding her work from the different teams involved.\n\nResponsive, reliable, calm, and a pleasure to work with, I strongly recommend her."
   },
   {
