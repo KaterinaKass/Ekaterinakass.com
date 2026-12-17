@@ -123,8 +123,8 @@ export function Statement() {
         <DotGrid className="absolute inset-0 h-full w-full" />
         <div className="relative z-10 flex w-full items-center">
           <div className="statement-line ml-[5%] hidden h-px flex-1 origin-left bg-[#5a5a5a] md:block" />
-          {/* мобильный: текст слева (отступ 9%, ширина 84%), «10+ years» отдельной крупной строкой; с md — по центру */}
-          <p className="mr-auto ml-[9%] w-[84%] text-left text-[9.8vw] leading-[1.08] text-cream md:mx-0 md:w-auto md:px-6 md:text-center md:text-[clamp(32px,5vw,64px)] md:leading-[1.14]">
+          {/* мобильный: текст слева (отступ 5%, ширина 90%, кегль 9.2vw — фраза после «10+ years» ровно в 3 строки), «10+ years» отдельной крупной строкой; с md — по центру */}
+          <p className="mr-auto ml-[5%] w-[90%] text-left text-[9.2vw] leading-[1.08] text-cream md:mx-0 md:w-auto md:px-6 md:text-center md:text-[clamp(32px,5vw,64px)] md:leading-[1.14]">
             {statement.words.map((w, i) => (
               <Fragment key={i}>
                 {w.br && <br className="hidden md:block" />}
@@ -135,7 +135,14 @@ export function Statement() {
                       : "inline-block"
                   }`}
                 >
-                  {w.text}
+                  {w.mobile ? (
+                    <>
+                      <span className="md:hidden">{w.mobile}</span>
+                      <span className="hidden md:inline">{w.text}</span>
+                    </>
+                  ) : (
+                    w.text
+                  )}
                 </span>{" "}
               </Fragment>
             ))}
