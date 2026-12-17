@@ -6,6 +6,7 @@ import { DndContext, DragOverlay, PointerSensor, closestCenter, defaultDropAnima
 import { SortableContext, arrayMove, useSortable } from "@dnd-kit/sortable";
 import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
+import { packRows, PACK_MQ } from "@/lib/packRows";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { SplitChars } from "./SplitChars";
 
@@ -507,8 +508,7 @@ function DotsHover() {
 
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
-// на телефоне теги растягиваются на всю строку (max-md:grow), чтобы после переноса длинного тега справа не оставалось пустоты
-const PILL = "inline-flex select-none items-center justify-center rounded-full max-md:grow bg-accent px-3.5 py-[15px] text-[14px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
+const PILL = "inline-flex select-none items-center rounded-full bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
 
 function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
@@ -548,6 +548,33 @@ function SkillsTile({ className }: { className: string }) {
   const els = useRef(new Map<string, HTMLLIElement>());
   const sim = useRef<{ stop: () => void } | null>(null);
   const lastSwap = useRef({ x: -Infinity, y: -Infinity });
+  const list = useRef<HTMLUListElement>(null);
+
+  // телефон: теги расставляются так, чтобы строки заполнялись плотно, без пустот справа (packRows).
+  // Пересчёт — при смене ширины плитки; порядок после перетаскивания пользователем не трогаем, пока ширина та же.
+  useEffect(() => {
+    const ul = list.current;
+    if (!ul) return;
+    let lastW = 0;
+    const pack = () => {
+      const w = ul.clientWidth;
+      if (!window.matchMedia(PACK_MQ).matches || !w || w === lastW || modeRef.current !== "sorted") return;
+      lastW = w;
+      setItems((cur) => {
+        const widths = cur.map((l) => els.current.get(l)?.offsetWidth ?? 0);
+        if (widths.some((x) => !x)) return cur;
+        const next = packRows(widths, w, parseFloat(getComputedStyle(ul).columnGap) || 0).map((i) => cur[i]);
+        return next.join() === cur.join() ? cur : next;
+      });
+    };
+    const ro = new ResizeObserver(pack);
+    ro.observe(ul);
+    document.fonts?.ready.then(() => {
+      lastW = 0;
+      pack();
+    });
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- настройка «меньше движения» известна только в браузере
@@ -654,11 +681,18 @@ function SkillsTile({ className }: { className: string }) {
     if (modeRef.current === "physics") tidy();
   };
 
+  // телефон: кнопки-бомбочки нет, поэтому теги роняет касание плитки; второе касание ставит их на место
+  const onTileTap = () => {
+    if (canHover || calm || active || !window.matchMedia(PACK_MQ).matches) return;
+    if (modeRef.current === "sorted") explode();
+    else if (modeRef.current === "physics") tidy();
+  };
+
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: S.dragDistance } }));
   const sorted = mode === "sorted";
 
   return (
-    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-accent/40 bg-white p-5 md:p-[26px] ${className}`}>
+    <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} onClick={onTileTap} className={`${TILE_BASE} flex items-center border-accent/40 bg-white p-5 md:p-[26px] ${className}`}>
       {/* кнопка — только для тача: с мышью теги падают от наведения; на телефоне её нет совсем (просьба владельца) */}
       {!calm && !canHover && (
         <button
@@ -695,7 +729,7 @@ function SkillsTile({ className }: { className: string }) {
       >
         {/* теги сразу меняются местами в списке, поэтому сдвигать соседей не нужно */}
         <SortableContext items={items} strategy={() => null}>
-          <ul className="flex flex-wrap gap-[10px] md:pr-10">
+          <ul ref={list} className="flex flex-wrap gap-[10px] md:pr-10">
             {items.map((label) => (
               <Skill key={label} label={label} interactive={sorted} register={register} />
             ))}

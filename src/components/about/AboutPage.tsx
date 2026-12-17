@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
+import { packRows, PACK_MQ } from "@/lib/packRows";
 import { SplitChars } from "@/components/SplitChars";
 import { ContactFormBody } from "@/components/ContactForm";
 import { DotIconField, LineIcon, Odometer, TONES } from "@/components/ProcessSection";
@@ -307,6 +308,26 @@ function tiltChip(e: MouseEvent<HTMLElement>) {
 function Services() {
   const copy = useContent().about;
   const root = useRef<HTMLElement>(null);
+  const servicesList = useRef<HTMLUListElement>(null);
+
+  // телефон: порядок чипов (CSS order) подбирается под ширину, чтобы строки заполнялись без пустот справа
+  useEffect(() => {
+    const ul = servicesList.current;
+    if (!ul) return;
+    const pack = () => {
+      const lis = [...ul.children] as HTMLElement[];
+      if (!window.matchMedia(PACK_MQ).matches) {
+        lis.forEach((li) => (li.style.order = ""));
+        return;
+      }
+      const order = packRows(lis.map((li) => li.offsetWidth), ul.clientWidth, parseFloat(getComputedStyle(ul).columnGap) || 0);
+      order.forEach((idx, pos) => (lis[idx].style.order = String(pos)));
+    };
+    const ro = new ResizeObserver(pack);
+    ro.observe(ul);
+    document.fonts?.ready.then(pack);
+    return () => ro.disconnect();
+  }, []);
 
   useGsap(root, ({ q }) => {
     const mm = gsap.matchMedia();
@@ -330,14 +351,14 @@ function Services() {
               <SplitChars text={copy.servicesTitle[1]} charClass="services-char" />
             </span>
           </h2>
-          {/* на телефоне чипы растягиваются и заполняют строку целиком — без пустот справа, когда длинный чип переносится.
+          {/* на телефоне порядок чипов подбирается так, чтобы строки заполнялись плотно, без пустот справа (packRows).
               Чипы без обводки (чтобы не путались с контурными кнопками): заливка в тон плитки, иконка; при наведении — чёрная рамка в 2px от плашки, подъём и случайный наклон */}
-          <ul className="flex flex-wrap content-start gap-2 md:gap-2.5">
+          <ul ref={servicesList} className="flex flex-wrap content-start gap-2 md:gap-2.5">
             {copy.services.map((s) => (
-              <li key={s.label} className="service-tag max-md:grow">
+              <li key={s.label} className="service-tag">
                 <span
                   onMouseEnter={tiltChip}
-                  className="group flex items-center gap-2 rounded-xl bg-[#efe7e1] max-md:justify-center py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
+                  className="group flex items-center gap-2 rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
                 >
                   <span className="text-accent transition-[rotate,scale] duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                     <LineIcon size={20}>{SERVICE_ICONS[s.icon]}</LineIcon>
