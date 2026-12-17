@@ -1,7 +1,8 @@
 // Рекомендации с LinkedIn (linkedin.com/in/ekaterinakass/details/recommendations). Порядок как на LinkedIn, новые сверху.
 // photo: путь в public; сейчас на сайте не показывается (аватарки скрыты). Абзацы в text разделены пустой строкой.
 
-export type Testimonial = { name: string; role: string; photo?: string; text: string };
+// project — подпись-ссылка под отзывом от владельца сайта (не часть цитаты): о каком проекте этот отзыв
+export type Testimonial = { name: string; role: string; photo?: string; text: string; project?: { label: string; href: string } };
 
 export const testimonials: Testimonial[] = [
   {
@@ -20,6 +21,7 @@ export const testimonials: Testimonial[] = [
     "name": "Laurent Halimi",
     "role": "Founder & CEO, Cyberr.ai",
     "photo": "/images/testimonials/laurent-halimi-v3.jpg",
+    "project": { "label": "Project: Technical Tests, gamified skill checks for cybersecurity professionals", "href": "/work/cyberr-technical-tests" },
     "text": "I have the opportunity to work with Ekaterina as a UX Designer, and she contributes to several key product initiatives. She brings a thoughtful, user-centered approach to design and is always keen to understand both user needs and business goals."
   },
   {

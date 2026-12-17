@@ -320,6 +320,19 @@ export function Testimonials() {
                       <path d="M1 1.5l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </button>
+                {/* подпись от владельца сайта, не часть цитаты: о каком проекте отзыв, со ссылкой на кейс */}
+                {item.project && (
+                  <a
+                    href={item.project.href}
+                    tabIndex={current ? 0 : -1}
+                    className="group/proj mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-cream/25 px-4 py-2.5 text-[14px] leading-snug text-cream/75 transition-colors hover:border-cream/60 hover:text-cream md:text-[15px]"
+                  >
+                    <span>{item.project.label}</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="shrink-0 transition-transform duration-300 group-hover/proj:translate-x-0.5">
+                      <path d="M1 7h12m0 0L8 2m5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                )}
               </div>
             );
           })}

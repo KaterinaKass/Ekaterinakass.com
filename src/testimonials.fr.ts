@@ -1,5 +1,5 @@
 // Переводы рекомендаций на французский. Ключ — name из src/testimonials.ts (имена не переводятся).
-export const testimonialsFr: Record<string, { role: string; text: string }> = {
+export const testimonialsFr: Record<string, { role: string; text: string; project?: { label: string; href: string } }> = {
   "Melissa Weston": {
     role: "Country Manager Allemagne, Tise",
     text: "J'ai le plaisir de travailler avec Ekaterina sur un projet de design de site web. Elle apporte de solides compétences sur Figma ainsi qu'une approche calme et organisée de notre collaboration. Elle se montre fiable, à l'écoute des retours et engagée à respecter le brief. Toute personne à la recherche d'une designer sur qui compter, avec de bonnes bases en product design, serait entre de bonnes mains.",
@@ -10,6 +10,7 @@ export const testimonialsFr: Record<string, { role: string; text: string }> = {
   },
   "Laurent Halimi": {
     role: "Fondateur & CEO, Cyberr.ai",
+    project: { label: "Projet : Technical Tests, des tests ludiques pour évaluer les compétences des pros de la cybersécurité", href: "/work/cyberr-technical-tests" },
     text: "J'ai l'occasion de travailler avec Ekaterina en tant que UX Designer, et elle contribue à plusieurs initiatives produit clés. Elle adopte une approche du design réfléchie et centrée sur l'utilisateur, et cherche toujours à comprendre à la fois les besoins des utilisateurs et les objectifs business.",
   },
   "Daniel Oliveira": {
