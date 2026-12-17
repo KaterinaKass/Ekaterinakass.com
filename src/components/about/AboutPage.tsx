@@ -553,7 +553,7 @@ function Community() {
                 rel="noopener noreferrer"
                 className="community-card group flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
               >
-                <div className={`relative aspect-[16/9] overflow-hidden ${c.logo ? "bg-[#efe7e1]" : ""}`}>
+                <div className={`relative aspect-[16/9] overflow-hidden ${c.logo ? "bg-[#e6f2fe] bg-[radial-gradient(80%_75%_at_100%_0%,rgba(3,136,238,.16),transparent_70%)]" : ""}`}>
                   <Image
                     src={c.image}
                     alt={c.alt}
