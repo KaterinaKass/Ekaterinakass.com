@@ -75,7 +75,7 @@ const AVATAR_BOB = 6;
 // надпись прокручивается вверх на свою копию, значок слегка поворачивается. Слева отступ на 2px меньше:
 // у значков внутри 20px-рамки есть пустое поле, и без этой поправки содержимое визуально съезжает вправо.
 const OUTLINE_BTN =
-  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
+  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 sm:justify-start overflow-hidden rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
 
 const BTN_EASE = "transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0";
 
@@ -208,8 +208,9 @@ export function Footer() {
 
         <div className="flex w-full flex-col items-center gap-8 md:w-auto md:items-end md:gap-5">
           <div className="flex w-full flex-col items-center gap-4 md:w-auto md:items-end md:gap-2.5">
-            {/* две кнопки с обводкой: форма и WhatsApp; на телефоне одна под другой */}
-            <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            {/* две кнопки с обводкой: форма и WhatsApp; на телефоне одна под другой. С 640px — сетка из двух равных колонок:
+                кнопки одной ширины, значок и надпись прижаты влево, поэтому начинаются в одном месте */}
+            <div className="flex w-full flex-col items-stretch gap-3 sm:grid sm:grid-cols-2">
               <button type="button" onClick={() => setFormOpen(true)} aria-haspopup="dialog" className={OUTLINE_BTN}>
                 <OutlineBtnInner icon={<EnvelopeIcon />} label={footer.reachOut} />
               </button>

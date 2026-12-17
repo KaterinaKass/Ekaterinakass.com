@@ -176,7 +176,7 @@ export const content = {
     avatarAspect: 893 / 1750, // ширина / высота картинки персонажа
     lead: "Let's make something",
     big: ["IMPACTFUL", "AND STRIKING"],
-    reachOut: "Start a conversation",
+    reachOut: "Send a quick message", // по ширине почти как «Contact via WhatsApp» (157 и 155 px), кнопки выглядят парой
     // https://wa.me/<номер без + и пробелов>: +352 691 150 597
     whatsapp: { label: "Contact via WhatsApp", href: "https://wa.me/352691150597" },
     orEmail: "or email directly: ",
