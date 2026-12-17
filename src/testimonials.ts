@@ -67,7 +67,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Tiago Medeiros",
     "role": "Senior Account Manager",
-    "photo": "/images/testimonials/tiago-medeiros.jpg",
+    "photo": "/images/testimonials/tiago-medeiros-v2.jpg",
     "text": "Always ready to help and execute the tasks on a timely manner"
   },
   {
