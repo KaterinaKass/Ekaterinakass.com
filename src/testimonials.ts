@@ -136,7 +136,7 @@ export const testimonials: Testimonial[] = [
     "name": "Nikita",
     "role": "Software Engineer / Backend TechLead / Highload expert",
     "photo": "/images/testimonials/nikita.jpg",
-    "text": "Ekaterina is a proactive, independent and result oriented co-worker.\n\nShe easily developed the new project identity with clearly meaning of value.\n\nI would like to highlight the high speed of delivery and the goals achievement before the deadlines."
+    "text": "Ekaterina is a proactive, independent and result oriented co-worker. She easily developed the new project identity with clearly meaning of value.\n\nI would like to highlight the high speed of delivery and the goals achievement before the deadlines."
   },
   {
     "name": "Stepan Pakhanov",

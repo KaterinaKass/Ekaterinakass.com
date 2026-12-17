@@ -91,7 +91,7 @@ export const testimonialsFr: Record<string, { role: string; text: string; projec
   },
   "Nikita": {
     role: "Ingénieur logiciel / Tech Lead backend / Expert highload",
-    text: "Ekaterina est une collègue proactive, autonome et orientée résultats.\n\nElle a conçu avec aisance la nouvelle identité du projet, en exprimant clairement sa valeur.\n\nJe tiens à souligner sa grande rapidité d'exécution et sa capacité à atteindre les objectifs avant les échéances.",
+    text: "Ekaterina est une collègue proactive, autonome et orientée résultats. Elle a conçu avec aisance la nouvelle identité du projet, en exprimant clairement sa valeur.\n\nJe tiens à souligner sa grande rapidité d'exécution et sa capacité à atteindre les objectifs avant les échéances.",
   },
   "Stepan Pakhanov": {
     role: "Recruteur technique",
