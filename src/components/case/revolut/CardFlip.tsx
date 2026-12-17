@@ -95,7 +95,7 @@ export function CardFlip({
 
       {controls && (
         <div className="mt-8 flex flex-col items-center gap-3">
-          <div className="relative grid h-10 grid-cols-2 rounded-full border border-current/25 p-1 text-[14px]">
+          <div className="relative grid h-14 grid-cols-2 rounded-full border border-current/25 p-1 text-[15px] md:h-10 md:text-[14px]">
             <span
               aria-hidden
               className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-current/15 transition-transform duration-500 ${showingBack ? "translate-x-full" : ""}`}

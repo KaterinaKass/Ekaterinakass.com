@@ -97,7 +97,7 @@ export function WorkPage() {
                   aria-pressed={on}
                   disabled={n === 0}
                   onClick={() => pick(f.id)}
-                  className={`work-filter inline-flex cursor-pointer items-center gap-[6px] rounded-full border px-4 py-[9px] text-[14px] leading-none font-medium whitespace-nowrap transition-colors duration-300 disabled:cursor-default disabled:opacity-40 md:text-[15px] ${
+                  className={`work-filter inline-flex cursor-pointer items-center gap-[6px] rounded-full border px-4 py-[15px] text-[14px] md:py-[9px] leading-none font-medium whitespace-nowrap transition-colors duration-300 disabled:cursor-default disabled:opacity-40 md:text-[15px] ${
                     on ? "border-ink bg-ink text-cream" : "border-line text-ink hover:border-ink"
                   }`}
                 >

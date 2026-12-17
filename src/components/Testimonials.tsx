@@ -311,7 +311,7 @@ export function Testimonials() {
                     disabled={!long}
                     onClick={() => setExpanded((v) => !v)}
                     aria-expanded={long ? open : undefined}
-                    className={`${long ? "reviews-more" : "max-md:invisible md:hidden"} mt-6 flex cursor-pointer items-center gap-2 text-[16px] leading-none text-cream/60 transition-colors hover:text-cream md:text-[18px]`}
+                    className={`${long ? "reviews-more" : "max-md:invisible md:hidden"} mt-[10px] -mb-[14px] flex cursor-pointer py-[14px] items-center gap-2 text-[16px] leading-none text-cream/60 transition-colors hover:text-cream md:text-[18px]`}
                   >
                     {open ? copy.less : copy.more}
                     <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>

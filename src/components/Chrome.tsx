@@ -108,7 +108,7 @@ function BackPill() {
       href={parent}
       onClick={onClick}
       aria-label={label}
-      className={`group fixed top-4 left-4 z-[60] flex h-10 items-center gap-2 rounded-full border pr-4 pl-1 text-[14px] font-medium transition-colors duration-300 md:top-6 ${
+      className={`group fixed top-4 left-4 z-[60] flex h-12 items-center md:h-10 gap-2 rounded-full border pr-4 pl-1 text-[14px] font-medium transition-colors duration-300 md:top-6 ${
         onFooter
           ? "border-cream/70 bg-transparent text-cream hover:border-cream hover:bg-cream hover:text-accent"
           : "border-ink bg-cream text-ink shadow-[0_6px_24px_rgba(0,0,0,.06)] hover:bg-ink hover:text-cream"

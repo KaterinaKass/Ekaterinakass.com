@@ -28,7 +28,7 @@ const VIEWS: CaseView[] = ["summary", "full"];
 function ViewToggle({ view, onChange }: { view: CaseView; onChange: (v: CaseView) => void }) {
   const ui = useContent().caseStudy;
   return (
-    <div role="tablist" aria-label={ui.viewsLabel} className="relative grid h-12 grid-cols-2 rounded-full border border-ink/80 bg-cream/85 p-1 shadow-[0_6px_24px_rgba(0,0,0,.06)] backdrop-blur-md md:h-11">
+    <div role="tablist" aria-label={ui.viewsLabel} className="relative grid h-14 grid-cols-2 rounded-full border border-ink/80 bg-cream/85 p-1 shadow-[0_6px_24px_rgba(0,0,0,.06)] backdrop-blur-md md:h-11">
       <span
         aria-hidden
         className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${

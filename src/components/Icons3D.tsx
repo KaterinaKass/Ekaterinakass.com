@@ -443,7 +443,7 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
 
       // Размеры как на референсе (nithinmwarrier.com), посчитаны из его кода: камера, высота холста, масштаб модели.
       // size(w, h) — экранный размер иконки по большей стороне в px; base — эта сторона в единицах сцены.
-      //  Figma: 15.5% высоты экрана (мобильный 14.9%); Claude: 18.7% (мобильный 11.9%);
+      //  Figma: 15.5% высоты экрана (мобильный 14.9%); Claude: 18.7% (мобильный 13.4% — чуть крупнее референса, по просьбе владельца);
       //  плашка: 109 px от 1536, 96 px на 1280–1535, 87 px на 1024–1279, 109 px на 768–1023, 20.9vw на мобильном.
       const plateDesktopPx = (w: number) => (w >= 1536 ? 109 : w >= 1280 ? 96 : w >= 1024 ? 87 : 109);
       // от 1024 px: нижние две крупнее и по высоте экрана, как верхние (оптически вровень с Figma и Claude:
@@ -454,7 +454,7 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
         // fx/fy — десктоп (wfx/wfy — от 1024 px, ближе к углам); mfx/mfy — мобильный (расстановка как в референсе:
         // Figma слева сверху, вторая иконка правее над текстом, плашка с пером под текстом на линии)
         { obj: figmaIcon, base: 2.55, size: (w: number, h: number) => (w < 768 ? 0.149 : 0.1555) * h, fx: -0.34, fy: 0.22, wfx: -0.37, wfy: 0.25, mfx: -0.28, mfy: 0.32, appear: 0.05, rot: [0.15, -0.45, -0.12], phase: 0 },
-        { obj: slot, base: 1.6, size: (w: number, h: number) => (w < 768 ? 0.119 : 0.187) * h, fx: 0.36, fy: 0.22, wfx: 0.38, wfy: 0.25, mfx: 0.14, mfy: 0.27, appear: 0.18, rot: [-0.2, 0.5, 0.08], phase: 1.7 },
+        { obj: slot, base: 1.6, size: (w: number, h: number) => (w < 768 ? 0.134 : 0.187) * h, fx: 0.36, fy: 0.22, wfx: 0.38, wfy: 0.25, mfx: 0.14, mfy: 0.27, appear: 0.18, rot: [-0.2, 0.5, 0.08], phase: 1.7 },
         // плашка «перо» слева, стрелка с именем справа
         { obj: plate, base: 1.4, size: plateSize, fx: -0.1, fy: -0.28, wfx: -0.25, wfy: -0.3, mfx: -0.24, mfy: -0.3, appear: 0.3, rot: [-0.35, 0.15, 0.35], phase: 3.1 },
         { obj: cursor, base: cursorBase, size: (w: number, h: number) => (w < 768 ? 0.34 * w : plateSize(w, h) * 1.75), fx: 0.13, fy: -0.27, wfx: 0.26, wfy: -0.29, mfx: 0.17, mfy: -0.27, appear: 0.38, rot: [0.1, -0.2, -0.12], phase: 4.4 },

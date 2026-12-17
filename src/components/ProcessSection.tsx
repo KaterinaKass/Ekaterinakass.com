@@ -508,7 +508,7 @@ function DotsHover() {
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
 // на телефоне теги растягиваются на всю строку (max-md:grow), чтобы после переноса длинного тега справа не оставалось пустоты
-const PILL = "inline-flex select-none items-center justify-center rounded-full max-md:grow bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
+const PILL = "inline-flex select-none items-center justify-center rounded-full max-md:grow bg-accent px-3.5 py-[15px] text-[14px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
 
 function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
