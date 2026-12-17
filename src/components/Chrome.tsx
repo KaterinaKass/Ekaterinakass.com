@@ -159,13 +159,18 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
   const panel = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
 
-  // в футере кнопку не показываем: на мобильном уезжает вниз, на десктопе вверх
+  // в футере кнопку не показываем: на мобильном уезжает вниз, на десктопе вверх.
+  // На телефоне вместо неё справа сверху появляется круглая кнопка с обводкой (как «Back»), она открывает то же меню
+  const inFooter = useRef(false);
+  const [footerBtn, setFooterBtn] = useState(false);
   useEffect(() => {
     const st = ScrollTrigger.create({
       trigger: "#contact",
       start: "top 85%",
       onToggle: (self) => {
         const desktop = window.matchMedia(DESKTOP_MQ).matches;
+        inFooter.current = self.isActive;
+        setFooterBtn(self.isActive && !desktop);
         if (self.isActive) setOpen(false);
         gsap.to(pill.current, {
           y: self.isActive ? (desktop ? -120 : 120) : 0,
@@ -215,7 +220,22 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
     menuTl.current?.kill();
     document.documentElement.style.overflow = isOpen ? "hidden" : "";
     const tl = gsap.timeline();
-    const MORPH = { duration: 0.9, ease: "expo.inOut" };
+    // Карточка сразу во весь экран, а видимую часть задаёт clip-path: «окно» растёт из кнопки и сжимается обратно.
+    // Ширину/высоту/отступы по кадрам не анимируем: на телефоне это пересчёт раскладки каждый кадр и подтормаживание.
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const PW = 150; // размер кнопки (w-[150px] h-12), она стоит по центру в 40px от низа (bottom-10)
+    // форма окна по прогрессу k (0 — кнопка, 1 — весь экран); строку собираем сами, без разбора строк в GSAP
+    const clipAt = (k: number) => {
+      const m = 1 - k;
+      const side = ((W - PW) / 2) * m;
+      return `inset(${(H - 88) * m}px ${side}px ${40 * m}px ${side}px round ${24 * m}px)`;
+    };
+    const win = { k: 0 };
+    const drawClip = () => (c.style.clipPath = clipAt(win.k));
+    const pillClip = clipAt(0);
+    const pillPad = { paddingLeft: (W - PW) / 2 + 20, paddingRight: (W - PW) / 2 + 16, paddingBottom: 40 };
+    const sheetPad = { paddingLeft: 24, paddingRight: 24, paddingBottom: 40 };
     if (isOpen) {
       // синий цвет кнопки запоминаем до перекраски — в него же плавно вернёмся при закрытии
       if (!skinColors.current) {
@@ -223,33 +243,47 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
         skinColors.current = { bg: cs.backgroundColor, border: cs.borderColor };
       }
       gsap.set([list.current, lang.current], { display: "flex" });
+      gsap.set(c, { width: W, height: H, marginBottom: -40, borderRadius: 0, clipPath: pillClip, willChange: "clip-path" });
+      gsap.set(bar.current, pillPad);
+      // тёмный круг: стоит на финальном месте, но сдвинут вниз на свою высоту и выезжает трансформом
+      gsap.set(circle.current, { bottom: "-20%", xPercent: -50, x: 0, yPercent: 100 });
       gsap.set(links, { yPercent: 120, rotate: 6, transformOrigin: "0% 100%" });
       gsap.set(extras, { opacity: 0, y: 16 });
-      // кнопка стоит в 40px от низа (bottom-10), поэтому карточку опускаем отрицательным отступом
-      tl.to(c, { width: window.innerWidth, height: window.innerHeight, marginBottom: -40, borderRadius: 0, ...MORPH }, 0)
-        .to(bar.current, { paddingLeft: 24, paddingRight: 24, paddingBottom: 40, ...MORPH }, 0)
-        .to(circle.current, { bottom: "-20%", ...MORPH }, 0)
-        // под кругом фон и обводка тоже темнеют, чтобы по краю не просвечивал синий
-        .to(skin.current, { backgroundColor: "#242424", borderColor: "#242424", duration: 0.35 }, 0.4)
-        .to(links, { yPercent: 0, rotate: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.45)
-        .to(extras, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.7);
+      const MORPH = { duration: 0.75, ease: "expo.inOut" };
+      tl.fromTo(win, { k: 0 }, { k: 1, ...MORPH, onUpdate: drawClip }, 0)
+        .to(bar.current, { ...sheetPad, ...MORPH }, 0)
+        .to(circle.current, { yPercent: 0, ...MORPH }, 0)
+        .to(skin.current, { backgroundColor: "#242424", borderColor: "#242424", duration: 0.3 }, 0.35)
+        .to(links, { yPercent: 0, rotate: 0, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.38)
+        .to(extras, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, 0.58);
     } else {
       const blue = skinColors.current;
-      tl.to(links, { yPercent: -120, rotate: -4, duration: 0.45, ease: "power3.in", stagger: 0.04 }, 0)
-        .to(extras, { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, 0)
-        .to(c, { width: 150, height: 48, marginBottom: 0, borderRadius: 24, ...MORPH, duration: 0.8 }, 0.3)
-        .to(bar.current, { paddingLeft: 20, paddingRight: 16, paddingBottom: 0, ...MORPH, duration: 0.8 }, 0.3)
-        .to(circle.current, { bottom: "-200%", ...MORPH, duration: 0.8 }, 0.3);
-      if (blue) tl.to(skin.current, { backgroundColor: blue.bg, borderColor: blue.border, duration: 0.5, ease: "power1.inOut" }, 0.55);
-      // возвращаем размеры и цвета классам, чтобы не мешать десктопу после ресайза
-      // список прячем только в конце: пока он в раскладке, полоска с кнопкой остаётся внизу карточки и не прыгает вверх
+      const MORPH = { duration: 0.65, ease: "expo.inOut" };
+      // пункты уходят вверх, затем «окно» плавно сжимается обратно в кнопку, круг уезжает вниз, цвет возвращается в синий
+      tl.to(links, { yPercent: -120, rotate: -4, duration: 0.35, ease: "power3.in", stagger: 0.03 }, 0)
+        .to(extras, { opacity: 0, y: 12, duration: 0.25, ease: "power2.in" }, 0)
+        .fromTo(win, { k: 1 }, { k: 0, ...MORPH, immediateRender: false, onUpdate: drawClip }, 0.2)
+        .to(bar.current, { ...pillPad, ...MORPH }, 0.2)
+        .to(circle.current, { yPercent: 100, ...MORPH }, 0.2);
+      if (blue) tl.to(skin.current, { backgroundColor: blue.bg, borderColor: blue.border, duration: 0.4, ease: "power1.inOut" }, 0.45);
+      // в конце возвращаем всё классам (размеры, отступы, клип), чтобы не мешать десктопу после ресайза
       tl.set([list.current, lang.current], { display: "none" })
         .set(skin.current, { clearProps: "backgroundColor,borderColor" })
-        .set([c, bar.current], {
-        clearProps: "width,height,marginBottom,borderRadius,padding",
-      });
+        .set(circle.current, { clearProps: "transform", bottom: "-200%" })
+        .set([c, bar.current], { clearProps: "width,height,marginBottom,borderRadius,padding,clipPath,willChange" })
+        // закрыли меню, открытое из футера: кнопка снова уходит вниз
+        .add(() => {
+          if (inFooter.current) gsap.to(pill.current, { y: 120, autoAlpha: 0, duration: 0.4, ease: "power3.out" });
+        });
     }
     menuTl.current = tl;
+  };
+
+  // открытие из футера: кнопка-«пилюля» спрятана внизу, возвращаем её на место без анимации — из неё раскроется меню
+  const openFromFooter = () => {
+    gsap.killTweensOf(pill.current);
+    gsap.set(pill.current, { y: 0, autoAlpha: 1 });
+    setOpen(true);
   };
 
   const first = useRef(true);
@@ -292,6 +326,21 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
   return (
     <>
       {linkBase && <BackPill />}
+      {/* телефон, футер: круглая кнопка меню справа сверху, прозрачная с белой обводкой — как «Back» над футером */}
+      <button
+        type="button"
+        onClick={openFromFooter}
+        aria-label={menu.open}
+        tabIndex={footerBtn ? 0 : -1}
+        aria-hidden={!footerBtn}
+        className={`fixed top-4 right-4 z-[55] grid size-12 place-items-center rounded-full border border-cream/70 text-cream transition-[opacity,transform,background-color,color] duration-300 active:bg-cream active:text-accent md:top-6 md:right-[calc(5%+16px)] lg:hidden ${
+          footerBtn && !open ? "opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+      >
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden>
+          <path d="M1 3.5h18M1 10.5h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
       <div
         ref={backdrop}
         onClick={() => setOpen(false)}
