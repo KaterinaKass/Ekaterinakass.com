@@ -105,7 +105,7 @@ export const contentFr: Content = {
     tools: content.process.tools,
     access: {
       title: "Lisible par tous",
-      text: "Je vérifie chaque écran pour qu’il fonctionne aussi pour les personnes malvoyantes ou qui naviguent au clavier, selon les WCAG, la norme mondiale d’accessibilité.",
+      text: "Chaque écran fonctionne aussi pour les personnes malvoyantes ou qui naviguent au clavier (WCAG).",
       bad: { label: "Difficile à lire", ratio: "1,7:1" },
       good: { label: "Facile à lire", ratio: "13,9:1" },
     },

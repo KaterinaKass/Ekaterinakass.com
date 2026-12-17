@@ -774,14 +774,15 @@ function ContrastSample({ ok, label, ratio }: { ok: boolean; label: string; rati
 function AccessTile({ className }: { className: string }) {
   const a = useContent().process.access;
   return (
-    <div className={`${TILE} hidden flex-col justify-between gap-4 border-accent/40 bg-white p-5 lg:flex ${className}`}>
+    <div className={`${TILE} hidden flex-col justify-between gap-4 border-accent/40 bg-white p-[26px] lg:flex ${className}`}>
       <div className="flex gap-2">
         <ContrastSample ok={false} label={a.bad.label} ratio={a.bad.ratio} />
         <ContrastSample ok label={a.good.label} ratio={a.good.ratio} />
       </div>
       <div>
-        <h3 className="mb-1.5 text-[18px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{a.title}</h3>
-        <p className="text-[13px] leading-[1.45] text-muted">{a.text}</p>
+        {/* заголовок и текст — того же размера, что у остальных плиток (Research-led и т.д.) */}
+        <h3 className="mb-[10px] text-[24px] leading-[1.05] font-semibold tracking-[-0.02em] text-ink">{a.title}</h3>
+        <p className="text-[14px] leading-[1.5] text-muted">{a.text}</p>
       </div>
     </div>
   );

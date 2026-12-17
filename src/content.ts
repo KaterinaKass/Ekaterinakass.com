@@ -125,7 +125,7 @@ export const content = {
     // плитка про доступность в сетке Process (на месте бывшей ленты приложений)
     access: {
       title: "Readable for everyone",
-      text: "I check every screen so it also works for people with low vision or who use only a keyboard, following WCAG, the global accessibility standard.",
+      text: "Every screen also works for people with low vision or who use only a keyboard (WCAG).",
       bad: { label: "Hard to read", ratio: "1.7:1" },
       good: { label: "Easy to read", ratio: "13.9:1" },
     },
