@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { SplitChars } from "./SplitChars";
@@ -71,9 +71,34 @@ function Icon({ name }: { name: keyof typeof ICON_SCALE }) {
 /** Амплитуда покачивания персонажа на десктопе, px (вверх и вниз от центра). */
 const AVATAR_BOB = 6;
 
-// кнопка с обводкой на синем: размеры как у CTA сайта, при наведении заливается светлым
+// кнопка с обводкой на синем: размеры как у CTA сайта. При наведении снизу поднимается светлая «волна» с округлым краем,
+// надпись прокручивается вверх на свою копию, значок слегка поворачивается. Слева отступ на 2px меньше:
+// у значков внутри 20px-рамки есть пустое поле, и без этой поправки содержимое визуально съезжает вправо.
 const OUTLINE_BTN =
-  "inline-flex items-center justify-center gap-2.5 rounded-full border border-cream/70 px-6 py-[14px] text-[16px] leading-none font-medium text-cream transition-colors duration-200 hover:border-cream hover:bg-cream hover:text-accent md:text-[clamp(16px,1.1vw,20px)]";
+  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-cream/70 py-[14px] pr-6 pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
+
+const BTN_EASE = "transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0";
+
+/** Содержимое кнопки футера: заливка-волна, значок и надпись, которая при наведении сменяется своей копией снизу. */
+function OutlineBtnInner({ icon, label }: { icon: ReactNode; label: string }) {
+  return (
+    <>
+      <span
+        aria-hidden
+        className={`absolute top-full left-[-15%] -z-10 h-[300%] w-[130%] rounded-[50%] bg-cream group-hover/btn:-translate-y-[75%] group-focus-visible/btn:-translate-y-[75%] ${BTN_EASE}`}
+      />
+      <span className={`inline-flex group-hover/btn:-rotate-12 group-hover/btn:scale-110 ${BTN_EASE}`}>{icon}</span>
+      {/* поле 0.15em сверху и снизу, чтобы хвосты букв (p, y) не обрезались; −0.05em поднимает надпись к оптическому центру:
+          строчных букв больше, и без сдвига текст кажется ниже значка */}
+      <span className="relative -top-[0.05em] -my-[0.15em] overflow-hidden">
+        <span className={`block py-[0.15em] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full ${BTN_EASE}`}>{label}</span>
+        <span aria-hidden className={`absolute inset-0 block translate-y-full py-[0.15em] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0 ${BTN_EASE}`}>
+          {label}
+        </span>
+      </span>
+    </>
+  );
+}
 
 /** Значок конверта — тем же контурным стилем, что WhatsApp. */
 function EnvelopeIcon() {
@@ -186,12 +211,10 @@ export function Footer() {
             {/* две кнопки с обводкой: форма и WhatsApp; на телефоне одна под другой */}
             <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <button type="button" onClick={() => setFormOpen(true)} aria-haspopup="dialog" className={OUTLINE_BTN}>
-                <EnvelopeIcon />
-                {footer.reachOut}
+                <OutlineBtnInner icon={<EnvelopeIcon />} label={footer.reachOut} />
               </button>
               <a href={footer.whatsapp.href} target="_blank" rel="noopener noreferrer" className={OUTLINE_BTN}>
-                <WhatsAppIcon />
-                {footer.whatsapp.label}
+                <OutlineBtnInner icon={<WhatsAppIcon />} label={footer.whatsapp.label} />
               </a>
             </div>
             {/* мелкий текст — как подпись «Designed in Figma» ниже; почта — ссылка mailto тем же стилем, что и текст */}
