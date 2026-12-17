@@ -793,10 +793,11 @@ function ToolsTile({ className }: { className: string }) {
   const twice = [...copy.tools, ...copy.tools];
   const reel = [...twice, ...twice];
   return (
-    // без плитки и чёрного фона: иконки плывут прямо по фону страницы, края ленты растворяются (маска).
+    // без плитки и чёрного фона: иконки плывут прямо по фону страницы и обрываются на линиях рамки.
     // Ширину 100vw задаёт место вызова (отрицательные поля), секция обрезает лишнее по горизонтали.
     <div className={`flex items-center ${className}`}>
-      <div className="relative w-full overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      {/* лента обрезается по вертикальным линиям рамки (5% от краёв), как бегущая строка на странице About */}
+      <div className="relative mx-[5%] min-w-0 flex-1 overflow-hidden py-5">
         <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
             <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-3 pr-9 md:pr-11">
