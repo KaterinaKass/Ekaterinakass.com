@@ -164,7 +164,7 @@ export function Footer() {
   return (
     <footer ref={root} id="contact" className="bg-dots-fade relative z-10 flex min-h-svh w-full flex-col overflow-hidden text-cream">
       {/* имя по центру, персонаж по центру поверх него; на мобильном имя шире экрана и обрезается, как в референсе */}
-      <div className="relative flex flex-1 items-center justify-center pt-24">
+      <div className="relative flex flex-1 items-center justify-center pt-14 pb-4 md:pt-24 md:pb-0">
         {/* размеры как в референсе: на мобильном строки шире экрана (~140%), на десктопе ~76% ширины */}
         {/* обёртка имени — опора для персонажа: он по высоте ровно в блок с именем и не выходит за него
             (на десктопе с запасом под покачивание) */}
@@ -173,8 +173,8 @@ export function Footer() {
           <span className="flex justify-center"><SplitChars text={hero.firstLine} charClass="footer-name-char" /></span>
           <span className="flex justify-center"><SplitChars text={hero.secondLine} charClass="footer-name-char" /></span>
         </p>
-        {/* на мобильном персонаж на 40% выше блока с именем, чтобы его было лучше видно */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-[55%] -translate-y-1/2 h-[140%] lg:h-[min(118%,calc(100svh-376px))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
+        {/* на мобильном персонаж на 24% выше блока с именем (так футер целиком влезает в экран iPhone), с md — на 40%, чтобы его было лучше видно */}
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-[55%] -translate-y-1/2 h-[124%] md:h-[140%] lg:h-[min(118%,calc(100svh-376px))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
           <PixelAssemble
             src={footer.avatar}
             aspect={footer.avatarAspect}
@@ -189,7 +189,7 @@ export function Footer() {
       <div className="footer-rule mx-[5%] hidden h-px md:block origin-left bg-cream/30" />
 
       {/* на десктопе контент отодвинут от вертикальных линий, как в референсе */}
-      <div className="mx-[5%] flex flex-col items-center gap-10 py-10 md:flex-row md:items-start md:justify-between md:gap-8 md:py-8 md:px-[clamp(24px,3.5vw,56px)]">
+      <div className="mx-[5%] flex flex-col items-center gap-7 pt-4 pb-5 md:flex-row md:items-start md:justify-between md:gap-8 md:py-8 md:px-[clamp(24px,3.5vw,56px)]">
         <div className="text-center md:text-left">
           <p className="mb-2 flex justify-center gap-[0.3em] overflow-hidden text-[16px] md:justify-start md:-mt-[0.15em] md:text-[clamp(16px,2vw,48px)] md:leading-[1.3]">
             {footer.lead.split(" ").map((w, i) => (
@@ -206,7 +206,7 @@ export function Footer() {
           </h3>
         </div>
 
-        <div className="flex w-full flex-col items-center gap-8 md:w-auto md:items-end md:gap-5">
+        <div className="flex w-full flex-col items-center gap-6 md:w-auto md:items-end md:gap-5">
           <div className="flex w-full flex-col items-center gap-4 md:w-auto md:items-end md:gap-2.5">
             {/* две кнопки с обводкой: форма и WhatsApp; на телефоне одна под другой. С 640px — сетка из двух равных колонок:
                 кнопки одной ширины, значок и надпись прижаты влево, поэтому начинаются в одном месте */}
@@ -218,8 +218,8 @@ export function Footer() {
                 <OutlineBtnInner icon={<WhatsAppIcon />} label={footer.whatsapp.label} />
               </a>
             </div>
-            {/* мелкий текст — как подпись «Designed in Figma» ниже; почта — ссылка mailto тем же стилем, что и текст */}
-            <p className="text-[12px] text-cream/80 md:text-[18px]">
+            {/* на телефоне скрыт, чтобы футер целиком влезал в экран. Мелкий текст — как подпись «Designed in Figma» ниже; почта — ссылка mailto тем же стилем, что и текст */}
+            <p className="hidden text-[12px] text-cream/80 md:block md:text-[18px]">
               {footer.orEmail}
               <a href={`mailto:${footer.email}`} className="transition-opacity hover:opacity-70">
                 {footer.email}
@@ -242,7 +242,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-[5%] flex justify-between border-t border-cream/20 py-4 text-[12px] text-cream/80 md:px-[clamp(24px,3.5vw,56px)] md:text-[18px]">
+      <div className="mx-[5%] flex justify-between py-4 md:border-t md:border-cream/20 text-[12px] text-cream/80 md:px-[clamp(24px,3.5vw,56px)] md:text-[18px]">
         <span>
           {footer.creditLeft[0]}
           <b className="font-semibold text-cream">{footer.creditLeft[1]}</b>
