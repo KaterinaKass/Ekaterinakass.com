@@ -158,16 +158,20 @@ export function SideLines() {
   );
 }
 
-/** Разрыв боковых линий на полосе, где едут карточки: поверх линий — полоса цвета фона, на концах линий — точки.
- *  Карточки лежат выше полосы, поэтому линии их не перечёркивают. Только десктоп (линии на телефоне скрыты). */
+/** Разрыв боковых линий на полосе, где едут карточки: поверх линий — полоса цвета фона, линии обрываются
+ *  короткой горизонтальной чёрточкой (как засечка). Карточки лежат выше полосы, поэтому линии их не перечёркивают.
+ *  Только десктоп (линии на телефоне скрыты). */
 export function LineGap({ className = "", style, gapRef }: { className?: string; style?: React.CSSProperties; gapRef?: React.Ref<HTMLDivElement> }) {
-  const dot = "absolute size-[5px] -translate-x-1/2 rounded-full bg-[#ACACAC]";
+  // чёрточка 11×1 px, по центру линии (линия 1 px стоит на 5 % от края — её центр на полпикселя дальше)
+  const tick = "absolute h-px w-[11px] -translate-x-1/2 bg-[#ACACAC]";
+  const L = { left: "calc(5% + 0.5px)" };
+  const R = { left: "calc(95% - 0.5px)" };
   return (
     <div ref={gapRef} aria-hidden className={`pointer-events-none absolute inset-x-0 hidden bg-cream md:block ${className}`} style={style}>
-      <span className={`${dot} top-0 left-[5%] -translate-y-1/2`} />
-      <span className={`${dot} top-0 left-[95%] -translate-y-1/2`} />
-      <span className={`${dot} bottom-0 left-[5%] translate-y-1/2`} />
-      <span className={`${dot} bottom-0 left-[95%] translate-y-1/2`} />
+      <span className={`${tick} top-0`} style={L} />
+      <span className={`${tick} top-0`} style={R} />
+      <span className={`${tick} bottom-0`} style={L} />
+      <span className={`${tick} bottom-0`} style={R} />
     </div>
   );
 }
