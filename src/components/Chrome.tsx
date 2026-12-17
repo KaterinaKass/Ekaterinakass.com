@@ -128,7 +128,6 @@ function BackPill() {
 const menuHref = (base: string, href: string) => (href.startsWith("/") ? href : base + href);
 
 const DESKTOP_MQ = "(min-width: 1024px)";
-const EASE = "expo.out"; // близко к cubic-bezier(.22, 1, .36, 1)
 
 /**
  * Синяя кнопка «Menu».
@@ -203,33 +202,52 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
     }
   };
 
-  // мобильный: кнопка сама раскрывается в карточку
+  // мобильный: кнопка сама раскрывается в карточку на весь экран, тёмный круг заливает её снизу.
+  // Открытие: карточка плавно растягивается (expo.inOut), пункты выезжают из-под маски снизу с лёгким поворотом,
+  // затем появляются кнопка почты и языки. Закрытие — обратный ход без резких скачков: пункты уезжают вверх под маску,
+  // карточка сжимается, круг стекает вниз, а фон кнопки плавно возвращается из чёрного в синий.
   const menuTl = useRef<gsap.core.Timeline | null>(null);
+  const skinColors = useRef<{ bg: string; border: string } | null>(null);
   const animateMobile = (isOpen: boolean) => {
     const c = card.current!;
-    const items = c.querySelectorAll(".sheet-item");
+    const links = c.querySelectorAll(".sheet-link");
+    const extras = c.querySelectorAll(".sheet-item");
     menuTl.current?.kill();
     document.documentElement.style.overflow = isOpen ? "hidden" : "";
     const tl = gsap.timeline();
+    const MORPH = { duration: 0.9, ease: "expo.inOut" };
     if (isOpen) {
+      // синий цвет кнопки запоминаем до перекраски — в него же плавно вернёмся при закрытии
+      if (!skinColors.current) {
+        const cs = getComputedStyle(skin.current!);
+        skinColors.current = { bg: cs.backgroundColor, border: cs.borderColor };
+      }
       gsap.set([list.current, lang.current], { display: "flex" });
-      gsap.set(items, { opacity: 0, y: 12 });
-      // карточка растягивается на весь экран; кнопка стоит в 40px от низа (bottom-10), поэтому опускаем её отрицательным отступом
-      tl.to(c, { width: window.innerWidth, height: window.innerHeight, marginBottom: -40, borderRadius: 0, duration: 0.8, ease: EASE }, 0)
-        .to(bar.current, { paddingLeft: 24, paddingRight: 24, paddingBottom: 40, duration: 0.8, ease: EASE }, 0)
-        .to(circle.current, { bottom: "-20%", duration: 0.8, ease: EASE }, 0.1)
-        // под кругом фон и обводка тоже становятся чёрными, чтобы по краю не просвечивал синий
-        .to(skin.current, { backgroundColor: "#242424", borderColor: "#242424", duration: 0.2 }, 0.35)
-        .to(items, { opacity: 1, y: 0, duration: 0.4, ease: EASE, stagger: 0.08 }, 0.4);
+      gsap.set(links, { yPercent: 120, rotate: 6, transformOrigin: "0% 100%" });
+      gsap.set(extras, { opacity: 0, y: 16 });
+      // кнопка стоит в 40px от низа (bottom-10), поэтому карточку опускаем отрицательным отступом
+      tl.to(c, { width: window.innerWidth, height: window.innerHeight, marginBottom: -40, borderRadius: 0, ...MORPH }, 0)
+        .to(bar.current, { paddingLeft: 24, paddingRight: 24, paddingBottom: 40, ...MORPH }, 0)
+        .to(circle.current, { bottom: "-20%", ...MORPH }, 0)
+        // под кругом фон и обводка тоже темнеют, чтобы по краю не просвечивал синий
+        .to(skin.current, { backgroundColor: "#242424", borderColor: "#242424", duration: 0.35 }, 0.4)
+        .to(links, { yPercent: 0, rotate: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.45)
+        .to(extras, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.7);
     } else {
-      tl.to(items, { opacity: 0, duration: 0.15 }, 0)
-        .set(skin.current, { clearProps: "backgroundColor,borderColor" }, 0)
-        .to(c, { width: 150, height: 48, marginBottom: 0, borderRadius: 24, duration: 0.8, ease: EASE }, 0)
-        .to(bar.current, { paddingLeft: 20, paddingRight: 16, paddingBottom: 0, duration: 0.8, ease: EASE }, 0)
-        .set([list.current, lang.current], { display: "none" }, 0.15)
-        .to(circle.current, { bottom: "-200%", duration: 0.8, ease: EASE }, 0)
-        // возвращаем размеры классам, чтобы не мешать десктопу после ресайза
-        .set([c, bar.current], { clearProps: "width,height,marginBottom,borderRadius,padding" });
+      const blue = skinColors.current;
+      tl.to(links, { yPercent: -120, rotate: -4, duration: 0.45, ease: "power3.in", stagger: 0.04 }, 0)
+        .to(extras, { opacity: 0, y: 12, duration: 0.3, ease: "power2.in" }, 0)
+        .to(c, { width: 150, height: 48, marginBottom: 0, borderRadius: 24, ...MORPH, duration: 0.8 }, 0.3)
+        .to(bar.current, { paddingLeft: 20, paddingRight: 16, paddingBottom: 0, ...MORPH, duration: 0.8 }, 0.3)
+        .to(circle.current, { bottom: "-200%", ...MORPH, duration: 0.8 }, 0.3);
+      if (blue) tl.to(skin.current, { backgroundColor: blue.bg, borderColor: blue.border, duration: 0.5, ease: "power1.inOut" }, 0.55);
+      // возвращаем размеры и цвета классам, чтобы не мешать десктопу после ресайза
+      // список прячем только в конце: пока он в раскладке, полоска с кнопкой остаётся внизу карточки и не прыгает вверх
+      tl.set([list.current, lang.current], { display: "none" })
+        .set(skin.current, { clearProps: "backgroundColor,borderColor" })
+        .set([c, bar.current], {
+        clearProps: "width,height,marginBottom,borderRadius,padding",
+      });
     }
     menuTl.current = tl;
   };
@@ -328,8 +346,9 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
           {/* пункты мобильного меню */}
           <div ref={list} className="relative z-10 hidden flex-1 flex-col items-center justify-center gap-6 pt-8 pb-2 lg:hidden!">
             {menu.links.map((l) => (
-              <a key={l.label} href={menuHref(linkBase, l.href)} onClick={l.form ? openForm : () => setOpen(false)} aria-haspopup={l.form ? "dialog" : undefined} className="sheet-item font-display block text-[32px] leading-none text-cream uppercase">
-                {l.label}
+              // каждый пункт — маска (overflow-hidden), текст внутри выезжает из-под неё; py — запас, чтобы поворот не срезал углы букв
+              <a key={l.label} href={menuHref(linkBase, l.href)} onClick={l.form ? openForm : () => setOpen(false)} aria-haspopup={l.form ? "dialog" : undefined} className="font-display block overflow-hidden px-2 py-1 text-[32px] leading-none text-cream uppercase">
+                <span className="sheet-link block">{l.label}</span>
               </a>
             ))}
             <button
