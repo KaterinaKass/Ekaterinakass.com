@@ -248,12 +248,12 @@ export const content = {
     skillsTitle: ["Product Design", "& UX/UI skills"],
     // icon: ux | visual | research | team | analytics (линейные иконки в AboutPage.tsx)
     skills: [
-      { icon: "ux", title: "User Experience & Interface", text: "I create user stories, storyboards, personas, sitemaps, wireframes and prototypes, from low to high fidelity." },
-      { icon: "analytics", title: "Analytical skills", text: "I am passionate to do research and data analysis. I can set up proper KPIs and extract information from data." },
-      { icon: "research", title: "User research and Empathy", text: "Service and social design taught me empathy: I lead user interviews and plan and run usability tests and surveys." },
-      { icon: "team", title: "Teamwork and Communication", text: "I love working in a team and have been presenting projects to stakeholders since 2006, from early ideas to handoff." },
-      { icon: "visual", title: "Visual design skills", text: "I know typography, color theory and visual hierarchy, and follow the latest trends so interfaces look polished." },
-    ] as { icon: "ux" | "visual" | "research" | "team" | "analytics"; title: string; text: string }[],
+      { icon: "ux", title: "User Experience & Interface", text: "I create user stories, storyboards, personas, sitemaps, wireframes and prototypes, from low to high fidelity, ready to test with real users.", textMobile: "I create user stories, storyboards, personas, sitemaps, wireframes and prototypes, from low to high fidelity." },
+      { icon: "analytics", title: "Analytical skills", text: "I am passionate about research and data analysis. I set up the right KPIs, track them over time and turn raw data into clear, confident product decisions.", textMobile: "I am passionate to do research and data analysis. I can set up proper KPIs and extract information from data." },
+      { icon: "research", title: "User research and Empathy", text: "Service and social design taught me empathy: I lead user interviews, plan and run usability tests and surveys, and share findings with the team.", textMobile: "Service and social design taught me empathy: I lead user interviews and plan and run usability tests and surveys." },
+      { icon: "team", title: "Teamwork and Communication", text: "I love working in a team and have been presenting projects to stakeholders since 2006. I keep product, developers and business aligned, from early ideas and workshops to the final handoff, launch and beyond, with one shared vision.", textMobile: "I love working in a team and have been presenting projects to stakeholders since 2006, from early ideas to handoff." },
+      { icon: "visual", title: "Visual design skills", text: "I know typography, color theory and visual hierarchy, and I follow the latest trends. Every detail, from spacing to motion, is tuned so interfaces look polished, feel calm and stay consistent across every product, screen and brand touchpoint.", textMobile: "I know typography, color theory and visual hierarchy, and follow the latest trends so interfaces look polished." },
+    ] as { icon: "ux" | "visual" | "research" | "team" | "analytics"; title: string; text: string; textMobile?: string }[],
     // карточки сообществ (после навыков). logo: true — картинка-логотип на светлом фоне, иначе фото на всю карточку
     communityTitle: ["Community", "& events"],
     community: [

@@ -478,8 +478,18 @@ function Skills() {
                       <LineIcon size={48}>{ICONS[s.icon]}</LineIcon>
                     </div>
                     <h3 className="mb-[10px] text-[20px] leading-[1.1] font-semibold tracking-[-0.02em] md:text-[22px]">{s.title}</h3>
-                    {/* ширина текста одна во всех карточках (как в узких), поэтому везде ровно 3 строки */}
-                    <p className={`max-w-[340px] text-[15px] leading-[1.55] ${t.text}`}>{s.text}</p>
+                    {/* текст подобран под ширину карточки так, чтобы было ровно 3 полные строки: на десктопе длиннее
+                        (широкие карточки — на всю ширину), на телефоне — короткий вариант textMobile */}
+                    <p className={`text-[15px] leading-[1.55] ${t.text}`}>
+                      {s.textMobile ? (
+                        <>
+                          <span className="md:hidden">{s.textMobile}</span>
+                          <span className="hidden md:inline">{s.text}</span>
+                        </>
+                      ) : (
+                        s.text
+                      )}
+                    </p>
                   </div>
                 </div>
               );

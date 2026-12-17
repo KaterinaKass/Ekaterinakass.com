@@ -191,7 +191,7 @@ export function Footer() {
       {/* на десктопе контент отодвинут от вертикальных линий, как в референсе */}
       <div className="mx-[5%] flex flex-col items-center gap-7 pt-4 pb-5 md:flex-row md:items-start md:justify-between md:gap-8 md:py-8 md:px-[clamp(24px,3.5vw,56px)]">
         <div className="text-center md:text-left">
-          <p className="mb-2 flex justify-center gap-[0.3em] overflow-hidden text-[16px] md:justify-start md:-mt-[0.15em] md:text-[clamp(16px,2vw,48px)] md:leading-[1.3]">
+          <p className="mb-2 flex justify-center gap-[0.3em] overflow-hidden text-[14px] md:justify-start md:-mt-[0.15em] md:text-[clamp(14px,calc(2vw-2px),46px)] md:leading-[1.3]">
             {footer.lead.split(" ").map((w, i) => (
               <span key={i} className="footer-lead-word inline-block">{w}</span>
             ))}
