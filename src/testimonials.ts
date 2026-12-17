@@ -167,6 +167,7 @@ export const testimonials: Testimonial[] = [
   {
     "name": "Osmar P.",
     "role": "Senior Software Engineer",
+    "photo": "/images/testimonials/osmar-p.jpg",
     "text": "I highly recommend Ekaterina as a product designer and teammate. We worked together on product and UI features at Cyberr, where she helped shape flows and visuals in a way that made implementation much clearer and smoother. She has a strong eye for detail, prepares design work thoughtfully for development, and cares about consistency across visuals, assets, and light and dark mode. Beyond her design skills, Ekaterina is kind, collaborative, and easy to work with, which makes a real difference in fast-moving product teams."
   }
 ];

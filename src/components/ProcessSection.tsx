@@ -747,13 +747,15 @@ function ToolsTile({ className }: { className: string }) {
   const twice = [...copy.tools, ...copy.tools];
   const reel = [...twice, ...twice];
   return (
-    <div className={`${TILE} flex min-h-[180px] items-center border-ink bg-ink py-[26px] lg:min-h-0 ${className}`}>
-      <div className="relative w-full overflow-hidden">
+    // без плитки и чёрного фона: иконки плывут прямо по фону страницы, края ленты растворяются (маска).
+    // На телефоне лента идёт от края до края экрана (отрицательные поля до ширины 100vw).
+    <div className={`flex items-center max-md:mx-[calc(50%-50vw)] ${className}`}>
+      <div className="relative w-full overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
-            <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-[10px] pr-10">
-              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={72} height={72} className="size-[60px] object-contain md:size-[72px]" unoptimized draggable={false} />
-              <span className="text-[12px] font-medium whitespace-nowrap text-cream/70">{name}</span>
+            <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-3 pr-9 md:pr-11">
+              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={96} height={96} className="size-[84px] object-contain drop-shadow-[0_12px_18px_rgba(36,36,36,.14)] md:size-[96px]" unoptimized draggable={false} />
+              <span className="text-[13px] font-medium whitespace-nowrap text-muted">{name}</span>
             </div>
           ))}
         </div>
