@@ -741,6 +741,36 @@ function SkillsTile({ className }: { className: string }) {
   );
 }
 
+/* ---------- доступность: образец контраста ---------- */
+
+/** Плитка «Accessible by default»: образец «Aa» в цветах сайта (тёмный текст на светлом фоне) с его коэффициентом контраста. */
+function AccessTile({ className }: { className: string }) {
+  const a = useContent().process.access;
+  return (
+    <div className={`${TILE} flex min-h-[220px] flex-col justify-between gap-6 border-accent/40 bg-white p-[26px] lg:min-h-0 ${className}`}>
+      <div className="flex items-center gap-3">
+        {/* образец: текст ink на фоне cream — реальная пара цветов сайта */}
+        <span aria-hidden className="grid size-14 place-items-center rounded-xl border border-line/60 bg-cream text-[26px] leading-none font-semibold text-ink">
+          Aa
+        </span>
+        <div className="leading-tight">
+          <div className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{a.ratio}</div>
+          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[12px] font-semibold text-accent">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
+              <path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            WCAG {a.level}
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 className="mb-2 text-[20px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{a.kicker}</h3>
+        <p className="text-[14px] leading-[1.5] text-muted">{a.text}</p>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- инструменты: бегущая лента логотипов ---------- */
 
 function ToolsTile({ className }: { className: string }) {
@@ -748,13 +778,13 @@ function ToolsTile({ className }: { className: string }) {
   const reel = [...twice, ...twice];
   return (
     // без плитки и чёрного фона: иконки плывут прямо по фону страницы, края ленты растворяются (маска).
-    // На телефоне лента идёт от края до края экрана (отрицательные поля до ширины 100vw).
-    <div className={`flex items-center max-md:mx-[calc(50%-50vw)] ${className}`}>
-      <div className="relative w-full overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+    // Ширину 100vw задаёт место вызова (отрицательные поля), секция обрезает лишнее по горизонтали.
+    <div className={`flex items-center ${className}`}>
+      <div className="relative w-full overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
             <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-3 pr-9 md:pr-11">
-              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={96} height={96} className="size-[84px] object-contain drop-shadow-[0_12px_18px_rgba(36,36,36,.14)] md:size-[96px]" unoptimized draggable={false} />
+              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={96} height={96} className="size-[84px] object-contain drop-shadow-[0_12px_18px_rgba(36,36,36,.14)] md:size-[104px]" unoptimized draggable={false} />
               <span className="text-[13px] font-medium whitespace-nowrap text-muted">{name}</span>
             </div>
           ))}
@@ -786,7 +816,7 @@ export function ProcessSection() {
   });
 
   return (
-    <section ref={root} id="process" className="relative z-10 w-full bg-cream py-16 md:py-[120px]">
+    <section ref={root} id="process" className="relative z-10 w-full overflow-x-clip bg-cream py-16 md:py-[120px]">
       <div className="mx-auto w-[90%] px-3 md:px-[clamp(24px,3vw,48px)]">
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-8 md:mb-[72px]">
@@ -818,8 +848,10 @@ export function ProcessSection() {
             <PillarTile pillar={copy.pillars[2]} tone="plain" className="lg:col-start-3 lg:row-span-2 lg:row-start-1" />
             <ResultsTile className="lg:col-start-4 lg:row-span-3 lg:row-start-1" />
             <SkillsTile className="lg:col-span-2 lg:col-start-1 lg:row-start-3" />
-            <ToolsTile className="lg:col-start-3 lg:row-start-3" />
+            <AccessTile className="lg:col-start-3 lg:row-start-3" />
           </div>
+          {/* лента приложений — под всей сеткой, во всю ширину экрана */}
+          <ToolsTile className="mx-[calc(50%-50vw)] mt-10 md:mt-16" />
         </div>
       </div>
     </section>

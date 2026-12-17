@@ -103,6 +103,12 @@ export const contentFr: Content = {
     ],
     skills: ["Product discovery", "Recherche utilisateur", "Prototypage", "Design systems", "Développement front-end", "Design visuel", "Branding", "Design marketing", "Design pour les réseaux sociaux", "Accessibilité WCAG", "Workflows IA"],
     tools: content.process.tools,
+    access: {
+      kicker: "Accessible par défaut",
+      ratio: "13,9:1",
+      level: "AAA",
+      text: "Contraste, états de focus et libellés pour lecteurs d’écran sont pensés dès le départ, pas ajoutés après coup.",
+    },
     explode: "Secouer les compétences",
     tidy: "Remettre les compétences en place",
   },

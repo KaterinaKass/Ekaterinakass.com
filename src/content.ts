@@ -122,6 +122,13 @@ export const content = {
     skills: ["Product discovery", "User research", "Prototyping", "Design systems", "Front-end development", "Visual design", "Branding", "Marketing design", "Social media design", "WCAG accessibility", "AI workflows"],
     // логотипы лежат в public/images/apps/<имя в нижнем регистре, пробелы → дефис>.webp (иконки со скруглением как у iOS)
     tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
+    // плитка про доступность в сетке Process (на месте бывшей ленты приложений)
+    access: {
+      kicker: "Accessible by default",
+      ratio: "13.9:1",
+      level: "AAA",
+      text: "Contrast, focus states and screen-reader labels are designed in from the start, not patched on later.",
+    },
     explode: "Shake up the skills",
     tidy: "Put the skills back",
   },
