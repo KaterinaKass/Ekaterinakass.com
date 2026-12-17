@@ -507,7 +507,8 @@ function DotsHover() {
 
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
-const PILL = "inline-flex select-none items-center rounded-full bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
+// на телефоне теги растягиваются на всю строку (max-md:grow), чтобы после переноса длинного тега справа не оставалось пустоты
+const PILL = "inline-flex select-none items-center justify-center rounded-full max-md:grow bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
 
 function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
@@ -694,7 +695,7 @@ function SkillsTile({ className }: { className: string }) {
       >
         {/* теги сразу меняются местами в списке, поэтому сдвигать соседей не нужно */}
         <SortableContext items={items} strategy={() => null}>
-          <ul className="flex flex-wrap gap-[10px] pb-12 md:pb-0 md:pr-10">
+          <ul className="flex flex-wrap gap-[10px] md:pr-10">
             {items.map((label) => (
               <Skill key={label} label={label} interactive={sorted} register={register} />
             ))}

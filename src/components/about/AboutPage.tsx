@@ -330,13 +330,14 @@ function Services() {
               <SplitChars text={copy.servicesTitle[1]} charClass="services-char" />
             </span>
           </h2>
-          {/* чипы без обводки (чтобы не путались с контурными кнопками): заливка в тон плитки, иконка; при наведении — чёрная рамка в 2px от плашки, подъём и случайный наклон */}
+          {/* на телефоне чипы растягиваются и заполняют строку целиком — без пустот справа, когда длинный чип переносится.
+              Чипы без обводки (чтобы не путались с контурными кнопками): заливка в тон плитки, иконка; при наведении — чёрная рамка в 2px от плашки, подъём и случайный наклон */}
           <ul className="flex flex-wrap content-start gap-2 md:gap-2.5">
             {copy.services.map((s) => (
-              <li key={s.label} className="service-tag">
+              <li key={s.label} className="service-tag max-md:grow">
                 <span
                   onMouseEnter={tiltChip}
-                  className="group flex items-center gap-2 rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
+                  className="group flex items-center gap-2 rounded-xl bg-[#efe7e1] max-md:justify-center py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
                 >
                   <span className="text-accent transition-[rotate,scale] duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                     <LineIcon size={20}>{SERVICE_ICONS[s.icon]}</LineIcon>
