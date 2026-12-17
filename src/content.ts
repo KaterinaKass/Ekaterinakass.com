@@ -124,10 +124,10 @@ export const content = {
     tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
     // плитка про доступность в сетке Process (на месте бывшей ленты приложений)
     access: {
-      kicker: "Accessible by default",
-      ratio: "13.9:1",
-      level: "AAA",
-      text: "Contrast, focus states and screen-reader labels are designed in from the start, not patched on later.",
+      title: "Readable for everyone",
+      text: "I check every screen so it also works for people with low vision or who use only a keyboard, following WCAG, the global accessibility standard.",
+      bad: { label: "Hard to read", ratio: "1.7:1" },
+      good: { label: "Easy to read", ratio: "13.9:1" },
     },
     explode: "Shake up the skills",
     tidy: "Put the skills back",

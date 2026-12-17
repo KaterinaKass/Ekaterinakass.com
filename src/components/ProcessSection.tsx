@@ -741,31 +741,47 @@ function SkillsTile({ className }: { className: string }) {
   );
 }
 
-/* ---------- доступность: образец контраста ---------- */
+/* ---------- доступность: «плохо видно / хорошо видно» ---------- */
 
-/** Плитка «Accessible by default»: образец «Aa» в цветах сайта (тёмный текст на светлом фоне) с его коэффициентом контраста. */
+/** Образец текста с оценкой контраста: «Aa» в паре цветов, значок и подпись. */
+function ContrastSample({ ok, label, ratio }: { ok: boolean; label: string; ratio: string }) {
+  return (
+    <div
+      className={`flex flex-1 flex-col items-center gap-2 rounded-xl border bg-cream px-2 pt-3 pb-2.5 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+        ok ? "border-accent/50 group-hover:-translate-y-1 group-hover:scale-[1.04]" : "border-line/50"
+      }`}
+    >
+      {/* пары цветов настоящие: светло-серый #c4bbb4 на фоне сайта (1.7:1) и тёмный текст сайта (13.9:1) */}
+      <span aria-hidden className={`text-[34px] leading-none font-semibold tracking-[-0.03em] ${ok ? "text-ink" : "text-[#c4bbb4]"}`}>
+        Aa
+      </span>
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px] leading-none font-semibold ${ok ? "bg-accent text-white" : "bg-error/12 text-error"}`}>
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden>
+          {ok ? (
+            <path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          )}
+        </svg>
+        {ratio}
+      </span>
+      <span className="text-[12px] leading-none font-medium text-muted">{label}</span>
+    </div>
+  );
+}
+
+/** Плитка про доступность (только десктоп): наглядное сравнение «трудно прочитать / легко прочитать» и простое объяснение. */
 function AccessTile({ className }: { className: string }) {
   const a = useContent().process.access;
   return (
-    <div className={`${TILE} flex min-h-[220px] flex-col justify-between gap-6 border-accent/40 bg-white p-[26px] lg:min-h-0 ${className}`}>
-      <div className="flex items-center gap-3">
-        {/* образец: текст ink на фоне cream — реальная пара цветов сайта */}
-        <span aria-hidden className="grid size-14 place-items-center rounded-xl border border-line/60 bg-cream text-[26px] leading-none font-semibold text-ink">
-          Aa
-        </span>
-        <div className="leading-tight">
-          <div className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{a.ratio}</div>
-          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[12px] font-semibold text-accent">
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
-              <path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            WCAG {a.level}
-          </div>
-        </div>
+    <div className={`${TILE} hidden flex-col justify-between gap-4 border-accent/40 bg-white p-5 lg:flex ${className}`}>
+      <div className="flex gap-2">
+        <ContrastSample ok={false} label={a.bad.label} ratio={a.bad.ratio} />
+        <ContrastSample ok label={a.good.label} ratio={a.good.ratio} />
       </div>
       <div>
-        <h3 className="mb-2 text-[20px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{a.kicker}</h3>
-        <p className="text-[14px] leading-[1.5] text-muted">{a.text}</p>
+        <h3 className="mb-1.5 text-[18px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{a.title}</h3>
+        <p className="text-[13px] leading-[1.45] text-muted">{a.text}</p>
       </div>
     </div>
   );

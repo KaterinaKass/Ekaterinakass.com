@@ -25,7 +25,9 @@ gsap.registerPlugin(SplitText);
 
 /** Короче этого отзывы пока скрыты, чтобы все цитаты были примерно одного объёма. */
 const MIN_LENGTH = 200;
-const shown = all.flatMap((t, i) => (t.text.length >= MIN_LENGTH ? [i] : []));
+// короткие отзывы, которые всё равно показываем (по просьбе владельца: прислала аватар, хочет видеть отзыв на сайте)
+const ALWAYS_SHOW = new Set(["Tiago Medeiros"]);
+const shown = all.flatMap((t, i) => (t.text.length >= MIN_LENGTH || ALWAYS_SHOW.has(t.name) ? [i] : []));
 const TOTAL = shown.length;
 const pad = (n: number) => String(n).padStart(2, "0");
 const PREVIEW = 248;
