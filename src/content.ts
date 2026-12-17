@@ -202,6 +202,7 @@ export const content = {
     intro: [
       "AI-driven Product Designer with 10 years of experience at top Europe-based high-load projects with a mobile-first approach. I'm curious about solving human problems and helping businesses grow by designing professional services websites and mobile applications.",
       "I work at Cyber.ai, the World's Leading Platform for Cyber Professionals. I collaborate with engineers and stakeholders to understand user needs, conduct user interviews and testing, create wireframes and prototypes, and deliver high-fidelity visual design using Figma, Figma Make, Lovable, Claude + Adobe CS.",
+      "My favourite project there is Technical Tests: a gamified way for cybersecurity specialists to prove their skills. Every solved challenge earns points, and a live leaderboard turns practice into friendly competition.",
     ],
     photo: "/images/about/ekaterina-portrait.webp",
     photoAlt: "Ekaterina Kasakina",

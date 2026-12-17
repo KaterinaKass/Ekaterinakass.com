@@ -157,6 +157,7 @@ export const contentFr: Content = {
     intro: [
       "Product Designer orientée IA, avec 10 ans d’expérience sur de grands projets européens à forte charge, toujours pensés mobile first. J’aime résoudre des problèmes humains et aider les entreprises à grandir en concevant des sites de services professionnels et des applications mobiles.",
       "Je travaille chez Cyber.ai, la plateforme de référence mondiale pour les professionnels de la cybersécurité. Je collabore avec les ingénieurs et les parties prenantes pour comprendre les besoins des utilisateurs, je mène des entretiens et des tests utilisateurs, je crée des wireframes et des prototypes, et je livre le design visuel haute fidélité avec Figma, Figma Make, Lovable, Claude et la suite Adobe.",
+      "Mon projet préféré là-bas : les Technical Tests, une façon ludique pour les spécialistes de la cybersécurité de prouver leurs compétences. Chaque défi résolu rapporte des points, et un classement en direct transforme l’entraînement en compétition amicale.",
     ],
     photoAlt: "Ekaterina Kasakina",
     stats: [
