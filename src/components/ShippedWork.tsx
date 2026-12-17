@@ -77,7 +77,7 @@ const SCENE = {
   maxW: 960,
   fillH: 0.94,       // карточка занимает до 94 % высоты между заголовком и кнопкой
   gap: (W: number) => clamp(Math.round(0.022 * W), 28, 56), // зазор между карточками на экране, px
-  edge: (W: number) => Math.round(0.05 * W + clamp(0.035 * W, 24, 56)), // отступ ряда от края экрана: боковая линия 5 % + поле
+  edge: (W: number) => Math.round(0.05 * W), // отступ ряда от края экрана — по боковой линии (5 %), как у ленты Services
 };
 /** Размер карточки сцены (до масштаба ряда): ограничен и шириной, и высотой экрана. */
 const sceneCardW = (W: number, vh: number) => {
@@ -154,6 +154,20 @@ export function SideLines() {
     <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[5%] left-[5%] z-[2] hidden md:block">
       <span className="absolute inset-y-0 left-0 w-px bg-[#ACACAC]" />
       <span className="absolute inset-y-0 right-0 w-px bg-[#ACACAC]" />
+    </div>
+  );
+}
+
+/** Разрыв боковых линий на полосе, где едут карточки: поверх линий — полоса цвета фона, на концах линий — точки.
+ *  Карточки лежат выше полосы, поэтому линии их не перечёркивают. Только десктоп (линии на телефоне скрыты). */
+export function LineGap({ className = "", style, gapRef }: { className?: string; style?: React.CSSProperties; gapRef?: React.Ref<HTMLDivElement> }) {
+  const dot = "absolute size-[5px] -translate-x-1/2 rounded-full bg-[#ACACAC]";
+  return (
+    <div ref={gapRef} aria-hidden className={`pointer-events-none absolute inset-x-0 hidden bg-cream md:block ${className}`} style={style}>
+      <span className={`${dot} top-0 left-[5%] -translate-y-1/2`} />
+      <span className={`${dot} top-0 left-[95%] -translate-y-1/2`} />
+      <span className={`${dot} bottom-0 left-[5%] translate-y-1/2`} />
+      <span className={`${dot} bottom-0 left-[95%] translate-y-1/2`} />
     </div>
   );
 }
@@ -246,6 +260,7 @@ function Scene() {
   const title = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const cta = useRef<HTMLDivElement>(null);
+  const gap = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLAnchorElement[]>([]);
   const moved = useRef(false); // был перетаск — клик по карточке гасим
   const prevBtn = useRef<HTMLButtonElement>(null);
@@ -286,6 +301,12 @@ function Scene() {
       // лента: от левого края до момента, когда последняя карточка у правого края; мышью — в тех же пределах
       const shift = clamp(-st * rail + drag, -tr, 0);
       const centerY = MOTION.headSpace + (vh - MOTION.headSpace - MOTION.footSpace) / 2 - vh / 2;
+      // разрыв линий — по высоте вставшего ряда с запасом 28 px сверху и снизу
+      const half = (h * MOTION.rowScale) / 2 + 28;
+      if (gap.current) {
+        gap.current.style.top = `${vh / 2 + centerY - half}px`;
+        gap.current.style.height = `${2 * half}px`;
+      }
       cards.current.forEach((card, k) => {
         const c = k - (N - 1) / 2, j = JITTER[k];
         const u = clamp((enter - (MOTION.cardStart + STAGGER * k)) / (MOTION.cardDur + j.dur), 0, 1);
@@ -425,6 +446,7 @@ function Scene() {
     <section id="shipped" ref={wrap} className="relative z-[45] w-full bg-cream" style={{ height: `${MOTION.sceneVh(MOTION.scrollCards)}vh` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <SideLines />
+        <LineGap gapRef={gap} className="z-[3]" />
         <div ref={titleLayer} className="pointer-events-none absolute inset-0 z-[1] flex justify-center pt-[10vh]" style={{ opacity: 0 }}>
           <div ref={title} className="origin-top will-change-transform" style={{ transform: "translateY(28px) scale(0.97)" }}>
             <Header />

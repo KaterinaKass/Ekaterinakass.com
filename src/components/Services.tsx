@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
-import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
-import { backOut, CARD_ENTER, cardJitter, SideLines } from "./ShippedWork";
+import { gsap, MOTION_OK, ScrollTrigger, useGsap } from "@/lib/gsap";
+import { backOut, CARD_ENTER, cardJitter, LineGap, SideLines } from "./ShippedWork";
 import { SliderArrows } from "./SliderArrows";
 
 const DRAG_THRESHOLD = 5; // px до начала перетаскивания мышью
 const RUBBER = 0.35; // сопротивление, когда ленту тянут за край
 const ENTER_RISE = 0.9; // карточка въезжает снизу с расстояния 0.9 высоты экрана
+const SCROLL_CARDS = 3; // как у «Work I've shipped»: прокрутка страницы листает ряд до 3-й карточки, дальше страница едет вниз
+const PIN_VH = 1.2; // сколько экранов прокрутки уходит на это листание (0.6 экрана на карточку, как у проектов)
 
 /**
  * Вид ленты, как у «Work I've shipped»: десктоп с мышью — "rail" (лента двигается трансформом, карточки
@@ -204,6 +206,32 @@ export function Services() {
       apply();
     };
 
+    // прокрутка страницы листает ряд: секция закрепляется, пока ряд не доедет до 3-й карточки.
+    // Сдвиг от прокрутки складывается с тем, что пользователь натянул мышью/тачпадом.
+    let so = 0;
+    const scrollDist = () => {
+      const list = cards();
+      const c = list[Math.min(SCROLL_CARDS - 1, list.length - 1)];
+      return Math.min(maxShift(), Math.max(0, c.offsetLeft + c.offsetWidth + pad("Right") - t.clientWidth));
+    };
+    const section = t.closest("section")!;
+    const pin = ScrollTrigger.create({
+      trigger: section.querySelector(".svc-slider"),
+      start: "center center",
+      end: () => `+=${window.innerHeight * PIN_VH}`,
+      pin: section,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const next = -self.progress * scrollDist();
+        if (dragging) return void (so = next);
+        gsap.killTweensOf(mover);
+        goal = null;
+        x = Math.max(-maxShift(), Math.min(0, x + (next - so)));
+        so = next;
+        apply();
+      },
+    });
+
     t.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move, { passive: false });
     window.addEventListener("pointerup", up);
@@ -212,6 +240,7 @@ export function Services() {
     window.addEventListener("resize", resize);
     apply();
     return () => {
+      pin.kill();
       clearTimeout(wheelTimer);
       t.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
@@ -289,6 +318,8 @@ export function Services() {
 
         {/* лента карточек */}
         <div className="svc-slider relative z-[3] mt-10 md:mt-[60px]">
+          {/* разрыв боковых линий на высоту ряда (линии не перечёркивают карточки) */}
+          <LineGap className="-inset-y-7 -z-10" />
           <div
             ref={track}
             data-mode={mode}
