@@ -181,6 +181,9 @@ export const contentFr: Content = {
       { icon: "ad", label: "Design publicitaire" },
       { icon: "animation", label: "Animation" },
       { icon: "3d", label: "Design 3D" },
+      { icon: "illustration", label: "Illustration" },
+      { icon: "typography", label: "Typographie" },
+      { icon: "presentation", label: "Design de présentations" },
     ],
     facts: [
       "Mobile first",

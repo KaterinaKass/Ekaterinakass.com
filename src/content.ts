@@ -214,7 +214,7 @@ export const content = {
     ],
     // блок «Услуги» — плашки-теги под первым экраном (заменил цифры stats, они пока скрыты)
     servicesTitle: ["Services", "& expertise"],
-    // icon: product | uxui | research | testing | interaction | prototyping | systems | mobile | web | visual | brand | ad | animation | 3d
+    // icon: product | uxui | research | testing | interaction | prototyping | systems | mobile | web | visual | brand | ad | animation | 3d | illustration | typography | presentation
     services: [
       { icon: "product", label: "Product Design" },
       { icon: "uxui", label: "UX/UI Design" },
@@ -230,6 +230,9 @@ export const content = {
       { icon: "ad", label: "Ad Design" },
       { icon: "animation", label: "Animation" },
       { icon: "3d", label: "3D Design" },
+      { icon: "illustration", label: "Illustration" },
+      { icon: "typography", label: "Typography" },
+      { icon: "presentation", label: "Presentation Design" },
     ],
     facts: [
       "Mobile-first",
@@ -245,11 +248,11 @@ export const content = {
     skillsTitle: ["Product Design", "& UX/UI skills"],
     // icon: ux | visual | research | team | analytics (линейные иконки в AboutPage.tsx)
     skills: [
-      { icon: "ux", title: "User Experience & Interface", text: "Proficiency in creating user stories, storyboards, personas, sitemaps, wireframes, low and high-fidelity prototypes." },
+      { icon: "ux", title: "User Experience & Interface", text: "I create user stories, storyboards, personas, sitemaps, wireframes and prototypes, from low to high fidelity." },
       { icon: "analytics", title: "Analytical skills", text: "I am passionate to do research and data analysis. I can set up proper KPIs and extract information from data." },
-      { icon: "research", title: "User research and Empathy", text: "Because of my experience in Service and Social design, I understand the role of user-centered design and I can lead user interviews with a sense of empathy. I can plan and conduct user testing and surveys." },
-      { icon: "team", title: "Teamwork and Communication", text: "I have several excellent experiences working as a part of a team. I have been practicing presenting projects to stakeholders since 2006." },
-      { icon: "visual", title: "Visual design skills", text: "I understand typography, color theory, visual hierarchy and I am updated in the latest design trends." },
+      { icon: "research", title: "User research and Empathy", text: "Service and social design taught me empathy: I lead user interviews and plan and run usability tests and surveys." },
+      { icon: "team", title: "Teamwork and Communication", text: "I love working in a team and have been presenting projects to stakeholders since 2006, from early ideas to handoff." },
+      { icon: "visual", title: "Visual design skills", text: "I know typography, color theory and visual hierarchy, and follow the latest trends so interfaces look polished." },
     ] as { icon: "ux" | "visual" | "research" | "team" | "analytics"; title: string; text: string }[],
     // карточки сообществ (после навыков). logo: true — картинка-логотип на светлом фоне, иначе фото на всю карточку
     communityTitle: ["Community", "& events"],

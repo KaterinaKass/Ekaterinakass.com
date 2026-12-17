@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
-import { packRows, PACK_MQ } from "@/lib/packRows";
+import { packRows } from "@/lib/packRows";
 import { SplitChars } from "@/components/SplitChars";
 import { ContactFormBody } from "@/components/ContactForm";
 import { DotIconField, LineIcon, Odometer, TONES } from "@/components/ProcessSection";
@@ -297,6 +297,23 @@ const SERVICE_ICONS: Record<(typeof copy.services)[number]["icon"], ReactNode> =
       <path d="M4.5 7.7 12 12l7.5-4.3M12 12v8.5" />
     </>
   ),
+  // перо (иллюстрация)
+  illustration: (
+    <>
+      <path d="M12 3.5 18 10l-2.5 7.5h-7L6 10l6-6.5Z" />
+      <path d="M12 3.5V12M8.5 20.5h7" />
+      <circle cx="12" cy="13" r="1.2" />
+    </>
+  ),
+  // буква T (типографика)
+  typography: <path d="M5 6.5V4.5h14v2M12 4.5v15M9 19.5h6" />,
+  // слайд на стойке (презентации)
+  presentation: (
+    <>
+      <rect x="3.5" y="4" width="17" height="11" rx="1.5" />
+      <path d="M12 15v3.5M8.5 20.5 12 18.5l3.5 2M8 11.5l2.5-2.5 2 2 3.5-3.5" />
+    </>
+  ),
 };
 
 // при каждом наведении — свой наклон: 1–2° влево или вправо (читается в hover:rotate-(--tilt))
@@ -310,17 +327,17 @@ function Services() {
   const root = useRef<HTMLElement>(null);
   const servicesList = useRef<HTMLUListElement>(null);
 
-  // телефон: порядок чипов (CSS order) подбирается под ширину, чтобы строки заполнялись без пустот справа
+  // порядок чипов (CSS order) подбирается под ширину, чтобы строки заполнялись без пустот справа (и на десктопе)
   useEffect(() => {
     const ul = servicesList.current;
     if (!ul) return;
     const pack = () => {
       const lis = [...ul.children] as HTMLElement[];
-      if (!window.matchMedia(PACK_MQ).matches) {
-        lis.forEach((li) => (li.style.order = ""));
-        return;
-      }
-      const order = packRows(lis.map((li) => li.offsetWidth), ul.clientWidth, parseFloat(getComputedStyle(ul).columnGap) || 0);
+      // ширины меряем без растяжения (на десктопе чипы растягиваются до края строки: md:grow)
+      lis.forEach((li) => (li.style.flexGrow = "0"));
+      const widths = lis.map((li) => li.offsetWidth);
+      lis.forEach((li) => (li.style.flexGrow = ""));
+      const order = packRows(widths, ul.clientWidth, parseFloat(getComputedStyle(ul).columnGap) || 0);
       order.forEach((idx, pos) => (lis[idx].style.order = String(pos)));
     };
     const ro = new ResizeObserver(pack);
@@ -353,15 +370,15 @@ function Services() {
           </h2>
           {/* на телефоне порядок чипов подбирается так, чтобы строки заполнялись плотно, без пустот справа (packRows).
               Чипы без обводки (чтобы не путались с контурными кнопками): заливка в тон плитки, иконка; при наведении — чёрная рамка в 2px от плашки, подъём и случайный наклон */}
-          <ul ref={servicesList} className="flex flex-wrap content-start gap-2 md:gap-2.5">
+          <ul ref={servicesList} className="flex flex-wrap content-start gap-x-3 gap-y-4 md:gap-2.5">
             {copy.services.map((s, i) => (
               // на телефоне чипы парят (chip-float в globals.css): у каждого своя длительность, задержка и крен
               // (анимация на внутреннем span: у li свой сдвиг от GSAP при появлении, он бы перебился)
-              <li key={s.label} className="service-tag">
+              <li key={s.label} className="service-tag md:grow">
                 <span
                   onMouseEnter={tiltChip}
                   style={{ "--float-dur": `${3.6 + ((i * 7) % 5) * 0.45}s`, "--float-delay": `${-((i * 0.73) % 3.2)}s`, "--float-rot": `${i % 2 ? -1.2 : 1.2}deg` } as CSSProperties}
-                  className="chip-float group flex items-center gap-2 rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
+                  className="chip-float group flex items-center gap-2 md:justify-center rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
                 >
                   <span className="text-accent transition-[rotate,scale] duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                     <LineIcon size={20}>{SERVICE_ICONS[s.icon]}</LineIcon>
@@ -458,10 +475,11 @@ function Skills() {
                   <DotIconField icon={ICONS[s.icon]} tone={t.dots} />
                   <div className="relative z-[1]">
                     <div className="mb-4">
-                      <LineIcon size={36}>{ICONS[s.icon]}</LineIcon>
+                      <LineIcon size={48}>{ICONS[s.icon]}</LineIcon>
                     </div>
                     <h3 className="mb-[10px] text-[20px] leading-[1.1] font-semibold tracking-[-0.02em] md:text-[22px]">{s.title}</h3>
-                    <p className={`max-w-[52ch] text-[15px] leading-[1.55] ${t.text}`}>{s.text}</p>
+                    {/* ширина текста одна во всех карточках (как в узких), поэтому везде ровно 3 строки */}
+                    <p className={`max-w-[340px] text-[15px] leading-[1.55] ${t.text}`}>{s.text}</p>
                   </div>
                 </div>
               );

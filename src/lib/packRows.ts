@@ -1,5 +1,5 @@
 /**
- * Раскладка элементов для flex-wrap без «дыр» в конце строк (телефон).
+ * Раскладка элементов для flex-wrap без «дыр» в конце строк.
  * Перебором (динамика по подмножествам, до ~16 элементов) ищется разбиение на строки, где свободное место
  * в строках распределено как можно ровнее (минимум суммы квадратов пустот). Строка с самой большой пустотой
  * ставится последней — там неровный край выглядит естественно. Возвращает строки как списки индексов.
@@ -7,7 +7,7 @@
 export function packRowsGrouped(widths: number[], rowWidth: number, gap: number): number[][] {
   const n = widths.length;
   if (n === 0) return [];
-  if (n > 16) return [widths.map((_, i) => i)];
+  if (n > 16) return packRowsHeuristic(widths, rowWidth, gap);
   const full = (1 << n) - 1;
   // ширина строки для каждого подмножества (или -1, если не влезает)
   const rowW = new Float64Array(1 << n);
@@ -52,6 +52,59 @@ export function packRowsGrouped(widths: number[], rowWidth: number, gap: number)
   }
   const used = (r: number[]) => r.reduce((s, i) => s + widths[i], 0) + gap * (r.length - 1);
   // самые плотные строки сверху, самая свободная — внизу
+  rows.sort((a, b) => used(b) - used(a));
+  return rows;
+}
+
+/** Для больших наборов (перебор слишком долгий): «лучшее место» по убыванию ширины, затем обмены и переносы
+ *  между строками, пока сумма квадратов пустот уменьшается. Результат — как у packRowsGrouped. */
+function packRowsHeuristic(widths: number[], rowWidth: number, gap: number): number[][] {
+  const used = (r: number[]) => (r.length ? r.reduce((s, i) => s + widths[i], 0) + gap * (r.length - 1) : 0);
+  const rows: number[][] = [];
+  [...widths.keys()]
+    .sort((a, b) => widths[b] - widths[a])
+    .forEach((i) => {
+      let best = -1;
+      let bestLeft = Infinity;
+      rows.forEach((r, k) => {
+        const left = rowWidth - used(r) - gap - widths[i];
+        if (left >= -0.5 && left < bestLeft) [best, bestLeft] = [k, left];
+      });
+      if (best < 0) rows.push([i]);
+      else rows[best].push(i);
+    });
+  const cost = (r: number[]) => (rowWidth - used(r)) ** 2;
+  for (let pass = 0, improved = true; improved && pass < 200; pass++) {
+    improved = false;
+    for (let x = 0; x < rows.length && !improved; x++)
+      for (let y = 0; y < rows.length && !improved; y++) {
+        if (x === y) continue;
+        const A = rows[x];
+        const B = rows[y];
+        const before = cost(A) + cost(B);
+        for (let a = 0; a < A.length && !improved; a++) {
+          // перенос элемента из A в B
+          if (A.length > 1) {
+            const nA = A.filter((_, k) => k !== a);
+            const nB = [...B, A[a]];
+            if (used(nB) <= rowWidth + 0.5 && cost(nA) + cost(nB) < before - 0.5) {
+              [rows[x], rows[y], improved] = [nA, nB, true];
+              break;
+            }
+          }
+          // обмен элементами A и B
+          for (let b = 0; b < B.length; b++) {
+            const nA = A.map((v, k) => (k === a ? B[b] : v));
+            const nB = B.map((v, k) => (k === b ? A[a] : v));
+            if (used(nA) <= rowWidth + 0.5 && used(nB) <= rowWidth + 0.5 && cost(nA) + cost(nB) < before - 0.5) {
+              [rows[x], rows[y], improved] = [nA, nB, true];
+              break;
+            }
+          }
+        }
+      }
+  }
+  rows.forEach((r) => r.sort((a, b) => widths[b] - widths[a]));
   rows.sort((a, b) => used(b) - used(a));
   return rows;
 }
