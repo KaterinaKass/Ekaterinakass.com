@@ -97,9 +97,9 @@ export const testimonialsFr: Record<string, { role: string; text: string; projec
     role: "Recruteur technique",
     text: "Ne perdez pas de temps à réfléchir. Je suis absolument certain que vous devriez travailler avec Ekaterina.",
   },
-  "Denis P.": {
-    role: "Chef de projet senior",
-    text: "J'ai eu le plaisir de concevoir plusieurs produits avec Ekaterina. Elle savait analyser les besoins UX/UI et apporter des idées créatives ; je recommande donc vivement sa capacité à résoudre les problèmes et à guider les développeurs front-end dans le développement des projets.",
+  "Roman Osokin": {
+    role: "Entrepreneur",
+    text: "Ekaterina est très expérimentée, fiable et polyvalente. Elle sait comprendre ce dont on a besoin et produire rapidement d'excellents résultats. Elle analyse les besoins UX/UI et apporte des idées créatives ; je recommande donc vivement sa capacité à résoudre les problèmes et à guider les développeurs front-end dans le développement des projets.",
   },
   "Timofey Krischenko": {
     role: "Développeur Full Stack",
@@ -108,9 +108,5 @@ export const testimonialsFr: Record<string, { role: string; text: string; projec
   "Alisya Strongs": {
     role: "Growth & Partenariats stratégiques",
     text: "Ekaterina est une personne à l'esprit très créatif, avec sa propre vision des choses qui, alliée à son expérience et à ses compétences, donne des designs intelligents.\n\nElle est très responsable, a un excellent esprit d'équipe et un caractère facile ; je la recommande vivement à toute équipe.",
-  },
-  "Roman Os": {
-    role: "Entrepreneur",
-    text: "Ekaterina est très expérimentée, fiable et polyvalente. Elle sait comprendre ce dont on a besoin et produire rapidement d'excellents résultats.",
   },
 };

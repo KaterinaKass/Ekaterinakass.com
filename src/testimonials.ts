@@ -144,9 +144,10 @@ export const testimonials: Testimonial[] = [
     "text": "Don't waste your time thinking. Absolutely sure that you should work with Ekaterina."
   },
   {
-    "name": "Denis P.",
-    "role": "Senior Project Manager",
-    "text": "I had a pleasure of building several products with Ekaterina. She was able to analyze UX/UI needs and offered up creative insights so I highly recommend her ability to sort out issues and guide the front-end teammates in project development."
+    "name": "Roman Osokin",
+    "role": "Entrepreneur",
+    "photo": "/images/testimonials/roman-osokin.jpg",
+    "text": "Ekaterina is high experienced, reliably, versatile. Able to understand what are needed and quickly produce excellent results. She analyze UX/UI needs and offered up creative insights so I highly recommend her ability to sort out issues and guide the front-end teammates in project development."
   },
   {
     "name": "Timofey Krischenko",
@@ -159,12 +160,6 @@ export const testimonials: Testimonial[] = [
     "role": "Growth & Strategic Partnerships",
     "photo": "/images/testimonials/alisya-strongs.jpg",
     "text": "Ekaterina is a person with very creative mind, she has her own vision of things which in combination with her experience and skills gives a result of intelligent design works.\n\nShe is very responsible, a good team player and easy going person I would highly recommend for any team."
-  },
-  {
-    "name": "Roman Os",
-    "role": "Entrepreneur",
-    "photo": "/images/testimonials/roman-os.jpg",
-    "text": "Ekaterina is high experienced, reliably, versatile  . Able to understand what are needed and quickly produce excellent results."
   },
   {
     "name": "Osmar P.",
