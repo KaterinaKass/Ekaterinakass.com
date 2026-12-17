@@ -147,6 +147,19 @@ html.font-neue .font-wide {
   animation: bob 1.4s ease-in-out infinite;
 }
 
+/* Чипы услуг на странице About (только телефон): каждый медленно парит — вверх-вниз с лёгким креном.
+   Длительность и задержка у каждого свои (style), поэтому чипы не двигаются в такт */
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-5px) rotate(var(--float-rot, 1deg)); }
+  65% { transform: translateY(3px) rotate(calc(var(--float-rot, 1deg) * -0.6)); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .chip-float {
+    animation: chip-float var(--float-dur, 4s) ease-in-out var(--float-delay, 0s) infinite;
+  }
+}
+
 /* Стрелки в кнопке «View project»: сначала одна чёрная, затем справа появляется серая,
    обе сдвигаются вправо и сближаются, затем возвращаются в исходное положение */
 @keyframes arrow-lead {

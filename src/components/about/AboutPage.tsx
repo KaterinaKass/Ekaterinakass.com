@@ -354,11 +354,14 @@ function Services() {
           {/* на телефоне порядок чипов подбирается так, чтобы строки заполнялись плотно, без пустот справа (packRows).
               Чипы без обводки (чтобы не путались с контурными кнопками): заливка в тон плитки, иконка; при наведении — чёрная рамка в 2px от плашки, подъём и случайный наклон */}
           <ul ref={servicesList} className="flex flex-wrap content-start gap-2 md:gap-2.5">
-            {copy.services.map((s) => (
+            {copy.services.map((s, i) => (
+              // на телефоне чипы парят (chip-float в globals.css): у каждого своя длительность, задержка и крен
+              // (анимация на внутреннем span: у li свой сдвиг от GSAP при появлении, он бы перебился)
               <li key={s.label} className="service-tag">
                 <span
                   onMouseEnter={tiltChip}
-                  className="group flex items-center gap-2 rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
+                  style={{ "--float-dur": `${3.6 + ((i * 7) % 5) * 0.45}s`, "--float-delay": `${-((i * 0.73) % 3.2)}s`, "--float-rot": `${i % 2 ? -1.2 : 1.2}deg` } as CSSProperties}
+                  className="chip-float group flex items-center gap-2 rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
                 >
                   <span className="text-accent transition-[rotate,scale] duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                     <LineIcon size={20}>{SERVICE_ICONS[s.icon]}</LineIcon>
