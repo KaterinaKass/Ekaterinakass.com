@@ -63,7 +63,7 @@ function LangSwitch({ full = false, dark = false, className = "" }: { full?: boo
             lang={l}
             aria-pressed={active}
             onClick={() => setLocale(l)}
-            className={`flex h-full cursor-pointer items-center rounded-full px-[14px] text-[14px] font-medium transition-colors duration-300 ${tone}`}
+            className={`flex h-full cursor-pointer items-center rounded-full font-medium transition-colors duration-300 ${full ? "px-5 text-[16px]" : "px-[14px] text-[14px]"} ${tone}`}
           >
             {full ? LOCALE_LABELS[l].full : LOCALE_LABELS[l].short}
           </button>
@@ -334,15 +334,15 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
             ))}
             <button
               onClick={onCopy}
-              className="sheet-item mt-2 flex h-10 items-center rounded-full border border-white/40 px-5 text-[14px] text-cream transition-colors active:bg-white active:text-ink"
+              className="sheet-item mt-2 flex h-14 min-w-[200px] items-center justify-center rounded-full border border-white/40 px-8 text-[17px] font-medium text-cream transition-colors active:bg-white active:text-ink"
             >
               {copied ? menu.emailCopied : menu.emailButton}
             </button>
           </div>
 
           {/* мобильный: переключатель языка внизу раскрытого меню, на одной линии с «Close» и крестиком */}
-          <div ref={lang} className="sheet-item pointer-events-none absolute inset-x-0 bottom-6 z-20 hidden justify-center lg:hidden! [&>*]:pointer-events-auto">
-            <LangSwitch full dark className="h-10" />
+          <div ref={lang} className="sheet-item pointer-events-none absolute inset-x-0 bottom-5 z-20 hidden justify-center lg:hidden! [&>*]:pointer-events-auto">
+            <LangSwitch full dark className="h-12" />
           </div>
 
           <button
@@ -351,7 +351,14 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
             aria-expanded={open}
             className="relative z-10 flex h-12 w-full shrink-0 items-center justify-between gap-6 pr-4 pl-5 text-[13px] lg:h-11 lg:justify-start lg:text-[17px]"
           >
-            <span>{open ? menu.close : menu.open}</span>
+            {/* на телефоне в раскрытом меню слово «Close» скрыто (остаётся для экранных читалок): иначе слово слева и крестик справа
+                читались как две разные кнопки закрытия. Остаётся один крестик в круглой рамке — понятная цель под большой палец */}
+            <span className={open ? "max-lg:sr-only" : undefined}>{open ? menu.close : menu.open}</span>
+            <span
+              className={`grid place-items-center transition-[border-color] duration-300 ${
+                open ? "max-lg:ml-auto max-lg:-mr-1 max-lg:size-11 max-lg:rounded-full max-lg:border max-lg:border-white/40" : ""
+              }`}
+            >
             {/* иконка вектором: на iPhone (плотность ×3) повёрнутые div-линии толщиной 1.5px рисовались неровно и крестик выглядел кривым.
                 Обе линии лежат по центру, закрыто — разведены вверх/вниз, открыто — повёрнуты на ±45° вокруг общего центра */}
             <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden className="block overflow-visible">
@@ -370,6 +377,7 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
                 />
               ))}
             </svg>
+            </span>
           </button>
         </div>
       </div>

@@ -762,14 +762,16 @@ export function ProcessSection() {
               </span>
             </h2>
             <p className="process-fade max-w-[420px] text-[16px] leading-[1.5] text-muted md:text-[18px]">
-              {/* \n в тексте — перенос строки только на десктопе */}
-              {copy.intro.split("\n").map((part, k) => (
-                <Fragment key={k}>
-                  {k > 0 && <br className="hidden md:block" />}
-                  {k > 0 && <span className="md:hidden"> </span>}
-                  {part}
-                </Fragment>
-              ))}
+              {/* на телефоне — короткая версия (4 строки); \n в полном тексте — перенос строки на десктопе */}
+              <span className="md:hidden">{copy.introMobile}</span>
+              <span className="hidden md:inline">
+                {copy.intro.split("\n").map((part, k) => (
+                  <Fragment key={k}>
+                    {k > 0 && <br />}
+                    {part}
+                  </Fragment>
+                ))}
+              </span>
             </p>
           </div>
 

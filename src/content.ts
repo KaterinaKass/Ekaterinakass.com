@@ -104,6 +104,9 @@ export const content = {
     title: ["Process", "is the product."],
     intro:
       "Strong products aren't a lucky accident. They grow out of early questions, honest evidence and the\nconfidence to say no when something doesn't serve the user. And very fast prototyping with AI tools.",
+    // короче для телефона: ровно 4 строки при 16px
+    introMobile:
+      "Strong products aren't a lucky accident. They grow from early questions, honest evidence and the confidence to say no. Plus fast prototyping with AI tools.",
     // icon: research | systems | outcomes (линейные иконки в ProcessSection.tsx)
     pillars: [
       { icon: "research", title: "Research-led", text: "Every decision starts with evidence: interviews, usability tests and analytics come before the first frame." },
