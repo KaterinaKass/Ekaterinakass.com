@@ -164,7 +164,7 @@ export function Footer() {
   return (
     <footer ref={root} id="contact" className="bg-dots-fade relative z-10 flex min-h-svh w-full flex-col overflow-hidden text-cream">
       {/* имя по центру, персонаж по центру поверх него; на мобильном имя шире экрана и обрезается, как в референсе */}
-      <div className="relative flex flex-1 items-center justify-center pt-16">
+      <div className="relative flex flex-1 items-center justify-center pt-24">
         {/* размеры как в референсе: на мобильном строки шире экрана (~140%), на десктопе ~76% ширины */}
         {/* обёртка имени — опора для персонажа: он по высоте ровно в блок с именем и не выходит за него
             (на десктопе с запасом под покачивание) */}

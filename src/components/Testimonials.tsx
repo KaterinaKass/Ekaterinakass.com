@@ -218,7 +218,7 @@ export function Testimonials() {
     <section
       ref={root}
       id="reviews"
-      className="relative z-10 w-full bg-ink pt-[10vh] pb-24 text-cream"
+      className="relative z-10 w-full bg-ink pt-[10vh] pb-16 text-cream"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -345,8 +345,6 @@ export function Testimonials() {
             ))}
           </div>
         </div>
-
-        <span className="reviews-rule order-5 col-span-full mt-10 h-px bg-[#5a5a5a] md:mt-0" />
 
         {/* вертикальные разделители колонок (десктоп) */}
         <span className="reviews-vrule pointer-events-none absolute inset-y-0 left-1/4 hidden w-px bg-[#5a5a5a] md:block" />
