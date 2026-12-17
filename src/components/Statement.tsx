@@ -121,7 +121,8 @@ export function Statement() {
       <section className="sticky top-0 flex h-svh w-full items-center justify-center overflow-hidden bg-ink">
         {/* те же точки, что в блоке с фото: под курсором увеличиваются и белеют */}
         <DotGrid className="absolute inset-0 h-full w-full" />
-        <div className="relative z-10 flex w-full items-center">
+        {/* на телефоне текст поднят на 8% высоты экрана: парящие снизу иконки не касаются букв */}
+        <div className="relative z-10 flex w-full -translate-y-[8svh] items-center md:translate-y-0">
           <div className="statement-line ml-[5%] hidden h-px flex-1 origin-left bg-[#5a5a5a] md:block" />
           {/* мобильный: текст слева (отступ 5%, ширина 90%, кегль 9.2vw — фраза после «10+ years» ровно в 3 строки), «10+ years» отдельной крупной строкой; с md — по центру */}
           <p className="mr-auto ml-[5%] w-[90%] text-left text-[9.2vw] leading-[1.08] text-cream md:mx-0 md:w-auto md:px-6 md:text-center md:text-[clamp(32px,5vw,64px)] md:leading-[1.14]">

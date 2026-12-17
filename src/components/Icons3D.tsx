@@ -141,6 +141,25 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
     let cleanup = () => {};
 
     (async () => {
+      // three.js и сцена тяжёлые: на телефоне их сборка во время интро первого экрана тормозит появление имени.
+      // Поэтому строим сцену, только когда секция подошла к экрану (за экран до неё).
+      // ждём конца интро (~4.5 с от загрузки): пока грузятся шрифты и картинки, вёрстка короче и секция «кажется» ближе
+      await new Promise((r) => setTimeout(r, Math.max(0, 4500 - performance.now())));
+      if (disposed) return;
+      await new Promise<void>((resolve) => {
+        const near = new IntersectionObserver(
+          ([e]) => {
+            if (!e.isIntersecting) return;
+            near.disconnect();
+            resolve();
+          },
+          { rootMargin: "100% 0px" },
+        );
+        near.observe(canvas);
+        const stop = cleanup;
+        cleanup = () => (near.disconnect(), stop());
+      });
+      if (disposed) return;
       const THREE = await import("three");
       const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
       if (disposed) return;
