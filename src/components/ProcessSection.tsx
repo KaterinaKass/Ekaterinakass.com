@@ -658,7 +658,7 @@ function SkillsTile({ className }: { className: string }) {
 
   return (
     <div ref={tile} onPointerEnter={onEnter} onPointerLeave={onLeave} className={`${TILE_BASE} flex items-center border-accent/40 bg-white p-5 md:p-[26px] ${className}`}>
-      {/* кнопка — только для тача: с мышью теги падают от наведения */}
+      {/* кнопка — только для тача: с мышью теги падают от наведения; на телефоне её нет совсем (просьба владельца) */}
       {!calm && !canHover && (
         <button
           type="button"
@@ -666,7 +666,7 @@ function SkillsTile({ className }: { className: string }) {
           disabled={mode === "restoring"}
           aria-label={sorted ? copy.explode : copy.tidy}
           title={sorted ? copy.explode : copy.tidy}
-          className="absolute right-[14px] bottom-[14px] z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-cream text-muted transition-colors hover:text-ink disabled:cursor-default disabled:opacity-40"
+          className="absolute right-[14px] bottom-[14px] z-10 hidden size-10 md:grid cursor-pointer place-items-center rounded-full border border-line bg-cream text-muted transition-colors hover:text-ink disabled:cursor-default disabled:opacity-40"
         >
           {sorted ? <BombIcon /> : <TidyIcon />}
         </button>
