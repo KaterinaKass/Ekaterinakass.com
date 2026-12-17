@@ -75,7 +75,7 @@ const AVATAR_BOB = 6;
 // надпись прокручивается вверх на свою копию, значок слегка поворачивается. Слева отступ на 2px меньше:
 // у значков внутри 20px-рамки есть пустое поле, и без этой поправки содержимое визуально съезжает вправо.
 const OUTLINE_BTN =
-  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-cream/70 py-[14px] pr-6 pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
+  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
 
 const BTN_EASE = "transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0";
 
@@ -174,7 +174,7 @@ export function Footer() {
           <span className="flex justify-center"><SplitChars text={hero.secondLine} charClass="footer-name-char" /></span>
         </p>
         {/* на мобильном персонаж на 40% выше блока с именем, чтобы его было лучше видно */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140%] lg:h-[min(118%,calc(100svh-376px))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-[55%] -translate-y-1/2 h-[140%] lg:h-[min(118%,calc(100svh-376px))]" style={{ "--bob": `${AVATAR_BOB}px` } as CSSProperties}>
           <PixelAssemble
             src={footer.avatar}
             aspect={footer.avatarAspect}
@@ -186,7 +186,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="footer-rule mx-[5%] h-px origin-left bg-cream/30" />
+      <div className="footer-rule mx-[5%] hidden h-px md:block origin-left bg-cream/30" />
 
       {/* на десктопе контент отодвинут от вертикальных линий, как в референсе */}
       <div className="mx-[5%] flex flex-col items-center gap-10 py-10 md:flex-row md:items-start md:justify-between md:gap-8 md:py-8 md:px-[clamp(24px,3.5vw,56px)]">
@@ -206,8 +206,8 @@ export function Footer() {
           </h3>
         </div>
 
-        <div className="flex flex-col items-center gap-8 md:items-end md:gap-5">
-          <div className="flex flex-col items-center gap-4 md:items-end md:gap-2.5">
+        <div className="flex w-full flex-col items-center gap-8 md:w-auto md:items-end md:gap-5">
+          <div className="flex w-full flex-col items-center gap-4 md:w-auto md:items-end md:gap-2.5">
             {/* две кнопки с обводкой: форма и WhatsApp; на телефоне одна под другой */}
             <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <button type="button" onClick={() => setFormOpen(true)} aria-haspopup="dialog" className={OUTLINE_BTN}>
