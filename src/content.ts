@@ -88,7 +88,7 @@ export const content = {
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
       { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v2.jpg" },
       { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
-      { name: "Cyberr", category: "Technical tests", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
+      { name: "Cyberr", category: "Airbus Technical Test", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
       { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
