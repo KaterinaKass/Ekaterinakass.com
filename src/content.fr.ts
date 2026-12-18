@@ -284,7 +284,7 @@ export const contentFr: Content = {
         cover: "/images/cases/belval/belval-cover-v2.jpg",
       },
       {
-        name: "Tests techniques Cyberr",
+        name: "Test technique Airbus",
         href: "/work/cyberr-technical-tests",
         tags: ["b2b", "saas", "ai"],
         years: "",

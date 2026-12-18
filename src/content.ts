@@ -360,7 +360,7 @@ export const content = {
         cover: "/images/cases/belval/belval-cover-v2.jpg",
       },
       {
-        name: "Cyberr technical tests",
+        name: "Airbus Technical Test",
         href: "/work/cyberr-technical-tests",
         tags: ["b2b", "saas", "ai"],
         years: "",
