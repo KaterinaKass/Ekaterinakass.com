@@ -216,7 +216,8 @@ export function ContactFormBody({
             <span id={id("services-hint")} className={`mt-1.5 mb-3 text-[14px] leading-[1.4] ${tone === "dark" ? "text-cream/70" : "text-muted"}`}>
               {t.servicesHint}
             </span>
-            <div className="flex flex-wrap gap-2">
+            {/* всегда две строки: на телефоне плитки 3 × 2 (название в две строки), с md — таблетки по три в ряд */}
+            <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-1.5">
               {services.items.map((s) => {
                 const on = picked.includes(s.icon);
                 return (
@@ -228,7 +229,7 @@ export function ContactFormBody({
                       toggleService(s.icon);
                       if (errors.message) setError("message", undefined);
                     }}
-                    className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] leading-none font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? T.chipOn : T.chip}`}
+                    className={`flex min-h-[76px] min-w-0 cursor-pointer flex-col items-start justify-between gap-2 rounded-xl border p-3 text-left text-[13px] leading-[1.15] font-medium md:min-h-11 md:flex-row md:items-center md:justify-start md:gap-1.5 md:rounded-full md:px-3 md:py-0 md:text-[14px] md:leading-none md:whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? T.chipOn : T.chip}`}
                   >
                     <PlusCheck on={on} className="size-3.5" />
                     {s.title}
