@@ -123,6 +123,9 @@ async function loadSvgIcon(
   }
 }
 
+/** Пауза, чтобы браузер успел нарисовать кадр: сцена собирается кусками и не замораживает прокрутку. */
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
+
 const smooth = (a: number, b: number, v: number) => {
   const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -153,7 +156,8 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
             near.disconnect();
             resolve();
           },
-          { rootMargin: "100% 0px" },
+          // десктоп: за два экрана — сцена успевает собраться, пока смотрят первый экран; телефон: за один
+          { rootMargin: window.innerWidth >= 1024 ? "200% 0px" : "100% 0px" },
         );
         near.observe(canvas);
         const stop = cleanup;
@@ -161,12 +165,17 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
       });
       if (disposed) return;
       const THREE = await import("three");
+      await breathe();
       const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
+      await breathe();
       if (disposed) return;
 
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      cleanup = () => renderer.dispose(); // если блок уберут посреди сборки; полная очистка — в конце
+      await breathe();
+      if (disposed) return;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.95;
@@ -175,6 +184,8 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envRT.texture;
+      await breathe();
+      if (disposed) return;
       // окружение — светлая «комната»; на крутых углах глянец отражал её почти целиком и иконки белели
       scene.environmentIntensity = 0.45;
 
@@ -246,7 +257,7 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
         [drop, "#0acf83", 0, 0], // низ
       ];
       const figma = new THREE.Group();
-      figmaParts.forEach(([make, color, x, y]) => {
+      for (const [make, color, x, y] of figmaParts) {
         // меньше отражений окружения, чтобы цвета логотипа оставались насыщенными
         const m = new THREE.Mesh(
           puffy(make()),
@@ -255,7 +266,9 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
         );
         m.position.set(x - 0.5, y - 0.75, 0); // центр логотипа в (0, 0)
         figma.add(m);
-      });
+        await breathe();
+        if (disposed) return;
+      }
       figma.scale.setScalar(1.7);
       const figmaIcon = new THREE.Group(); // обёртка: её масштабирует цикл анимации
       figmaIcon.add(figma);
@@ -368,6 +381,7 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
         uv.needsUpdate = true;
       }
       await document.fonts?.ready;
+      await breathe();
       if (disposed) return;
       const pillCanvas = document.createElement("canvas");
       pillCanvas.width = 1024;
@@ -419,6 +433,9 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
       cursor.add(cursorInner);
       const cursorBase = Math.max(cSize.x, cSize.y);
 
+      await breathe();
+      if (disposed) return;
+
       // 3. Пиксельный робот (оригинальный персонаж): собран из кубиков по карте ниже.
       //    # — корпус (синий), o — глаза (белые). Каждая строка — ряд сверху вниз.
       const BOT_MAP = [
@@ -453,8 +470,10 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
       const slot = new THREE.Group();
       slot.add(bot);
       if (customIconSrc) {
-        loadSvgIcon(THREE, customIconSrc, glossy).then((icon) => {
+        loadSvgIcon(THREE, customIconSrc, glossy).then(async (icon) => {
           if (!icon || disposed) return;
+          await renderer.compileAsync(icon, camera, scene);
+          if (disposed) return;
           slot.remove(bot);
           slot.add(icon);
         });
@@ -504,6 +523,14 @@ export function Icons3D({ progress, customIconSrc, className = "" }: Props) {
       resize();
       const ro = new ResizeObserver(resize);
       ro.observe(canvas);
+
+      // шейдеры готовятся в фоне: без этого первый кадр ждал видеокарту и страница замирала
+      const stopResize = cleanup;
+      cleanup = () => (ro.disconnect(), stopResize());
+      await breathe();
+      if (disposed) return;
+      await renderer.compileAsync(scene, camera);
+      if (disposed) return;
 
       // мышь, для лёгкого наклона
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 };

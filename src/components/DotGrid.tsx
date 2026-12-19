@@ -51,18 +51,29 @@ export function DotGrid({ className = "", gap = 18, radius = 1.25, hoverRadius =
       ctx.clearRect(0, 0, w, h);
       const ox = (w % gap) / 2;
       const oy = (h % gap) / 2;
+      // точки в покое одинаковые — рисуем их одной заливкой; по отдельности только те, что рядом с курсором
+      const near: [number, number, number][] = [];
+      ctx.fillStyle = `rgba(255,255,255,${BASE_ALPHA})`;
+      ctx.beginPath();
       for (let y = oy; y < h; y += gap) {
         for (let x = ox; x < w; x += gap) {
-          const d = Math.hypot(x - cur.x, y - cur.y);
-          // плавный спад: 1 под курсором → 0 на краю зоны
-          const k = d < reach ? Math.pow(1 - d / reach, 2) * strength : 0;
-          const r = radius + (hoverRadius - radius) * k;
-          // под курсором точка белеет максимум до 40% непрозрачности
-          ctx.fillStyle = `rgba(255,255,255,${BASE_ALPHA + (MAX_ALPHA - BASE_ALPHA) * k})`;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          const dx = x - cur.x;
+          const dy = y - cur.y;
+          if (strength > 0.001 && dx * dx + dy * dy < reach * reach) {
+            near.push([x, y, Math.pow(1 - Math.hypot(dx, dy) / reach, 2) * strength]); // плавный спад: 1 под курсором → 0 на краю зоны
+            continue;
+          }
+          ctx.moveTo(x + radius, y);
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
         }
+      }
+      ctx.fill();
+      for (const [x, y, k] of near) {
+        // под курсором точка белеет максимум до 40% непрозрачности
+        ctx.fillStyle = `rgba(255,255,255,${BASE_ALPHA + (MAX_ALPHA - BASE_ALPHA) * k})`;
+        ctx.beginPath();
+        ctx.arc(x, y, radius + (hoverRadius - radius) * k, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
