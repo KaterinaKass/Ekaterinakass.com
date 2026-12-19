@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 3D-рендеры кейса S-Net (готовые файлы лежат в public/images/cases/snet)
+/design/snet-business/out/

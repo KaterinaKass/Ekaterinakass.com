@@ -1,0 +1,1 @@
+const sharp=require('../../node_modules/sharp');const[,,out,cols,w,h,...f]=process.argv;(async()=>{const W=+w,H=+h,c=+cols;await sharp({create:{width:c*W,height:Math.ceil(f.length/c)*H,channels:3,background:'#888'}}).composite(await Promise.all(f.map(async(x,i)=>({input:await sharp(x).resize(W-6,H-6).toBuffer(),left:i%c*W,top:(i/c|0)*H})))).jpeg({quality:88}).toFile(out)})()

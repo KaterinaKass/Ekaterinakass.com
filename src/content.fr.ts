@@ -84,6 +84,7 @@ export const contentFr: Content = {
       { name: "Cyberr", category: "Refonte bleue · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
       { name: "Centrobill", category: "Site fintech", href: "/work/centrobill", cover: "/images/cases/centrobill/centrobill-cover.jpg" },
+      { name: "S-Net Business", category: "Banque en ligne · 3D · Concept", href: "/work/snet-business", cover: "/images/cases/snet/snet-cover.jpg" },
     ],
   },
 
@@ -370,6 +371,15 @@ export const contentFr: Content = {
         result: "Site en ligne",
         resultNote: "Site d’une plateforme d’infrastructure de paiement",
         cover: "/images/cases/centrobill/centrobill-cover.jpg",
+      },
+      {
+        name: "S-Net Business",
+        href: "/work/snet-business",
+        tags: ["b2b"],
+        years: "",
+        result: "3D + UI",
+        resultNote: "Signer les paiements d’entreprise, concept personnel",
+        cover: "/images/cases/snet/snet-cover.jpg",
       },
     ],
   },

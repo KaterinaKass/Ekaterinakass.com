@@ -1,0 +1,1 @@
+const {open}=require('./chrome');(async()=>{const b=await open(9361,1440,900,2);for(const s of ['main','imports','acc']){await b.goto(`file://${__dirname}/screens.html?s=${s}`);await b.ev('document.fonts.ready.then(()=>1)');await b.shot(`${__dirname}/out/${s}.png`)}b.close()})()

@@ -98,6 +98,7 @@ export const content = {
       { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
       { name: "Centrobill", category: "Fintech website", href: "/work/centrobill", cover: "/images/cases/centrobill/centrobill-cover.jpg" },
+      { name: "S-Net Business", category: "Online banking · 3D · Concept", href: "/work/snet-business", cover: "/images/cases/snet/snet-cover.jpg" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -448,6 +449,15 @@ export const content = {
         result: "Live site",
         resultNote: "Website for a payment infrastructure platform",
         cover: "/images/cases/centrobill/centrobill-cover.jpg",
+      },
+      {
+        name: "S-Net Business",
+        href: "/work/snet-business",
+        tags: ["b2b"],
+        years: "",
+        result: "3D + UI",
+        resultNote: "Signing company payments, a personal concept",
+        cover: "/images/cases/snet/snet-cover.jpg",
       },
     ] as {
       name: string;
