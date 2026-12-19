@@ -82,12 +82,14 @@ function parentOf(path: string) {
 /**
  * Кнопка «Назад» на внутренних страницах: всегда в левом верхнем углу, на одной линии с кнопкой Menu.
  * Возвращает туда, откуда пришли (если пришли с этого же сайта), иначе — на уровень выше.
+ * На странице Work это кнопка «Home»: всегда ведёт на главную, даже если до этого смотрели кейс.
  */
 function BackPill() {
   const path = usePathname();
   const router = useRouter();
   const locale = useLocale();
-  const label = locale === "fr" ? "Retour" : "Back";
+  const isHome = path.replace(/\/+$/, "") === "/work";
+  const label = isHome ? (locale === "fr" ? "Accueil" : "Home") : locale === "fr" ? "Retour" : "Back";
   const parent = parentOf(path);
   // над синим футером кнопка становится как кнопки футера: прозрачная с белой обводкой
   const [onFooter, setOnFooter] = useState(false);
@@ -100,7 +102,7 @@ function BackPill() {
     e.preventDefault();
     const nav = (window as unknown as { navigation?: { canGoBack?: boolean } }).navigation;
     const fromHere = nav?.canGoBack ?? document.referrer.startsWith(location.origin);
-    if (fromHere && window.history.length > 1) router.back();
+    if (!isHome && fromHere && window.history.length > 1) router.back();
     else router.push(parent);
   };
   return (
