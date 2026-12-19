@@ -86,12 +86,12 @@ export const content = {
     next: "Next project",
     items: [
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
-      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v2.jpg" },
+      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v3.jpg" },
       { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
       { name: "Cyberr", category: "Airbus Technical Test", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
       { name: "DevFest Luxembourg", category: "Event website", href: "/work/devfest", cover: "/images/cases/devfest/devfest-cover.jpg" },
-      { name: "Cyberr", category: "Website · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
+      { name: "Cyberr", category: "Platform · Lovable + Claude", href: "/work/cyberr-site", cover: "/images/cases/cyberr-site/site-cover.jpg" },
       { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg" },
       { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
@@ -359,7 +359,7 @@ export const content = {
         years: "",
         result: "Live site",
         resultNote: "Agency site with packages and online ordering",
-        cover: "/images/cases/belval/belval-cover-v2.jpg",
+        cover: "/images/cases/belval/belval-cover-v3.jpg",
       },
       {
         name: "Airbus Technical Test",
@@ -407,7 +407,7 @@ export const content = {
         cover: "/images/cases/devfest/devfest-cover.jpg",
       },
       {
-        name: "Cyberr website",
+        name: "Cyberr platform",
         href: "/work/cyberr-site",
         tags: ["b2b", "ai"],
         years: "",

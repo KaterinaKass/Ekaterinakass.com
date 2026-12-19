@@ -3,7 +3,7 @@ import type { SiteData } from "./SiteCase";
 /* Кейсы живых сайтов: DevFest Luxembourg (№5) и Cyberr (№7). Скриншоты сняты с живых сайтов. */
 
 const devfestImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/devfest/devfest-${kind}-v2-0${n}.jpg`;
-const cyberrImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/cyberr-site/cyberr-${kind}-0${n}.jpg`;
+const cyberrImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/cyberr-site/cyberr-${kind}-v2-0${n}.jpg`;
 
 const DEVFEST_URL = "https://devfest-luxembourg.vercel.app";
 const CYBERR_URL = "https://cyberr.ai";
@@ -92,13 +92,15 @@ export const cyberr: SiteData = {
   host: "cyberr.ai",
   desktop: [1, 2, 3, 4, 5, 6].map((n) => cyberrImg("desktop", n)),
   mobile: [1, 2, 3].map((n) => cyberrImg("mobile", n)),
+  // цвет полосы статуса над каждым скриншотом — как верх самой страницы
+  mobileBar: ["#07060e", "#07060e", "#f5f4f0"],
   video: { src: "/images/cases/cyberr-site/cyberr-video.mp4", poster: "/images/cases/cyberr-site/cyberr-video-poster.jpg" },
   en: {
-    eyebrow: ["Cyberr", "Website & launch video"],
-    title: "Cyberr website",
+    eyebrow: ["Cyberr", "Platform & launch video"],
+    title: "Cyberr platform",
     meta: [
       { label: "Product", value: "The professional network for tech and cybersecurity" },
-      { label: "Type", value: "Marketing website, live" },
+      { label: "Type", value: "Platform, live" },
       { label: "Made with", value: "Lovable + Claude, no Figma" },
       { label: "Also", value: "Launch video, generated in Lovable" },
     ],
@@ -138,11 +140,11 @@ export const cyberr: SiteData = {
     outro: { title: "See it live", text: "Open cyberr.ai to see the motion, the illustrations and the details that screenshots can’t show." },
   },
   fr: {
-    eyebrow: ["Cyberr", "Site et vidéo de lancement"],
-    title: "Site Cyberr",
+    eyebrow: ["Cyberr", "Plateforme et vidéo de lancement"],
+    title: "Plateforme Cyberr",
     meta: [
       { label: "Produit", value: "Le réseau professionnel de la tech et de la cybersécurité" },
-      { label: "Type", value: "Site marketing, en ligne" },
+      { label: "Type", value: "Plateforme, en ligne" },
       { label: "Réalisé avec", value: "Lovable + Claude, sans Figma" },
       { label: "Aussi", value: "Vidéo de lancement, générée dans Lovable" },
     ],
@@ -184,13 +186,17 @@ export const cyberr: SiteData = {
 };
 
 /* Belval Digital — цифровое агентство в Белвале (Люксембург). Ссылка — на основной домен .lu. */
-const belvalImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/belval/belval-${kind}-0${n}.jpg`;
+const belvalImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/belval/belval-${kind}-v3-0${n}.jpg`;
 const BELVAL_URL = "https://belval-digital.lu";
 
 export const belval: SiteData = {
   host: "belval-digital.lu",
+  // первый экран — зацикленная запись анимации с живого сайта, desktop 1 — её первый кадр.
+  // «Our work» (desktop 5, mobile 3) снят со второго проекта карусели, Cyberr
+  heroVideo: "/images/cases/belval/belval-hero.mp4",
   desktop: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => belvalImg("desktop", n)),
   mobile: [1, 2, 3].map((n) => belvalImg("mobile", n)),
+  mobileBar: ["#06070c", "#ffffff", "#ffffff"],
   en: {
     eyebrow: ["Belval Digital", "Digital agency website"],
     title: "Belval Digital",
