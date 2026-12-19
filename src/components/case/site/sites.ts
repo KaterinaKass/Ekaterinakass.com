@@ -273,3 +273,92 @@ export const belval: SiteData = {
     outro: { title: "Voir le site", text: "Ouvrez Belval Digital, composez une commande et voyez par vous-même." },
   },
 };
+
+const centrobillImg = (kind: "desktop" | "mobile", n: number) => `/images/cases/centrobill/centrobill-${kind}-0${n}.jpg`;
+const CENTROBILL_URL = "https://centrobill.com";
+
+// Тексты описывают только то, что видно на сайте. Роль, сроки и инструменты добавить, когда Катя их подтвердит.
+export const centrobill: SiteData = {
+  host: "centrobill.com",
+  desktop: [1, 2, 3, 4, 5, 6].map((n) => centrobillImg("desktop", n)),
+  mobile: [1, 2, 3].map((n) => centrobillImg("mobile", n)),
+  mobileBar: ["#093f4c", "#093f4c", "#093f4c"],
+  en: {
+    eyebrow: ["Centrobill", "Website"],
+    title: "Centrobill website",
+    meta: [
+      { label: "Product", value: "Payment infrastructure for complex commerce" },
+      { label: "Type", value: "Marketing website, live" },
+      { label: "Industry", value: "Fintech, payments" },
+      { label: "Screens", value: "Desktop and mobile" },
+    ],
+    nav: [
+      { id: "overview", label: "Overview" },
+      { id: "desktop", label: "Desktop" },
+      { id: "mobile", label: "Mobile" },
+      { id: "built", label: "Design details" },
+    ],
+    cta: { label: "Visit centrobill.com", href: CENTROBILL_URL },
+    overview: [
+      "Centrobill is a payment platform for recurring and regulated businesses: orchestration, acquiring, billing and fraud tools in one system.",
+      "The website explains a technical product in plain words. It starts with one promise, then shows how the platform works, what it protects merchants from and how developers connect to it.",
+    ],
+    points: [
+      "One clear promise on the first screen, with two ways to continue.",
+      "Six parts of the platform on short cards, each with its own page.",
+      "A side-by-side timeline: the same week with one processor and with Centrobill.",
+      "A separate section for engineers: API, sandbox, webhooks and SDKs.",
+    ],
+    desktop: { title: "Desktop", text: "Every section answers one question a merchant has before talking to a payment advisor." },
+    mobile: { title: "Mobile", text: "The same story in one column, with large buttons and short blocks that are easy to scan." },
+    built: {
+      title: "A calm, technical look for a complex product.",
+      items: [
+        { label: "Colour", text: "Deep teal and navy for trust, with one bright cyan kept for the main action." },
+        { label: "Cards", text: "One card style with a line icon, a short title and one sentence, used across the page." },
+        { label: "Rhythm", text: "Light and dark sections take turns, so a long page stays easy to follow." },
+        { label: "Imagery", text: "A glowing globe and product photos make an invisible service feel real." },
+      ],
+    },
+    outro: { title: "See it live", text: "Open centrobill.com to explore the platform, solutions and developer pages." },
+  },
+  fr: {
+    eyebrow: ["Centrobill", "Site web"],
+    title: "Site de Centrobill",
+    meta: [
+      { label: "Produit", value: "Infrastructure de paiement pour le commerce complexe" },
+      { label: "Type", value: "Site marketing, en ligne" },
+      { label: "Secteur", value: "Fintech, paiements" },
+      { label: "Écrans", value: "Ordinateur et mobile" },
+    ],
+    nav: [
+      { id: "overview", label: "Aperçu" },
+      { id: "desktop", label: "Ordinateur" },
+      { id: "mobile", label: "Mobile" },
+      { id: "built", label: "Détails du design" },
+    ],
+    cta: { label: "Voir centrobill.com", href: CENTROBILL_URL },
+    overview: [
+      "Centrobill est une plateforme de paiement pour les activités récurrentes et réglementées : orchestration, acquisition, facturation et outils antifraude dans un seul système.",
+      "Le site explique un produit technique avec des mots simples. Il part d’une promesse, puis montre comment la plateforme fonctionne, de quoi elle protège les marchands et comment les développeurs s’y connectent.",
+    ],
+    points: [
+      "Une promesse claire dès le premier écran, avec deux façons de continuer.",
+      "Six briques de la plateforme sur des cartes courtes, chacune avec sa page.",
+      "Deux chronologies côte à côte : la même semaine avec un seul prestataire et avec Centrobill.",
+      "Une section pour les développeurs : API, sandbox, webhooks et SDK.",
+    ],
+    desktop: { title: "Ordinateur", text: "Chaque section répond à une question qu’un marchand se pose avant de parler à un conseiller." },
+    mobile: { title: "Mobile", text: "Le même récit sur une colonne, avec de grands boutons et des blocs courts, faciles à parcourir." },
+    built: {
+      title: "Un style calme et technique pour un produit complexe.",
+      items: [
+        { label: "Couleur", text: "Bleu canard et bleu nuit pour la confiance, un cyan vif réservé à l’action principale." },
+        { label: "Cartes", text: "Un seul style de carte sur toute la page : icône au trait, titre court et une phrase." },
+        { label: "Rythme", text: "Sections claires et sombres alternent : une longue page reste facile à suivre." },
+        { label: "Images", text: "Un globe lumineux et des photos du produit rendent concret un service invisible." },
+      ],
+    },
+    outro: { title: "Voir le site", text: "Ouvrez centrobill.com pour découvrir la plateforme, les solutions et les pages développeurs." },
+  },
+};

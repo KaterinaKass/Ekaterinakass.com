@@ -54,12 +54,13 @@ export const contentFr: Content = {
     // названия услуг — как на intrepide.lu
     items: [
       { title: "Branding", icon: "branding", tags: "Logo · Identité · Charte" },
-      { title: "Web", icon: "web", tags: "Sites · Landing pages · UX/UI" },
+      { title: "Création de site web", icon: "web", tags: "Sites · Landing pages · UX/UI" },
       { title: "Création de contenu", icon: "content", tags: "Réseaux · Présentations · Visuels" },
       { title: "Marketing digital", icon: "marketing", tags: "Campagnes · Pubs · LinkedIn" },
       { title: "Production photo", icon: "photo", tags: "Shootings · Retouche · Direction artistique" },
       { title: "Production vidéo", icon: "video", tags: "Reels · Motion · Montage" },
     ],
+    booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", empty: "Ajoutez les services voulus, puis envoyez une seule demande", cta: "Demander ces services" },
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",
   },
@@ -82,6 +83,7 @@ export const contentFr: Content = {
       { name: "Cyberr", category: "Marque · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg" },
       { name: "Cyberr", category: "Refonte bleue · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
+      { name: "Centrobill", category: "Site fintech", href: "/work/centrobill", cover: "/images/cases/centrobill/centrobill-cover.jpg" },
     ],
   },
 
@@ -226,6 +228,9 @@ export const contentFr: Content = {
     subject: "Objet",
     subjects: ["Demande de projet", "Nouvelle opportunité", "Collaboration", "Conférence / presse", "Autre chose"],
     message: "Message",
+    services: "Services souhaités",
+    servicesHint: "Choisissez-en un ou plusieurs, ou écrivez simplement un message.",
+    messageOptional: "Message (facultatif)",
     placeholders: { name: "Votre nom", email: "Votre e-mail", message: "Quelques lignes sur ce que vous avez en tête..." },
     send: "Envoyer le message",
     sending: "Envoi…",
@@ -356,6 +361,15 @@ export const contentFr: Content = {
         result: "5 formats",
         resultNote: "Landing, partenariats, mobile, présentation, LinkedIn",
         cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg",
+      },
+      {
+        name: "Centrobill",
+        href: "/work/centrobill",
+        tags: ["b2b"],
+        years: "",
+        result: "Site en ligne",
+        resultNote: "Site d’une plateforme d’infrastructure de paiement",
+        cover: "/images/cases/centrobill/centrobill-cover.jpg",
       },
     ],
   },

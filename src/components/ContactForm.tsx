@@ -4,9 +4,11 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEven
 import { createPortal } from "react-dom";
 import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
+import { clearServices, toggleService, useBooking } from "@/lib/booking";
 import { gsap } from "@/lib/gsap";
 import { lockScroll } from "@/lib/scroll";
 import { EMAIL_RE, suggestEmail } from "@/lib/validateEmail";
+import { PlusCheck } from "./PlusCheck";
 
 const { contact } = content;
 const noop = () => () => {};
@@ -28,6 +30,8 @@ const TONE = {
     bad: "border-error focus:border-error",
     tip: "bg-cream text-ink",
     tipLink: "text-ink",
+    chip: "border-cream/25 text-cream hover:border-cream",
+    chipOn: "border-cream bg-cream text-ink",
   },
   light: {
     label: `${labelBase} text-muted`,
@@ -36,6 +40,8 @@ const TONE = {
     bad: "border-error focus:border-error",
     tip: "bg-ink text-cream",
     tipLink: "text-cream",
+    chip: "border-line text-ink hover:border-ink",
+    chipOn: "border-ink bg-ink text-cream",
   },
 } as const;
 type Tone = keyof typeof TONE;
@@ -110,7 +116,8 @@ export function ContactFormBody({
   /** внутри всплывающего окна: прокрутка колесом идёт по форме, а не по странице (Lenis) */
   lenisPrevent?: boolean;
 }) {
-  const t = useContent().contactForm;
+  const { contactForm: t, services } = useContent();
+  const picked = useBooking();
   const T = TONE[tone];
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
@@ -123,6 +130,7 @@ export function ContactFormBody({
 
   // уход с поля: непустое неверное значение — сразу ошибка; пустое не трогаем (ругаем за пустоту только при отправке)
   const onBlur = (f: Field, value: string) => {
+    if (f === "message" && picked.length) return setError(f, undefined); // услуги выбраны — сообщение не обязательно
     if (value.trim() || errors[f]) setError(f, check(f, value, t));
     if (f === "email") setSuggestion(EMAIL_RE.test(value.trim()) ? suggestEmail(value.trim()) : null);
   };
@@ -146,7 +154,7 @@ export function ContactFormBody({
     const form = e.currentTarget;
     const d = new FormData(form);
     const next: Errors = {};
-    for (const f of FIELDS) next[f] = check(f, String(d.get(f) ?? ""), t);
+    for (const f of FIELDS) next[f] = f === "message" && picked.length ? undefined : check(f, String(d.get(f) ?? ""), t);
     setErrors(next);
     const firstBad = FIELDS.find((f) => next[f]);
     if (firstBad) {
@@ -158,10 +166,11 @@ export function ContactFormBody({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(d)),
+        body: JSON.stringify({ ...Object.fromEntries(d), services: picked }),
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
+      clearServices();
       setSuggestion(null);
       setStatus("sent");
     } catch {
@@ -198,6 +207,36 @@ export function ContactFormBody({
         <>
           {/* ловушка для ботов: людям не видна, бот заполнит — сервер молча отбросит письмо */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+
+          {/* выбранные услуги: те же, что отмечены кнопкой «Add» на карточках; здесь их можно добавить или убрать */}
+          <div role="group" aria-labelledby={id("services")} aria-describedby={id("services-hint")} className={`flex shrink-0 flex-col ${itemClass}`}>
+            <span id={id("services")} className={T.label}>
+              {t.services}
+            </span>
+            <span id={id("services-hint")} className={`mt-1.5 mb-3 text-[14px] leading-[1.4] ${tone === "dark" ? "text-cream/70" : "text-muted"}`}>
+              {t.servicesHint}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {services.items.map((s) => {
+                const on = picked.includes(s.icon);
+                return (
+                  <button
+                    key={s.icon}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      toggleService(s.icon);
+                      if (errors.message) setError("message", undefined);
+                    }}
+                    className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] leading-none font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? T.chipOn : T.chip}`}
+                  >
+                    <PlusCheck on={on} className="size-3.5" />
+                    {s.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <div className={`flex shrink-0 flex-col ${itemClass}`}>
             <label htmlFor={id("name")} className={`${T.label} mb-2`}>
@@ -281,7 +320,7 @@ export function ContactFormBody({
 
           <div className={`flex shrink-0 flex-col ${itemClass}`}>
             <label htmlFor={id("message")} className={`${T.label} mb-2`}>
-              {t.message}
+              {picked.length ? t.messageOptional : t.message}
             </label>
             <textarea
               id={id("message")}
@@ -367,7 +406,7 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
         .fromTo(circle.current, { bottom: "-200%" }, { bottom: "-60%", duration: 0.8 * k, ease: EASE }, 0.1 * k)
         .to(skin.current, { backgroundColor: "#242424", duration: 0.2 * k }, 0.35 * k)
         .to(items, { opacity: 1, y: 0, duration: 0.5 * k, ease: EASE, stagger: 0.06 * k }, 0.4 * k)
-        .call(() => body.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true }));
+        .call(() => body.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true }));
     } else {
       t2.to(items, { opacity: 0, duration: 0.15 * k }, 0)
         .set(skin.current, { clearProps: "backgroundColor" }, 0.1 * k)

@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useContent } from "@/i18n/LocaleProvider";
+import { toggleService, useBooking } from "@/lib/booking";
 import { gsap, MOTION_OK, ScrollTrigger, useGsap } from "@/lib/gsap";
+import { ContactForm } from "./ContactForm";
+import { PlusCheck } from "./PlusCheck";
 import { backOut, CARD_ENTER, cardJitter, LineGap, SideLines } from "./ShippedWork";
 import { SliderArrows } from "./SliderArrows";
 
@@ -56,6 +59,10 @@ export function Services() {
   // вид читается один раз после гидрации (на сервере — "native")
   const mode = useSyncExternalStore(noop, () => (modeCache ??= readMode()), () => "native" as const);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const picked = useBooking();
+  const count = services.items.filter((s) => picked.includes(s.icon)).length;
+  const [formOpen, setFormOpen] = useState(false);
+  const closeForm = useCallback(() => setFormOpen(false), []);
   const nav = useRef<{ go: (dir: -1 | 1) => void }>({ go: () => {} });
 
   useEffect(() => {
@@ -185,7 +192,10 @@ export function Services() {
       delete t.dataset.drag;
       snap();
       // клик после перетаскивания не должен открывать ссылку
-      const block = (ev: MouseEvent) => ev.preventDefault();
+      const block = (ev: MouseEvent) => {
+        ev.preventDefault();
+        ev.stopPropagation(); // и не должен нажимать кнопку «Add»
+      };
       t.addEventListener("click", block, { capture: true, once: true });
       setTimeout(() => t.removeEventListener("click", block, { capture: true }), 0);
     };
@@ -326,11 +336,10 @@ export function Services() {
             className="svc-track flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 [scrollbar-width:none] data-[drag=on]:cursor-grabbing data-[drag=on]:select-none data-[mode=rail]:cursor-grab data-[mode=rail]:snap-none data-[mode=rail]:overflow-visible md:gap-6 md:scroll-px-[5%] md:px-[5%] [&::-webkit-scrollbar]:hidden"
           >
             {services.items.map((s, i) => (
-              <a
-                key={s.title}
-                href={services.hoverHref}
-                draggable={false}
-                className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[6%] bg-[#17161d] select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-[35vw]"
+              // карточка целиком ведёт к работам (ссылка растянута на всю карточку), поверх неё — кнопка «Add»
+              <div
+                key={s.icon}
+                className="svc-card group relative block aspect-[4/3] w-[86vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[6%] bg-[#17161d] select-none has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent md:w-[35vw]"
                 style={{ backgroundImage: "radial-gradient(60% 70% at 78% 30%, rgba(3,136,238,.2), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(3,136,238,.1), transparent 70%)" }}
                 onPointerMove={spot}
                 onPointerLeave={unspot}
@@ -351,11 +360,24 @@ export function Services() {
                   />
                 </span>
                 <span aria-hidden className="pointer-events-none absolute top-5 left-5 font-mono text-[12px] tracking-[0.08em] text-cream/60 md:top-6 md:left-6">{String(i + 1).padStart(2, "0")}</span>
+                <a href={services.hoverHref} draggable={false} aria-label={`${s.title}: ${services.hoverCta}`} className="absolute inset-0 rounded-2xl outline-none" />
                 <div className="pointer-events-none absolute right-5 bottom-5 left-5 md:right-6 md:bottom-6 md:left-6">
-                  <h3 className="font-display text-[26px] leading-[1.05] text-cream uppercase md:text-[clamp(24px,2.3vw,36px)]">{s.title}</h3>
-                  <p className="mt-2 text-[13px] leading-snug text-cream/55 md:text-[14px]">{s.tags}</p>
+                  <h3 className="font-display text-[clamp(20px,6.4vw,26px)] leading-[1.05] text-cream uppercase md:text-[clamp(24px,2.3vw,36px)]">{s.title}</h3>
+                  {/* строка тегов высотой с кнопку «Add» справа: название всегда над кнопкой и может занять всю ширину */}
+                  <p className="mt-2 flex min-h-11 items-center pr-[124px] text-[13px] leading-snug text-cream/55 md:text-[14px]">{s.tags}</p>
                 </div>
-              </a>
+                <button
+                  type="button"
+                  onClick={() => toggleService(s.icon)}
+                  aria-label={`${picked.includes(s.icon) ? services.booking.removeLabel : services.booking.addLabel} ${s.title}`}
+                  className={`absolute right-5 bottom-5 flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] leading-none font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:right-6 md:bottom-6 ${
+                    picked.includes(s.icon) ? "border-cream bg-cream text-ink" : "border-cream/35 bg-ink/60 text-cream hover:border-cream"
+                  }`}
+                >
+                  <PlusCheck on={picked.includes(s.icon)} />
+                  {picked.includes(s.icon) ? services.booking.added : services.booking.add}
+                </button>
+              </div>
             ))}
           </div>
 
@@ -371,9 +393,25 @@ export function Services() {
             prevDisabled={edge.start}
             nextDisabled={edge.end}
           />
+          {/* заказ: сколько услуг выбрано и кнопка, которая открывает форму заявки с этим списком */}
+          <div className="flex flex-col items-center gap-4 text-center md:-mt-6">
+            <p aria-live="polite" className="max-w-[40ch] text-[16px] leading-[1.45] text-muted">
+              {count ? services.items.filter((s) => picked.includes(s.icon)).map((s) => s.title).join(" · ") : services.booking.empty}
+            </p>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setFormOpen(true)}
+              className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-full border border-[#0C6CB6] bg-accent px-6 text-[17px] leading-none font-medium text-cream transition-colors duration-300 hover:bg-[#0776cb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-[48px] md:text-[16px]"
+            >
+              {services.booking.cta}
+              {count > 0 && <span className="grid size-6 place-items-center rounded-full bg-cream text-[13px] font-semibold text-ink">{count}</span>}
+            </button>
+          </div>
           <p className="w-full gap-6 text-[16px] leading-[1.45] text-ink md:columns-2 md:text-[18px]">{services.outro}</p>
         </div>
       </section>
+      <ContactForm open={formOpen} onClose={closeForm} />
     </div>
   );
 }

@@ -29,7 +29,11 @@ export async function POST(req: Request) {
   const subject = f("subject") || "Message";
   const message = f("message");
 
-  if (!name || !message || !EMAIL_RE.test(email)) {
+  // выбранные услуги приходят ключами (icon из content.ts); в письмо идут только известные, названиями
+  const wanted: unknown[] = Array.isArray(d.services) ? d.services : [];
+  const services = content.services.items.filter((s) => wanted.includes(s.icon)).map((s) => s.title);
+
+  if (!name || (!message && !services.length) || !EMAIL_RE.test(email)) {
     return Response.json({ ok: false, error: "invalid" }, { status: 422 });
   }
 
@@ -46,8 +50,8 @@ export async function POST(req: Request) {
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO || content.contact.email],
       reply_to: email,
-      subject: `${subject} — ${name}`,
-      text: `${message}\n\n${name}\n${email}`,
+      subject: `${services.length ? `${subject}: ${services.join(", ")}` : subject} — ${name}`,
+      text: [services.length && `Services:\n${services.map((s) => `- ${s}`).join("\n")}`, message, `${name}\n${email}`].filter(Boolean).join("\n\n"),
     }),
   });
 

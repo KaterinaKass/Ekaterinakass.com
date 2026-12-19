@@ -63,12 +63,14 @@ export const content = {
     // названия услуг — как на intrepide.lu
     items: [
       { title: "Branding", icon: "branding", tags: "Logo · Identity · Guidelines" },
-      { title: "Web", icon: "web", tags: "Websites · Landing pages · UX/UI" },
+      { title: "Website design", icon: "web", tags: "Websites · Landing pages · UX/UI" },
       { title: "Content creation", icon: "content", tags: "Social · Decks · Visuals" },
       { title: "Digital marketing", icon: "marketing", tags: "Campaigns · Ads · LinkedIn" },
       { title: "Photo production", icon: "photo", tags: "Shoots · Retouch · Art direction" },
       { title: "Video production", icon: "video", tags: "Reels · Motion · Editing" },
     ],
+    // заказ услуг: кнопка на карточке, итог под лентой и выбор в форме заявки
+    booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", empty: "Add the services you need, then send one request", cta: "Request services" },
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
   },
@@ -95,6 +97,7 @@ export const content = {
       { name: "Cyberr", category: "Brand · Pitch deck · Print", href: "/work/cyberr-brand", cover: "/images/cases/cyberr-brand/brand-cover-v2.jpg" },
       { name: "Cyberr", category: "Blue redesign · Web · LinkedIn", href: "/work/cyberr-blue", cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg" },
       { name: "Cyberr", category: "Onboarding", href: "/work/cyberr-onboarding", cover: "/images/cases/cyberr-onboarding/onb-cover-v3.webp" },
+      { name: "Centrobill", category: "Fintech website", href: "/work/centrobill", cover: "/images/cases/centrobill/centrobill-cover.jpg" },
     ] as { name: string; category: string; href: string; cover?: string; art?: "phone" | "gradient" }[],
   },
 
@@ -294,6 +297,10 @@ export const content = {
     subject: "Subject",
     subjects: ["Project inquiry", "New opportunity", "Collaboration", "Speaking / press", "Something else"],
     message: "Message",
+    // выбор услуг в форме; если что-то выбрано, сообщение можно не писать
+    services: "Services you need",
+    servicesHint: "Pick one or more, or just write a message.",
+    messageOptional: "Message (optional)",
     placeholders: { name: "Your name", email: "Your email", message: "A few lines about what you have in mind..." },
     send: "Send message",
     sending: "Sending…",
@@ -432,6 +439,15 @@ export const content = {
         result: "5 formats",
         resultNote: "Landing, partnership, mobile, deck, LinkedIn",
         cover: "/images/cases/cyberr-blue/blue-cover-v2.jpg",
+      },
+      {
+        name: "Centrobill",
+        href: "/work/centrobill",
+        tags: ["b2b"],
+        years: "",
+        result: "Live site",
+        resultNote: "Website for a payment infrastructure platform",
+        cover: "/images/cases/centrobill/centrobill-cover.jpg",
       },
     ] as {
       name: string;
