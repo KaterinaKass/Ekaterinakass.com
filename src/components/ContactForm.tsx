@@ -326,7 +326,7 @@ export function ContactFormBody({
             <textarea
               id={id("message")}
               name="message"
-              rows={2}
+              rows={3}
               placeholder={t.placeholders.message}
               aria-invalid={!!errors.message}
               aria-describedby={describedBy("message")}
