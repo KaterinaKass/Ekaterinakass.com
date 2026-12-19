@@ -161,9 +161,7 @@ export function WorkPage() {
                         live ? "border-ink text-ink group-hover:bg-ink group-hover:text-cream" : "border-line text-line"
                       }`}
                     >
-                      <span className="transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-x-0.5">
-                        <Arrow />
-                      </span>
+                      <Arrow />
                     </span>
                     {live && <span className="sr-only">{work.open}</span>}
                   </Row>

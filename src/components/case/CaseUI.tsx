@@ -215,12 +215,12 @@ export function List({ items }: { items: ReactNode[] }) {
   );
 }
 
-/** Ссылка «← Back to …» в стиле сайта: стрелка уезжает влево при наведении. */
+/** Ссылка «← Back to …» в стиле сайта: при наведении кружок плавно заливается. */
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} className="group inline-flex h-11 items-center gap-3 text-[15px] text-ink md:text-[17px]">
-      <span className="grid size-9 place-items-center rounded-full border border-ink/80 transition-colors group-hover:bg-ink group-hover:text-cream">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden>
+      <span className="grid size-9 place-items-center rounded-full border border-ink/80 transition-colors duration-300 ease-out group-hover:bg-ink group-hover:text-cream">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
           <path d="M13 7H1m0 0 5-5M1 7l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>

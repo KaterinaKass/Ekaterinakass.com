@@ -71,31 +71,19 @@ function Icon({ name }: { name: keyof typeof ICON_SCALE }) {
 /** Амплитуда покачивания персонажа на десктопе, px (вверх и вниз от центра). */
 const AVATAR_BOB = 6;
 
-// кнопка с обводкой на синем: размеры как у CTA сайта. При наведении снизу поднимается светлая «волна» с округлым краем,
-// надпись прокручивается вверх на свою копию, значок слегка поворачивается. Слева отступ на 2px меньше:
+// кнопка с обводкой на синем: размеры как у CTA сайта. При наведении кнопка плавно заливается светлым,
+// надпись и значок остаются на месте и только меняют цвет. Слева отступ на 2px меньше:
 // у значков внутри 20px-рамки есть пустое поле, и без этой поправки содержимое визуально съезжает вправо.
 const OUTLINE_BTN =
-  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 sm:justify-start overflow-hidden rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-[border-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-cream hover:text-accent focus-visible:border-cream focus-visible:text-accent motion-reduce:duration-0 md:text-[clamp(16px,1.1vw,20px)]";
+  "inline-flex items-center justify-center gap-2.5 sm:justify-start rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-colors duration-300 ease-out hover:border-cream hover:bg-cream hover:text-accent focus-visible:border-cream focus-visible:bg-cream focus-visible:text-accent md:text-[clamp(16px,1.1vw,20px)]";
 
-const BTN_EASE = "transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0";
-
-/** Содержимое кнопки футера: заливка-волна, значок и надпись, которая при наведении сменяется своей копией снизу. */
+/** Содержимое кнопки футера: значок и надпись. −0.05em поднимает надпись к оптическому центру:
+ *  строчных букв больше, и без сдвига текст кажется ниже значка. */
 function OutlineBtnInner({ icon, label }: { icon: ReactNode; label: string }) {
   return (
     <>
-      <span
-        aria-hidden
-        className={`absolute top-full left-[-15%] -z-10 h-[300%] w-[130%] rounded-[50%] bg-cream group-hover/btn:-translate-y-[75%] group-focus-visible/btn:-translate-y-[75%] ${BTN_EASE}`}
-      />
-      <span className={`inline-flex group-hover/btn:-rotate-12 group-hover/btn:scale-110 ${BTN_EASE}`}>{icon}</span>
-      {/* поле 0.15em сверху и снизу, чтобы хвосты букв (p, y) не обрезались; −0.05em поднимает надпись к оптическому центру:
-          строчных букв больше, и без сдвига текст кажется ниже значка */}
-      <span className="relative -top-[0.05em] -my-[0.15em] overflow-hidden">
-        <span className={`block py-[0.15em] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full ${BTN_EASE}`}>{label}</span>
-        <span aria-hidden className={`absolute inset-0 block translate-y-full py-[0.15em] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0 ${BTN_EASE}`}>
-          {label}
-        </span>
-      </span>
+      {icon}
+      <span className="relative -top-[0.05em]">{label}</span>
     </>
   );
 }

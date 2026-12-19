@@ -115,7 +115,7 @@ function BackPill() {
       } md:left-[calc(5%+16px)] lg:top-8 lg:left-[calc(5%+24px)] lg:h-11 lg:text-[16px]`}
     >
       <span className="grid size-8 place-items-center rounded-full lg:size-9">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-x-0.5" aria-hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
           <path d="M13 7H1m0 0 5-5M1 7l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
@@ -380,10 +380,13 @@ export function MenuPill({ linkBase = "" }: { linkBase?: string }) {
         {/* кнопка; на мобильном она же раскрывается в карточку меню */}
         <div
           ref={card}
-          className="relative isolate flex h-12 w-[150px] flex-col overflow-hidden rounded-[24px] text-cream shadow-[0_6px_24px_rgba(0,0,0,.08)] transition-transform duration-200 hover:scale-[1.04] lg:h-11 lg:w-auto"
+          className="group/menu relative isolate flex h-12 w-[150px] flex-col overflow-hidden rounded-[24px] text-cream shadow-[0_6px_24px_rgba(0,0,0,.08)] lg:h-11 lg:w-auto"
         >
           {/* синий фон с обводкой — отдельный слой под кругом; в раскрытом меню он перекрашивается в чёрный */}
-          <span ref={skin} aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#0C6CB6] bg-accent" />
+          <span ref={skin} aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] border border-[#0C6CB6] bg-accent">
+            {/* наведение: синий становится чуть глубже; отдельный слой, потому что цвет фона анимирует GSAP */}
+            <span className="absolute inset-0 rounded-[inherit] bg-ink opacity-0 transition-opacity duration-300 ease-out lg:group-hover/menu:opacity-15" />
+          </span>
           {/* чёрный круг: поднимается снизу и заливает карточку */}
           <span
             ref={circle}

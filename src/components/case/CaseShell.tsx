@@ -26,10 +26,10 @@ export function VisitButton({ label, href, className = "" }: { label: string; hr
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex h-14 items-center gap-3 rounded-full bg-ink pr-2 pl-7 text-[16px] text-cream transition-colors hover:bg-accent md:text-[17px] ${className}`}
+      className={`inline-flex h-14 items-center gap-3 rounded-full bg-ink pr-2 pl-7 text-[16px] text-cream transition-colors duration-300 ease-out hover:bg-accent md:text-[17px] ${className}`}
     >
       {label}
-      <span className="grid size-10 place-items-center rounded-full bg-cream text-ink transition-transform duration-300 group-hover:rotate-45">
+      <span className="grid size-10 place-items-center rounded-full bg-cream text-ink">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
           <path d="M3 11 11 3m0 0H4.5M11 3v6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

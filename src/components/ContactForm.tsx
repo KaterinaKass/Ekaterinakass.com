@@ -303,7 +303,7 @@ export function ContactFormBody({
               disabled={status === "sending"}
               aria-busy={status === "sending"}
               // размеры и шрифт — как у CTA-кнопок сайта (ShippedWork), цвет и обводка — как у кнопки меню
-              className="flex min-h-[56px] items-center justify-center rounded-full border border-[#0C6CB6] bg-accent px-6 py-[14px] text-[17px] leading-none font-medium md:min-h-0 md:text-[16px] text-cream transition-[transform,opacity] duration-200 hover:scale-[1.04] disabled:cursor-wait disabled:opacity-70 disabled:hover:scale-100"
+              className="flex min-h-[56px] items-center justify-center rounded-full border border-[#0C6CB6] bg-accent px-6 py-[14px] text-[17px] leading-none font-medium md:min-h-0 md:text-[16px] text-cream transition-[background-color,opacity] duration-300 ease-out hover:bg-[#0776cb] disabled:cursor-wait disabled:opacity-70 disabled:hover:bg-accent"
             >
               {status === "sending" ? t.sending : t.send}
             </button>
