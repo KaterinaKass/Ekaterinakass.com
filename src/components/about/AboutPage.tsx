@@ -669,7 +669,7 @@ function Contact() {
 
           <ContactFormBody
             tone="light"
-            className="cta-fade relative mx-auto mt-10 flex max-w-[560px] flex-col gap-5 rounded-[24px] border border-line bg-white px-6 pt-8 pb-10 text-left text-ink max-md:mx-[calc(50%-50vw)] max-md:max-w-none max-md:rounded-none max-md:border-x-0 max-md:px-5 md:p-10"
+            className="cta-fade relative mx-auto mt-10 flex max-w-[608px] flex-col gap-5 rounded-[24px] border border-line bg-white px-6 pt-8 pb-10 text-left text-ink max-md:mx-[calc(50%-50vw)] max-md:max-w-none max-md:rounded-none max-md:border-x-0 max-md:px-5 md:p-10"
           />
         </div>
       </div>

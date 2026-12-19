@@ -216,8 +216,8 @@ export function ContactFormBody({
             <span id={id("services-hint")} className={`mt-1.5 mb-3 text-[14px] leading-[1.4] ${tone === "dark" ? "text-cream/70" : "text-muted"}`}>
               {t.servicesHint}
             </span>
-            {/* всегда две строки: на телефоне плитки 3 × 2 (название в две строки), с md — таблетки по три в ряд */}
-            <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-1.5">
+            {/* всегда две строки: с md — по три в ряд (ширина формы 608px подобрана под это), на телефоне ряды листаются вбок до края экрана */}
+            <div className="-mx-5 -my-1 grid auto-cols-max grid-flow-col grid-rows-2 justify-items-start gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:m-0 md:flex md:flex-wrap md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden">
               {services.items.map((s) => {
                 const on = picked.includes(s.icon);
                 return (
@@ -229,7 +229,7 @@ export function ContactFormBody({
                       toggleService(s.icon);
                       if (errors.message) setError("message", undefined);
                     }}
-                    className={`flex min-h-[76px] min-w-0 cursor-pointer flex-col items-start justify-between gap-2 rounded-xl border p-3 text-left text-[13px] leading-[1.15] font-medium md:min-h-11 md:flex-row md:items-center md:justify-start md:gap-1.5 md:rounded-full md:px-3 md:py-0 md:text-[14px] md:leading-none md:whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? T.chipOn : T.chip}`}
+                    className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] leading-none font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? T.chipOn : T.chip}`}
                   >
                     <PlusCheck on={on} className="size-3.5" />
                     {s.title}
@@ -326,13 +326,19 @@ export function ContactFormBody({
             <textarea
               id={id("message")}
               name="message"
-              rows={5}
+              rows={2}
               placeholder={t.placeholders.message}
               aria-invalid={!!errors.message}
               aria-describedby={describedBy("message")}
               onBlur={(e) => onBlur("message", e.target.value)}
-              onInput={(e) => onInput("message", e.currentTarget.value)}
-              className={`${fieldClass("message")} resize-none`}
+              onInput={(e) => {
+                // поле низкое, растёт вместе с текстом; выше 280px — прокрутка внутри
+                const el = e.currentTarget;
+                el.style.height = "auto";
+                el.style.height = `${el.scrollHeight + 2}px`;
+                onInput("message", el.value);
+              }}
+              className={`${fieldClass("message")} max-h-[280px] resize-none`}
             />
             {errorTip("message")}
           </div>
@@ -446,7 +452,7 @@ export function ContactForm({ open, onClose }: { open: boolean; onClose: () => v
 
       <div
         ref={card}
-        className="relative isolate flex w-full flex-col overflow-hidden text-cream md:w-[min(560px,90vw)] md:rounded-[24px] md:shadow-[0_20px_60px_rgba(0,0,0,.25)]"
+        className="relative isolate flex w-full flex-col overflow-hidden text-cream md:w-[min(608px,90vw)] md:rounded-[24px] md:shadow-[0_20px_60px_rgba(0,0,0,.25)]"
       >
         {/* синий слой с обводкой, как у кнопки меню; под кругом перекрашивается в чёрный */}
         <span ref={skin} aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] bg-accent" />
