@@ -77,13 +77,12 @@ const AVATAR_BOB = 6;
 const OUTLINE_BTN =
   "inline-flex items-center justify-center gap-2.5 sm:justify-start rounded-full border border-cream/70 py-[19px] pr-6 md:py-[14px] pl-[22px] text-[16px] leading-none font-medium text-cream transition-colors duration-300 ease-out hover:border-cream hover:bg-cream hover:text-accent focus-visible:border-cream focus-visible:bg-cream focus-visible:text-accent md:text-[clamp(16px,1.1vw,20px)]";
 
-/** Содержимое кнопки футера: значок и надпись. −0.05em поднимает надпись к оптическому центру:
- *  строчных букв больше, и без сдвига текст кажется ниже значка. */
+/** Содержимое кнопки футера: значок и надпись. Сдвиг 0.0125em ставит середину заглавной буквы ровно на середину значка и кнопки. */
 function OutlineBtnInner({ icon, label }: { icon: ReactNode; label: string }) {
   return (
     <>
       {icon}
-      <span className="relative -top-[0.05em]">{label}</span>
+      <span className="relative top-[0.0125em]">{label}</span>
     </>
   );
 }

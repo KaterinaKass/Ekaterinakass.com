@@ -226,7 +226,7 @@ export function Services() {
     };
     const section = t.closest("section")!;
     const pin = ScrollTrigger.create({
-      trigger: section.querySelector(".svc-slider"),
+      trigger: section.querySelector(".svc-track"),
       start: "center center",
       end: () => `+=${window.innerHeight * PIN_VH}`,
       pin: section,
@@ -271,7 +271,7 @@ export function Services() {
       const cards = gsap.utils.toArray<HTMLElement>(".svc-card", el);
       const tl = gsap.timeline({
         defaults: { ease: backOut },
-        scrollTrigger: { trigger: el.querySelector(".svc-slider"), start: "top 95%", end: "bottom 85%", scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el.querySelector(".svc-track"), start: "top 95%", end: "bottom 85%", scrub: true, invalidateOnRefresh: true },
       });
       // заголовок: проявляется и поднимается на 28px с масштабом 0.97 → 1, как у «Work I've shipped»
       gsap.from(el.querySelector(".svc-head"), {
@@ -381,33 +381,41 @@ export function Services() {
             ))}
           </div>
 
+          {/* один ряд по краям карточек: слева заказ (кнопка открывает форму с выбранными услугами), справа стрелки (только десктоп) */}
+          <div className="svc-bar mt-5 flex items-center justify-between gap-6 px-6 md:mt-6 md:px-[5%]">
+            <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-5">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setFormOpen(true)}
+                className="group flex h-12 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-ink pr-1.5 pl-5 text-[16px] leading-none font-medium text-cream transition-colors duration-300 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {services.booking.cta}
+                <span className="grid size-9 place-items-center rounded-full bg-cream text-[15px] font-semibold text-ink">
+                  {count || (
+                    <svg aria-hidden viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4">
+                      <path d="M3 11h16M12 4l7 7-7 7" />
+                    </svg>
+                  )}
+                </span>
+              </button>
+              <p aria-live="polite" className={`min-w-0 text-[13px] leading-[1.35] text-muted md:max-w-[60ch] md:text-[15px] ${count ? "max-md:sr-only" : ""}`}>
+                {count ? services.items.filter((s) => picked.includes(s.icon)).map((s) => s.title).join(" · ") : services.booking.empty}
+              </p>
+            </div>
+            <SliderArrows
+              prevLabel={services.prev}
+              nextLabel={services.next}
+              onPrev={() => nav.current.go(-1)}
+              onNext={() => nav.current.go(1)}
+              prevDisabled={edge.start}
+              nextDisabled={edge.end}
+            />
+          </div>
         </div>
 
-        {/* под карточками: стрелки (только десктоп), ниже текст в две колонки */}
-        <div className="svc-outro relative z-[3] mx-auto mt-10 flex max-w-[812px] flex-col items-center gap-10 px-6 md:mt-12 md:gap-[60px]">
-          <SliderArrows
-            prevLabel={services.prev}
-            nextLabel={services.next}
-            onPrev={() => nav.current.go(-1)}
-            onNext={() => nav.current.go(1)}
-            prevDisabled={edge.start}
-            nextDisabled={edge.end}
-          />
-          {/* заказ: сколько услуг выбрано и кнопка, которая открывает форму заявки с этим списком */}
-          <div className="flex flex-col items-center gap-4 text-center md:-mt-6">
-            <p aria-live="polite" className="max-w-[40ch] text-[16px] leading-[1.45] text-muted">
-              {count ? services.items.filter((s) => picked.includes(s.icon)).map((s) => s.title).join(" · ") : services.booking.empty}
-            </p>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => setFormOpen(true)}
-              className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-full border border-[#0C6CB6] bg-accent px-6 text-[17px] leading-none font-medium text-cream transition-colors duration-300 hover:bg-[#0776cb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-[48px] md:text-[16px]"
-            >
-              {services.booking.cta}
-              {count > 0 && <span className="grid size-6 place-items-center rounded-full bg-cream text-[13px] font-semibold text-ink">{count}</span>}
-            </button>
-          </div>
+        {/* ниже текст в две колонки */}
+        <div className="svc-outro relative z-[3] mx-auto mt-10 max-w-[812px] px-6 md:mt-16">
           <p className="w-full gap-6 text-[16px] leading-[1.45] text-ink md:columns-2 md:text-[18px]">{services.outro}</p>
         </div>
       </section>

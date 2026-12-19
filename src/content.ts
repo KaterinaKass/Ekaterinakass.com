@@ -70,7 +70,7 @@ export const content = {
       { title: "Video production", icon: "video", tags: "Reels · Motion · Editing" },
     ],
     // заказ услуг: кнопка на карточке, итог под лентой и выбор в форме заявки
-    booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", empty: "Add the services you need, then send one request", cta: "Request services" },
+    booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", empty: "Add what you need", cta: "Request services" },
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
   },
@@ -88,7 +88,7 @@ export const content = {
     next: "Next project",
     items: [
       // art — нарисованная заглушка вместо cover: "phone" (мокап айфона с лого), "gradient" (градиент с названием)
-      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v3.jpg" },
+      { name: "Belval Digital", category: "Digital agency website", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v4.jpg" },
       { name: "Extra Pay", category: "Fintech app", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
       { name: "Cyberr", category: "Airbus Technical Test", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
       { name: "Revolut", category: "Custom card · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
@@ -366,7 +366,7 @@ export const content = {
         years: "",
         result: "Live site",
         resultNote: "Agency site with packages and online ordering",
-        cover: "/images/cases/belval/belval-cover-v3.jpg",
+        cover: "/images/cases/belval/belval-cover-v4.jpg",
       },
       {
         name: "Airbus Technical Test",

@@ -60,7 +60,7 @@ export const contentFr: Content = {
       { title: "Production photo", icon: "photo", tags: "Shootings · Retouche · Direction artistique" },
       { title: "Production vidéo", icon: "video", tags: "Reels · Motion · Montage" },
     ],
-    booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", empty: "Ajoutez les services voulus, puis envoyez une seule demande", cta: "Demander ces services" },
+    booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", empty: "Ajoutez ce qu’il vous faut", cta: "Demander ces services" },
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",
   },
@@ -74,7 +74,7 @@ export const contentFr: Content = {
     prev: "Projet précédent",
     next: "Projet suivant",
     items: [
-      { name: "Belval Digital", category: "Site d’agence digitale", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v3.jpg" },
+      { name: "Belval Digital", category: "Site d’agence digitale", href: "/work/belval-digital", cover: "/images/cases/belval/belval-cover-v4.jpg" },
       { name: "Extra Pay", category: "Application fintech", href: "/work/fintech-app", cover: "/images/cases/fintech-app/extra-pay-cover.jpg" },
       { name: "Cyberr", category: "Test technique Airbus", href: "/work/cyberr-technical-tests", cover: "/images/cases/cyberr-tests/tests-cover-v2.webp" },
       { name: "Revolut", category: "Carte personnalisée · Concept", href: "/work/revolut-custom-card", cover: "/images/cases/revolut-card/revolut-card-cover.jpg" },
@@ -288,7 +288,7 @@ export const contentFr: Content = {
         years: "",
         result: "Site en ligne",
         resultNote: "Site d’agence avec packs et commande en ligne",
-        cover: "/images/cases/belval/belval-cover-v3.jpg",
+        cover: "/images/cases/belval/belval-cover-v4.jpg",
       },
       {
         name: "Test technique Airbus",
