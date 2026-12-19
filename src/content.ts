@@ -195,14 +195,14 @@ export const content = {
   about: {
     meta: {
       title: "About — Ekaterina Kasakina",
-      description: "AI-driven Product Designer with 10 years of experience in high-load, mobile-first products.",
+      description: "Senior Product Designer with 10+ years of experience in Fintech, SaaS and Entertainment. High-traffic, mobile-first digital products for European markets.",
     },
     // заголовок: [жирная часть, обычная часть]
     title: ["AI-driven", "Product Designer"],
     intro: [
-      "AI-driven Product Designer with 10 years of experience at top Europe-based high-load projects with a mobile-first approach. I'm curious about solving human problems and helping businesses grow by designing professional services websites and mobile applications.",
-      "I work at Cyber.ai, the World's Leading Platform for Cyber Professionals. I collaborate with engineers and stakeholders to understand user needs, conduct user interviews and testing, create wireframes and prototypes, and deliver high-fidelity visual design using Figma, Figma Make, Lovable, Claude + Adobe CS.",
-      "My favourite project there is Technical Tests: a gamified way for cybersecurity specialists to prove their skills. Every solved challenge earns points, and a live leaderboard turns practice into friendly competition.",
+      "I'm a Senior Product Designer with 10+ years of experience, working across Fintech, SaaS and Entertainment since 2016, designing high-traffic digital products with a mobile-first approach for leading European markets. I combine product thinking, UX/UI, visual design and motion to create engaging digital experiences.",
+      "Currently at Cyberr.ai, I design experiences for an AI-driven cybersecurity talent marketplace, collaborating with product and engineering teams to transform complex requirements into user-centred solutions. My core expertise spans product strategy, design systems, prototyping, UX research, usability testing and data analysis.",
+      "Passionate about the intersection of design, technology and AI, I'm constantly exploring new ways to turn ideas into meaningful digital experiences.",
     ],
     photo: "/images/about/ekaterina-portrait-v2.webp",
     photoAlt: "Ekaterina Kasakina",
@@ -228,22 +228,24 @@ export const content = {
       { icon: "visual", label: "Visual Design" },
       { icon: "brand", label: "Brand Design" },
       { icon: "ad", label: "Ad Design" },
-      { icon: "animation", label: "Animation" },
+      { icon: "animation", label: "Motion Design" },
       { icon: "3d", label: "3D Design" },
       { icon: "illustration", label: "Illustration" },
       { icon: "typography", label: "Typography" },
       { icon: "presentation", label: "Presentation Design" },
     ],
     facts: [
+      "FinTech, SaaS & B2B",
+      "High-traffic products",
       "Mobile-first",
-      "High-load products",
-      "AI-driven workflows",
-      "User interviews & testing",
+      "AI-driven products",
+      "Cybersecurity",
+      "Product strategy",
+      "Data analysis",
       "Figma · Figma Make",
-      "Lovable + Claude",
-      "Service & social design",
-      "Loves to travel",
-      "New people, new cultures",
+      "Claude · Lovable",
+      "Google Stitch · Unicorn Studio",
+      "Adobe Creative Cloud",
     ],
     skillsTitle: ["Product Design", "& UX/UI skills"],
     // icon: ux | visual | research | team | analytics (линейные иконки в AboutPage.tsx)
@@ -282,7 +284,7 @@ export const content = {
     linkedinLabel: "LinkedIn",
     // [жирная часть, обычная часть]
     ctaTitle: ["Let me know", "what you need!"],
-    ctaText: "I'm always curious about interesting projects.",
+    ctaText: "Always open to interesting projects & collaborations. Let's connect!",
   },
 
   contactForm: {
