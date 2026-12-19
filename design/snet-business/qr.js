@@ -1,0 +1,3 @@
+// QR через системный CoreImage: osascript -l JavaScript qr.js <текст> → матрица строкой
+ObjC.import('AppKit');ObjC.import('CoreImage');
+function run(a){const f=$.CIFilter.filterWithName('CIQRCodeGenerator');f.setDefaults;f.setValueForKey($(a[0]).dataUsingEncoding(4),'inputMessage');f.setValueForKey('M','inputCorrectionLevel');const rep=$.NSBitmapImageRep.alloc.initWithCIImage(f.outputImage);const n=rep.pixelsWide,o=[];for(let y=0;y<n;y++){let r='';for(let x=0;x<n;x++)r+=rep.colorAtXY(x,y).colorUsingColorSpace($.NSColorSpace.deviceRGBColorSpace).redComponent<.5?1:0;o.push(r)}return JSON.stringify(o)}

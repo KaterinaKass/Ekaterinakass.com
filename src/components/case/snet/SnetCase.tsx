@@ -71,20 +71,34 @@ const PATHS = [
 const FLOW = ["Alert: payments to sign", "Open the To sign list", "Check names and amounts", "Select one or several", "See the balance after", "Sign once for all", "Payments go out before cut-off"];
 
 const DARK = [
-  ["lock", "Secure access"], ["coins", "Cash"], ["safe", "Savings"], ["sign", "Signing"], ["chart", "Reporting"], ["key", "Mandates"],
+  ["ten", "Ten percent offer with a Spuerkeess card and coins"],
+  ["candles", "Trading candles, silver and gold"],
+  ["bitcoin", "Bitcoin coin held by chains"],
+  ["coins", "Gold and silver coins"],
+  ["safe", "Safe with coins"],
+  ["analytics", "Laptop with charts"],
+  ["cash", "Cash and a case"],
+  ["lock", "Padlock"],
 ];
 const LIGHT = [
-  ["card", "Business card"], ["toggle", "Access rights"], ["laptop", "S-Net Business"], ["calendar", "Payment date"], ["calc", "Taxes"], ["shield", "Protection"],
+  ["plane", "Plane flying past a Spuerkeess card"],
+  ["qr", "Card and receipt with a QR code"],
+  ["paint", "Card, paint can and brush"],
+  ["toggle", "Switches"],
+  ["percent", "Percent sign and coins"],
+  ["calendar", "Calendar, payment date"],
+  ["sign", "Signing a document"],
+  ["shield", "Shield"],
 ];
 
 function IconTile({ name, label, dark }: { name: string; label: string; dark: boolean }) {
   return (
-    <figure className={`rv group relative aspect-square overflow-hidden rounded-[16px] md:rounded-[28px] ${dark ? "bg-[#0b1017] text-white" : "bg-white text-[#003060]"}`}>
+    <figure className={`rv group relative aspect-square overflow-hidden rounded-[16px] md:rounded-[28px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
-        src={`${DIR}icon-${name}.webp`}
+        src={`${DIR}icon-${name}-v2.webp`}
         alt={`3D icon: ${label}`}
         fill
-        sizes="(min-width: 768px) 28vw, 44vw"
+        sizes="(min-width: 1024px) 23vw, 46vw"
         className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.06]"
       />
       <Logo className="absolute bottom-[6%] left-1/2 h-auto w-[34%] -translate-x-1/2 md:w-[28%]" />
@@ -93,8 +107,8 @@ function IconTile({ name, label, dark }: { name: string; label: string; dark: bo
 }
 
 const IconSet = ({ items, dark }: { items: string[][]; dark: boolean }) => (
-  <div className={`${TILE} p-3 md:p-10 lg:p-14 ${dark ? "bg-[#DE0000]" : "bg-[#003060]"}`}>
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+  <div className={`${TILE} p-3 md:p-6 lg:p-8 ${dark ? "bg-[#DE0000]" : "bg-[#003060]"}`}>
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
       {items.map(([n, l]) => (
         <IconTile key={n} name={n} label={l} dark={dark} />
       ))}

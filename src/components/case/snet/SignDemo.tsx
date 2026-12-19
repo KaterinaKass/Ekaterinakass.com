@@ -27,9 +27,9 @@ export function SignDemo() {
 
   return (
     <>
-      <div className="rv rounded-[20px] bg-white p-5 text-[#0b2545] md:rounded-[28px] md:p-8 lg:p-10">
+      <div className="rv min-w-0 rounded-[20px] bg-white p-5 md:max-lg:col-span-2 text-[#0b2545] md:rounded-[28px] md:p-8 lg:p-10">
         <h3 className="text-[20px] font-semibold tracking-[-0.01em] md:text-[24px]">{signed ? "Signed just now" : "Waiting for your signature"}</h3>
-        <div className="mt-5 grid gap-2">
+        <div className="mt-5 grid grid-cols-1 gap-2">
           {ORDERS.map((o, i) => (
             <button
               key={o.name}
@@ -38,14 +38,14 @@ export function SignDemo() {
               aria-checked={picked[i]}
               disabled={signed}
               onClick={() => setPicked((p) => p.map((v, k) => (k === i ? !v : v)))}
-              className={`flex min-h-[72px] w-full cursor-pointer items-center gap-3 rounded-2xl px-4 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003060] disabled:cursor-default md:gap-4 ${picked[i] ? "bg-[#e6f7ee]" : "bg-[#f0f3f7]"}`}
+              className={`flex min-h-[72px] w-full py-3 cursor-pointer items-center gap-3 rounded-2xl px-4 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003060] disabled:cursor-default md:gap-4 ${picked[i] ? "bg-[#e6f7ee]" : "bg-[#f0f3f7]"}`}
             >
               <span className={`grid size-6 shrink-0 place-items-center rounded-lg border-2 transition-colors duration-300 ${picked[i] ? "border-[#17794f] bg-[#17794f] text-white" : "border-[#8496a9] text-transparent"}`}>
                 <Tick className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[16px] font-semibold md:text-[17px]">{o.name}</span>
-                <span className="block truncate text-[14px] text-[#54687d]">{o.note}</span>
+                <span className="block text-[16px] leading-[1.25] font-semibold md:text-[17px]">{o.name}</span>
+                <span className="block text-[14px] text-[#54687d]">{o.note}</span>
               </span>
               <span className="hidden shrink-0 sm:flex" aria-hidden>
                 <span className="grid size-8 place-items-center rounded-full text-[11px] font-bold text-white" style={{ background: o.tint }}>{o.by}</span>
@@ -57,7 +57,7 @@ export function SignDemo() {
         </div>
       </div>
 
-      <div className="rv flex flex-col rounded-[20px] bg-[#8fdab6] p-5 text-[#003060] md:rounded-[28px] md:p-8 lg:p-10">
+      <div className="rv flex min-w-0 flex-col rounded-[20px] bg-[#8fdab6] p-5 md:max-lg:col-span-2 text-[#003060] md:rounded-[28px] md:p-8 lg:p-10">
         <h3 className="text-[20px] font-semibold tracking-[-0.01em] md:text-[24px]">Balance after signing</h3>
         <p className="mt-4 text-[clamp(36px,4.4vw,68px)] leading-none font-semibold tracking-[-0.04em]">{eur(BALANCE - total)}</p>
         <div className="mt-8 h-4 overflow-hidden rounded-full bg-[#003060]/15 lg:mt-auto" aria-hidden>
