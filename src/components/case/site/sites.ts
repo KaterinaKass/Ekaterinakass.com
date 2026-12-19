@@ -12,6 +12,7 @@ export const devfest: SiteData = {
   host: "devfest.lu",
   desktop: [1, 2, 3, 4, 5, 6].map((n) => devfestImg("desktop", n)),
   mobile: [1, 2, 3].map((n) => devfestImg("mobile", n)),
+  mobileBar: ["#ffffff", "#fdfdfd", "#fcfdff"],
   en: {
     eyebrow: ["GDG Luxembourg", "Event website"],
     title: "DevFest Luxembourg",
