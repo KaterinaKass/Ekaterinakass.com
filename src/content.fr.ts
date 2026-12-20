@@ -106,6 +106,7 @@ export const contentFr: Content = {
       { value: "#1", product: "Nom du projet", label: "remplacez par votre résultat" },
     ],
     skills: ["Product discovery", "Recherche utilisateur", "Entretiens utilisateurs", "Tests utilisateurs", "Tests A/B", "Personas", "Parcours utilisateur", "Analyse concurrentielle", "Architecture de l’information", "Prototypage", "Design systems", "Design visuel", "Développement front-end", "Branding", "Design marketing", "Design pour les réseaux sociaux", "Accessibilité WCAG", "Workflows IA"],
+    skillsWide: ["Entretiens utilisateurs", "Tests utilisateurs", "Tests A/B", "Personas", "Parcours utilisateur", "Analyse concurrentielle", "Architecture de l’information"],
     tools: content.process.tools,
     access: {
       title: "Lisible par tous",

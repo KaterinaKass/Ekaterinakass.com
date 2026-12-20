@@ -125,6 +125,8 @@ export const content = {
       { value: "#1", product: "Project name", label: "replace with your result" },
     ],
     skills: ["Product discovery", "User research", "User interviews", "Usability testing", "A/B testing", "Personas", "Journey mapping", "Competitor analysis", "Information architecture", "Prototyping", "Design systems", "Visual design", "Front-end development", "Branding", "Marketing design", "Social media design", "WCAG accessibility", "AI workflows"],
+    // эти навыки видны только на десктопе (от 1100px), чтобы плитка на планшете и телефоне была компактной
+    skillsWide: ["User interviews", "Usability testing", "A/B testing", "Personas", "Journey mapping", "Competitor analysis", "Information architecture"],
     // логотипы лежат в public/images/apps/<имя в нижнем регистре, пробелы → дефис>.webp (иконки со скруглением как у iOS)
     tools: ["Figma", "Claude", "Stitch", "Lovable", "Unicorn Studio", "Creative Cloud", "Photoshop", "Cursor", "GitHub", "Framer", "Gemini", "Lottie"],
     // плитка про доступность в сетке Process (на месте бывшей ленты приложений)

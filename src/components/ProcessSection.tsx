@@ -6,7 +6,7 @@ import { DndContext, DragOverlay, PointerSensor, closestCenter, defaultDropAnima
 import { SortableContext, arrayMove, useSortable } from "@dnd-kit/sortable";
 import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
-import { packRows, PACK_MQ } from "@/lib/packRows";
+import { packRows } from "@/lib/packRows";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { useMarquee, type MarqueePaint } from "@/lib/useMarquee";
 import { SplitChars } from "./SplitChars";
@@ -509,9 +509,9 @@ function DotsHover() {
 
 /* ---------- навыки: перетаскивание и «встряска» ---------- */
 
-const PILL = "inline-flex select-none items-center rounded-full bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white md:px-4 md:py-[10px] md:text-[14px]";
+const PILL = "inline-flex select-none items-center rounded-full bg-accent px-3.5 py-2 text-[13px] leading-none font-medium text-white lg:px-4 lg:py-[10px] lg:text-[14px]";
 
-function Skill({ label, interactive, register }: { label: string; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
+function Skill({ label, extra, interactive, register }: { label: string; extra: boolean; interactive: boolean; register: (label: string, el: HTMLLIElement | null) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: label, disabled: !interactive });
   return (
     <li
@@ -521,7 +521,7 @@ function Skill({ label, interactive, register }: { label: string; interactive: b
       }}
       {...attributes}
       {...listeners}
-      className={`${PILL} grow justify-center touch-none will-change-transform ${interactive ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
+      className={`${PILL} ${extra ? "max-[1099px]:hidden" : ""} grow justify-center touch-none will-change-transform ${interactive ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
       style={{ opacity: isDragging ? MOTION.skills.ghostOpacity : 1 }}
     >
       {label}
@@ -567,8 +567,11 @@ function SkillsTile({ className }: { className: string }) {
         tags.forEach((el) => el && (el.style.flexGrow = "0"));
         const widths = tags.map((el) => el?.offsetWidth ?? 0);
         tags.forEach((el) => el && (el.style.flexGrow = ""));
-        if (widths.some((x) => !x)) return cur;
-        const next = packRows(widths, w, parseFloat(getComputedStyle(ul).columnGap) || 0).map((i) => cur[i]);
+        // часть навыков на планшете и телефоне скрыта (ширина 0): раскладываем видимые, скрытые уходят в конец
+        const shown = cur.filter((_, i) => widths[i]);
+        if (!shown.length) return cur;
+        const order = packRows(widths.filter(Boolean), w, parseFloat(getComputedStyle(ul).columnGap) || 0).map((i) => shown[i]);
+        const next = [...order, ...cur.filter((_, i) => !widths[i])];
         return next.join() === cur.join() ? cur : next;
       });
     };
@@ -602,7 +605,7 @@ function SkillsTile({ className }: { className: string }) {
     const engine = Engine.create({ enableSleeping: true });
     engine.gravity.y = S.gravity;
     const origin = { x: rect.width - S.buttonInset, y: rect.height - S.buttonInset };
-    const bodies = [...els.current.values()].map((el) => {
+    const bodies = [...els.current.values()].filter((el) => el.offsetWidth).map((el) => {
       const r = el.getBoundingClientRect();
       const cx = r.left - rect.left + r.width / 2;
       const cy = r.top - rect.top + r.height / 2;
@@ -686,9 +689,9 @@ function SkillsTile({ className }: { className: string }) {
     if (modeRef.current === "physics") tidy();
   };
 
-  // телефон: кнопки-бомбочки нет, поэтому теги роняет касание плитки; второе касание ставит их на место
+  // телефон и вертикальный планшет: кнопки-бомбочки нет, поэтому теги роняет касание плитки; второе касание ставит их на место
   const onTileTap = () => {
-    if (canHover || calm || active || !window.matchMedia(PACK_MQ).matches) return;
+    if (canHover || calm || active || !window.matchMedia("(max-width: 1023px)").matches) return;
     if (modeRef.current === "sorted") explode();
     else if (modeRef.current === "physics") tidy();
   };
@@ -706,7 +709,7 @@ function SkillsTile({ className }: { className: string }) {
           disabled={mode === "restoring"}
           aria-label={sorted ? copy.explode : copy.tidy}
           title={sorted ? copy.explode : copy.tidy}
-          className="absolute right-[14px] bottom-[14px] z-10 hidden size-10 md:grid cursor-pointer place-items-center rounded-full border border-line bg-cream text-muted transition-colors hover:text-ink disabled:cursor-default disabled:opacity-40"
+          className="absolute right-[14px] bottom-[14px] z-10 hidden size-10 lg:grid cursor-pointer place-items-center rounded-full border border-line bg-cream text-muted transition-colors hover:text-ink disabled:cursor-default disabled:opacity-40"
         >
           {sorted ? <BombIcon /> : <TidyIcon />}
         </button>
@@ -734,9 +737,9 @@ function SkillsTile({ className }: { className: string }) {
       >
         {/* теги сразу меняются местами в списке, поэтому сдвигать соседей не нужно */}
         <SortableContext items={items} strategy={() => null}>
-          <ul ref={list} className={`flex flex-wrap gap-[10px] ${canHover || calm ? "" : "md:pr-10"}`}>
+          <ul ref={list} className={`flex flex-wrap gap-2 lg:gap-[10px] ${canHover || calm ? "" : "lg:pr-10"}`}>
             {items.map((label) => (
-              <Skill key={label} label={label} interactive={sorted} register={register} />
+              <Skill key={label} label={label} extra={copy.skillsWide.includes(label)} interactive={sorted} register={register} />
             ))}
           </ul>
         </SortableContext>
@@ -872,11 +875,12 @@ export function ProcessSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:auto-rows-[minmax(140px,auto)]">
+          <div className="grid grid-cols-1 gap-3 min-[700px]:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:auto-rows-[minmax(140px,auto)]">
             <PillarTile pillar={copy.pillars[0]} tone="accent" className="lg:col-start-1 lg:row-span-2 lg:row-start-1" />
             <PillarTile pillar={copy.pillars[1]} tone="dark" className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
             <PillarTile pillar={copy.pillars[2]} tone="plain" className="lg:col-start-3 lg:row-span-2 lg:row-start-1" />
-            <ResultsTile className="lg:col-start-4 lg:row-span-3 lg:row-start-1" />
+            {/* планшет: слева «Business outcomes» и под ней навыки, справа карточка с цифрами на высоту обеих */}
+            <ResultsTile className="min-[700px]:max-lg:row-span-2 lg:col-start-4 lg:row-span-3 lg:row-start-1" />
             <SkillsTile className="lg:col-span-2 lg:col-start-1 lg:row-start-3" />
             <AccessTile className="lg:col-start-3 lg:row-start-3" />
           </div>
