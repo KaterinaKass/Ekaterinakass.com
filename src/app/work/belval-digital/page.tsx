@@ -9,7 +9,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Belval Digital — Digital agency website", fr: "Belval Digital — Site d’agence digitale" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "The website of Belval Digital, a digital studio in Luxembourg: packages, services, online ordering and studio.");
+export const metadata: Metadata = pageMeta(TITLES.en, "The website of Belval Digital, a digital studio in Luxembourg: packages, services, online ordering and studio.", "/work/belval-digital");
 
 // Кейс живого сайта: кнопка на сайт в шапке и в конце. Тексты — sites.ts.
 export default function BelvalCase() {

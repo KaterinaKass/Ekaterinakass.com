@@ -11,6 +11,7 @@ const TITLES = { en: "Revolut custom card — Concept case study", fr: "Carte pe
 export const metadata: Metadata = pageMeta(
   TITLES.en,
   "A self-initiated redesign of ordering a Revolut card with your own design: editor, AI options, live print checks and a 3D preview of both sides.",
+  "/work/revolut-custom-card",
 );
 
 // Концепт-кейс «Revolut: custom card». Язык — тот же, что выбран на главной (EN / FR).

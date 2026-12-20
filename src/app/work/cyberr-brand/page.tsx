@@ -8,7 +8,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Cyberr brand — Pitch deck, presentations, business cards", fr: "Marque Cyberr — Pitch deck, présentations, cartes de visite" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "Brand collateral for Cyberr: investor pitch deck, sales decks, brochure and business cards.");
+export const metadata: Metadata = pageMeta(TITLES.en, "Brand collateral for Cyberr: investor pitch deck, sales decks, brochure and business cards.", "/work/cyberr-brand");
 
 // Кейс №8: брендинг Cyberr. Язык — тот же, что выбран на главной (EN / FR).
 export default function CyberrBrand() {

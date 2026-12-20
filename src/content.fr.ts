@@ -8,8 +8,8 @@ export const contentFr: Content = {
   contact,
 
   meta: {
-    title: "Ekaterina Kasakina — Portfolio",
-    description: "Product Designer basée au Luxembourg. Plus de 10 ans à concevoir des produits clairs et des interfaces sereines qui inspirent confiance.",
+    title: "Ekaterina Kasakina — Designer produit, UX/UI et web au Luxembourg",
+    description: "Design produit, UX/UI et web au Luxembourg, plus de 10 ans d’expérience : sites internet, applications mobiles, branding, design systems et recherche UX.",
   },
 
   hero: {
@@ -61,6 +61,7 @@ export const contentFr: Content = {
       { title: "Production vidéo", icon: "video", tags: "Reels · Motion · Montage" },
     ],
     booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", empty: "Ajoutez ce qu’il vous faut", cta: "Demander ces services" },
+    allLink: "Tous les services et tarifs", // ссылка на /services под текстом
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",
   },
@@ -251,6 +252,7 @@ export const contentFr: Content = {
     links: [
       { label: "Accueil", href: "#top" },
       { label: "Projets", href: "/work" },
+      { label: "Services", href: "/fr/services" },
       { label: "À propos", href: "/about" },
       { label: "Contact", href: "#contact", form: true },
     ],

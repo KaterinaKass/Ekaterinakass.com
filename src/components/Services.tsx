@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useContent } from "@/i18n/LocaleProvider";
+import Link from "next/link";
+import { UI } from "@/services";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
 import { toggleService, useBooking } from "@/lib/booking";
 import { gsap, MOTION_OK, ScrollTrigger, useGsap } from "@/lib/gsap";
 import { ContactForm } from "./ContactForm";
@@ -54,6 +56,7 @@ function unspot(e: React.PointerEvent<HTMLElement>) {
 
 export function Services() {
   const { services } = useContent();
+  const locale = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   // вид читается один раз после гидрации (на сервере — "native")
@@ -417,6 +420,9 @@ export function Services() {
         {/* ниже текст в две колонки */}
         <div className="svc-outro relative z-[3] mx-auto mt-10 max-w-[812px] px-6 md:mt-16">
           <p className="w-full gap-6 text-[16px] leading-[1.45] text-ink md:columns-2 md:text-[18px]">{services.outro}</p>
+          <p className="mt-6 text-[16px] md:text-[18px]">
+            <Link href={UI[locale].servicesPath} className="text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent">{services.allLink}</Link>
+          </p>
         </div>
       </section>
       <ContactForm open={formOpen} onClose={closeForm} />

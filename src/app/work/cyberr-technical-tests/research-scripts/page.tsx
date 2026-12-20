@@ -11,7 +11,7 @@ import { ByLocale, LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider
 
 const TITLES = { en: "Research scripts — Technical Tests at Cyberr", fr: researchScriptsMetaFr.title };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "Scripts for discovery interviews and moderated usability tests on Cyberr Technical Tests.");
+export const metadata: Metadata = pageMeta(TITLES.en, "Scripts for discovery interviews and moderated usability tests on Cyberr Technical Tests.", "/work/cyberr-technical-tests/research-scripts");
 
 const CASE_HREF = "/work/cyberr-technical-tests?view=full";
 

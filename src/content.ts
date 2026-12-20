@@ -10,8 +10,8 @@ export const content = {
   contact: { email: EMAIL, linkedin: LINKEDIN },
 
   meta: {
-    title: "Ekaterina Kasakina — Portfolio",
-    description: "Product Designer based in Luxembourg. 10+ years of shaping clear products and calm interfaces people trust.",
+    title: "Ekaterina Kasakina — Product, UX/UI & Web Designer in Luxembourg",
+    description: "Product, UX/UI and web designer in Luxembourg with 10+ years of experience: websites, mobile apps, branding, design systems and UX research.",
   },
 
   hero: {
@@ -71,6 +71,7 @@ export const content = {
     ],
     // заказ услуг: кнопка на карточке, итог под лентой и выбор в форме заявки
     booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", empty: "Add what you need", cta: "Request services" },
+    allLink: "All services and prices", // ссылка на /services под текстом
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
   },
@@ -198,7 +199,7 @@ export const content = {
   // страница /about (src/app/about/page.tsx). Блок с годами из референса не переносили.
   about: {
     meta: {
-      title: "About — Ekaterina Kasakina",
+      title: "About Ekaterina Kasakina — Senior Product Designer, Luxembourg",
       description: "Senior Product Designer with 10+ years of experience in Fintech, SaaS and Entertainment. High-traffic, mobile-first digital products for European markets.",
     },
     // заголовок: [жирная часть, обычная часть]
@@ -322,6 +323,7 @@ export const content = {
     links: [
       { label: "Home", href: "#top" },
       { label: "Work", href: "/work" }, // отдельная страница со всеми проектами
+      { label: "Services", href: "/services" }, // страницы услуг для поиска (src/services.ts)
       { label: "About", href: "/about" }, // отдельная страница; ссылки с "/" меню не дополняет префиксом
       // form: true — пункт открывает форму заявки (как «Start a conversation» в футере), а не ведёт к футеру
       { label: "Contact", href: "#contact", form: true },

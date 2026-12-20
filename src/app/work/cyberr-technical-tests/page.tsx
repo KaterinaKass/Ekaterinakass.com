@@ -10,7 +10,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Technical Tests at Cyberr — Case Study", fr: "Les tests techniques de Cyberr — Étude de cas" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "Hands-on skill tests inside a cybersecurity hiring platform: from claimed skills to proven ones.");
+export const metadata: Metadata = pageMeta(TITLES.en, "Hands-on skill tests inside a cybersecurity hiring platform: from claimed skills to proven ones.", "/work/cyberr-technical-tests");
 
 // ?view=full открывает сразу полную версию кейса (на неё ведёт «Back to case study» со страницы скриптов).
 // Язык — тот же, что выбран на главной (EN / FR), переключатель есть и здесь.

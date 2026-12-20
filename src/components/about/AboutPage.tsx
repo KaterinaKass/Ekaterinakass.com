@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { content } from "@/content";
-import { useContent } from "@/i18n/LocaleProvider";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
+import type { Locale } from "@/i18n/config";
+import { SERVICES, servicePath } from "@/services";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { packRows } from "@/lib/packRows";
 import { SplitChars } from "@/components/SplitChars";
@@ -322,7 +324,15 @@ function tiltChip(e: MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--tilt", `${deg.toFixed(2)}deg`);
 }
 
+// чип → страница услуги (src/services.ts)
+const CHIP_SERVICE: Record<string, string> = {
+  product: "product-design", uxui: "ux-ui-design", interaction: "ux-ui-design", prototyping: "ux-ui-design", research: "ux-research", testing: "ux-research",
+  systems: "design-systems", mobile: "mobile-app-design", web: "web-design", brand: "branding", animation: "motion-3d-design", "3d": "motion-3d-design",
+};
+const serviceHref = (icon: string, locale: Locale) => servicePath(SERVICES.find((s) => s.id === (CHIP_SERVICE[icon] ?? "graphic-design"))!, locale);
+
 function Services() {
+  const locale = useLocale();
   const copy = useContent().about;
   const root = useRef<HTMLElement>(null);
   const servicesList = useRef<HTMLUListElement>(null);
@@ -375,7 +385,8 @@ function Services() {
               // на телефоне чипы парят (chip-float в globals.css): у каждого своя длительность, задержка и крен
               // (анимация на внутреннем span: у li свой сдвиг от GSAP при появлении, он бы перебился)
               <li key={s.label} className="service-tag md:grow">
-                <span
+                <a
+                  href={serviceHref(s.icon, locale)}
                   onMouseEnter={tiltChip}
                   style={{ "--float-dur": `${3.6 + ((i * 7) % 5) * 0.45}s`, "--float-delay": `${-((i * 0.73) % 3.2)}s`, "--float-rot": `${i % 2 ? -1.2 : 1.2}deg` } as CSSProperties}
                   className="chip-float group flex items-center gap-2 md:justify-center rounded-xl bg-[#efe7e1] py-2.5 pr-4 pl-3 text-[15px] leading-none font-medium text-ink outline-1 outline-offset-2 outline-transparent transition-[translate,rotate,outline-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] outline-solid hover:-translate-y-0.5 hover:rotate-(--tilt) hover:outline-ink md:py-3 md:pr-5 md:pl-3.5 md:text-[18px]"
@@ -384,7 +395,7 @@ function Services() {
                     <LineIcon size={20}>{SERVICE_ICONS[s.icon]}</LineIcon>
                   </span>
                   {s.label}
-                </span>
+                </a>
               </li>
             ))}
           </ul>

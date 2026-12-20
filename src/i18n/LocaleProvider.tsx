@@ -5,6 +5,7 @@
 // где его нет, там английский и переключатель не показывается.
 // Выбор запоминается в браузере (localStorage), ?lang=fr в адресе открывает сразу французский.
 
+import { useRouter } from "next/navigation";
 import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./config";
@@ -14,6 +15,12 @@ const STORAGE_KEY = "kate-locale";
 
 type Ctx = { locale: Locale; setLocale: ((l: Locale) => void) | null };
 const LocaleContext = createContext<Ctx>({ locale: DEFAULT_LOCALE, setLocale: null });
+
+function save(l: Locale) {
+  try {
+    localStorage.setItem(STORAGE_KEY, l);
+  } catch {}
+}
 
 function readSaved(): Locale | null {
   try {
@@ -26,21 +33,30 @@ function readSaved(): Locale | null {
   }
 }
 
-/** titles — заголовок вкладки по языкам; без него берётся заголовок главной из content. */
-export function LocaleProvider({ children, titles }: { children: ReactNode; titles?: Record<Locale, string> }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+/** fixed — страница только на одном языке (у перевода свой адрес, alternate): сервер сразу отдаёт нужный язык, переключатель ведёт на alternate.
+ *  titles — заголовок вкладки по языкам; без него берётся заголовок главной из content. */
+export function LocaleProvider({ children, titles, fixed }: { children: ReactNode; titles?: Record<Locale, string>; fixed?: { locale: Locale; alternate: string } }) {
+  const [locale, setLocaleState] = useState<Locale>(fixed?.locale ?? DEFAULT_LOCALE);
+  const router = useRouter();
+  const fixedLocale = fixed?.locale;
+  const alternate = fixed?.alternate;
   // Сервер всегда отдаёт английский. Если выбран французский, страница один раз пересобирается
   // до первой отрисовки (layout effect), чтобы интро и анимации по скроллу стартовали уже с французским текстом.
   const [boot, setBoot] = useState(0);
 
   useLayoutEffect(() => {
+    if (fixedLocale) {
+      // дальше по сайту человек идёт на том же языке
+      save(fixedLocale);
+      return;
+    }
     const saved = readSaved();
     if (saved && saved !== DEFAULT_LOCALE) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- сохранённый язык известен только в браузере
       setLocaleState(saved);
       setBoot(1);
     }
-  }, []);
+  }, [fixedLocale]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -61,11 +77,10 @@ export function LocaleProvider({ children, titles }: { children: ReactNode; titl
   }, [locale, titles]);
 
   const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l);
-    try {
-      localStorage.setItem(STORAGE_KEY, l);
-    } catch {}
-  }, []);
+    save(l);
+    if (!alternate) setLocaleState(l);
+    else if (l !== fixedLocale) router.push(alternate);
+  }, [alternate, fixedLocale, router]);
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>

@@ -9,7 +9,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Cyberr platform — Lovable + Claude", fr: "Plateforme Cyberr — Lovable + Claude" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "The Cyberr marketing website and launch video, made with Lovable and Claude.");
+export const metadata: Metadata = pageMeta(TITLES.en, "The Cyberr marketing website and launch video, made with Lovable and Claude.", "/work/cyberr-site");
 
 // Кейс живого сайта: кнопка на сайт в шапке и в конце. Тексты — sites.ts.
 export default function CyberrSite() {

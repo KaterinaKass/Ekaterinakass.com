@@ -10,7 +10,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Onboarding at Cyberr — Case Study", fr: "L’onboarding de Cyberr — Étude de cas" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "A 10-step onboarding that turns a resume into a profile ready for AI matching.");
+export const metadata: Metadata = pageMeta(TITLES.en, "A 10-step onboarding that turns a resume into a profile ready for AI matching.", "/work/cyberr-onboarding");
 
 // ?view=full открывает сразу полную версию кейса. Язык — тот же, что выбран на главной (EN / FR).
 export default async function CyberrOnboarding({ searchParams }: PageProps<"/work/cyberr-onboarding">) {

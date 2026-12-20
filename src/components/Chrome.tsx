@@ -76,6 +76,7 @@ function LangSwitch({ full = false, dark = false, className = "" }: { full?: boo
 /** Куда ведёт «Назад», если вернуться по истории нельзя: на уровень выше (кейс → /work, /work и /about → главная). */
 function parentOf(path: string) {
   const parts = path.replace(/\/+$/, "").split("/").filter(Boolean);
+  if (parts[0] === "fr" && parts.length < 3) return parts.length === 2 ? "/fr" : "/";
   return parts.length > 1 ? "/" + parts.slice(0, -1).join("/") : "/";
 }
 

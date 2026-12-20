@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { FrameLines, MenuPill } from "@/components/Chrome";
 import { AboutPage } from "@/components/about/AboutPage";
 
-export const metadata: Metadata = pageMeta(content.about.meta.title, content.about.meta.description);
+export const metadata: Metadata = pageMeta(content.about.meta.title, content.about.meta.description, "/about");
 
 const TITLES = { en: content.about.meta.title, fr: contentFr.about.meta.title };
 

@@ -9,7 +9,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "DevFest Luxembourg — Event website", fr: "DevFest Luxembourg — Event website" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "The website of DevFest Luxembourg 2027: schedule, speakers, tickets and partners.");
+export const metadata: Metadata = pageMeta(TITLES.en, "The website of DevFest Luxembourg 2027: schedule, speakers, tickets and partners.", "/work/devfest");
 
 // Кейс живого сайта: кнопка на сайт в шапке и в конце. Тексты — sites.ts.
 export default function DevfestCase() {

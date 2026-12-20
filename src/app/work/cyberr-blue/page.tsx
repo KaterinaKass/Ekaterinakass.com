@@ -8,7 +8,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Cyberr — Blue redesign: website, presentation, LinkedIn", fr: "Cyberr — Refonte bleue : site, présentation, LinkedIn" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "The calm blue Cyberr redesign: landing page, partnership page, mobile, presentation and LinkedIn banners.");
+export const metadata: Metadata = pageMeta(TITLES.en, "The calm blue Cyberr redesign: landing page, partnership page, mobile, presentation and LinkedIn banners.", "/work/cyberr-blue");
 
 // Кейс №9: синий редизайн Cyberr. Язык — тот же, что выбран на главной (EN / FR).
 export default function CyberrBlue() {

@@ -9,7 +9,7 @@ import { LocaleProvider, RemountOnLocale } from "@/i18n/LocaleProvider";
 
 const TITLES = { en: "Centrobill website", fr: "Site de Centrobill" };
 
-export const metadata: Metadata = pageMeta(TITLES.en, "The website of Centrobill, payment infrastructure for complex commerce.");
+export const metadata: Metadata = pageMeta(TITLES.en, "The website of Centrobill, payment infrastructure for complex commerce.", "/work/centrobill");
 
 // Кейс живого сайта: кнопка на сайт в шапке и в конце. Тексты — sites.ts.
 export default function CentrobillSite() {
