@@ -386,12 +386,12 @@ export function Services() {
 
           {/* один ряд по краям карточек: слева заказ (кнопка открывает форму с выбранными услугами), справа стрелки (только десктоп) */}
           <div className="svc-bar mt-5 flex items-center justify-between gap-6 px-6 md:mt-6 md:px-[5%]">
-            <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-5">
+            <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-3">
               <button
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => setFormOpen(true)}
-                className="group flex h-12 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-ink pr-1.5 pl-5 text-[16px] leading-none font-medium text-cream transition-colors duration-300 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="group flex h-12 cursor-pointer items-center justify-between gap-3 rounded-full bg-ink pr-1.5 pl-5 max-md:h-14 max-md:w-full max-md:pl-6 md:shrink-0 text-[16px] leading-none font-medium text-cream transition-colors duration-300 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {services.booking.cta}
                 <span className="grid size-9 place-items-center rounded-full bg-cream text-[15px] font-semibold text-ink">
@@ -402,8 +402,16 @@ export function Services() {
                   )}
                 </span>
               </button>
-              <p aria-live="polite" className={`min-w-0 text-[13px] leading-[1.35] text-muted md:max-w-[60ch] md:text-[15px] ${count ? "max-md:sr-only" : ""}`}>
-                {count ? services.items.filter((s) => picked.includes(s.icon)).map((s) => s.title).join(" · ") : services.booking.empty}
+              {/* планшет и десктоп: вторая кнопка — контурная, как стрелки справа; на телефоне вместо неё ссылка под текстом */}
+              <Link
+                href={UI[locale].servicesPath}
+                className="hidden h-12 shrink-0 items-center rounded-full border border-ink px-5 text-[16px] leading-none font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:flex"
+              >
+                {services.allLink}
+              </Link>
+              {/* выбранные услуги: на узких экранах их число видно в кружке кнопки, список читает только скринридер */}
+              <p aria-live="polite" className="line-clamp-2 min-w-0 text-[15px] leading-[1.35] text-muted max-lg:sr-only">
+                {services.items.filter((s) => picked.includes(s.icon)).map((s) => s.title).join(" · ")}
               </p>
             </div>
             <SliderArrows
@@ -418,9 +426,9 @@ export function Services() {
         </div>
 
         {/* ниже текст в две колонки */}
-        <div className="svc-outro relative z-[3] mx-auto mt-10 max-w-[812px] px-6 md:mt-16">
+        <div className="svc-outro relative z-[3] mx-auto mt-10 max-w-[812px] px-6 md:mt-16 md:max-lg:max-w-none md:max-lg:px-[5%]">
           <p className="w-full gap-6 text-[16px] leading-[1.45] text-ink md:columns-2 md:text-[18px]">{services.outro}</p>
-          <p className="mt-6 text-[16px] md:text-[18px]">
+          <p className="mt-6 text-[16px] md:hidden">
             <Link href={UI[locale].servicesPath} className="text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent">{services.allLink}</Link>
           </p>
         </div>

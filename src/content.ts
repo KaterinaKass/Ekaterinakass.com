@@ -70,8 +70,8 @@ export const content = {
       { title: "Video production", icon: "video", tags: "Reels · Motion · Editing" },
     ],
     // заказ услуг: кнопка на карточке, итог под лентой и выбор в форме заявки
-    booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", empty: "Add what you need", cta: "Request services" },
-    allLink: "All services and prices", // ссылка на /services под текстом
+    booking: { add: "Add", added: "Added", addLabel: "Add to request:", removeLabel: "Remove from request:", cta: "Request services" },
+    allLink: "All services and prices", // кнопка рядом с «Request services»; на телефоне — ссылка под текстом
     outro:
       "I join teams at any stage: from research and first flows to a polished interface and a design system that scales. I care about the details people notice and the ones they don’t, and I keep product, developers and business on the same page. The result is a product that looks calm, feels clear and is ready to grow.",
   },

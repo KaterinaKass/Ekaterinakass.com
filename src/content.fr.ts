@@ -60,8 +60,8 @@ export const contentFr: Content = {
       { title: "Production photo", icon: "photo", tags: "Shootings · Retouche · Direction artistique" },
       { title: "Production vidéo", icon: "video", tags: "Reels · Motion · Montage" },
     ],
-    booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", empty: "Ajoutez ce qu’il vous faut", cta: "Demander ces services" },
-    allLink: "Tous les services et tarifs", // ссылка на /services под текстом
+    booking: { add: "Ajouter", added: "Ajouté", addLabel: "Ajouter à la demande :", removeLabel: "Retirer de la demande :", cta: "Demander ces services" },
+    allLink: "Tous les services et tarifs", // кнопка рядом с «Request services»; на телефоне — ссылка под текстом
     outro:
       "Je rejoins les équipes à toutes les étapes : de la recherche et des premiers parcours jusqu’à une interface aboutie et un design system qui grandit avec le produit. Je soigne les détails que l’on remarque et ceux que l’on ne remarque pas, et j’aligne produit, développeurs et business. Résultat : un produit serein, clair et prêt à évoluer.",
   },
