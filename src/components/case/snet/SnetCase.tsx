@@ -77,12 +77,12 @@ const DARK = [
   ["coins", "Gold and silver coins"],
   ["safe", "Safe with coins"],
   ["analytics", "Laptop with charts"],
-  ["cash", "Cash and a case"],
+  ["cash", "Open case full of cash"],
   ["lock", "Padlock"],
 ];
 const LIGHT = [
-  ["plane", "Plane flying past a Spuerkeess card"],
-  ["qr", "Card and receipt with a QR code"],
+  ["plane", "Plane above a metallic Spuerkeess card"],
+  ["qr", "Black card, receipt with a QR code and switches"],
   ["paint", "Card, paint can and brush"],
   ["toggle", "Switches"],
   ["percent", "Percent sign and coins"],
@@ -95,7 +95,7 @@ function IconTile({ name, label, dark }: { name: string; label: string; dark: bo
   return (
     <figure className={`group relative aspect-square overflow-hidden rounded-[3px] md:rounded-[4px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
-        src={`${DIR}icon-${name}-v3.webp`}
+        src={`${DIR}icon-${name}-v4.webp`}
         alt={`3D icon: ${label}`}
         fill
         // без ленивой загрузки и без обработки на сервере: плитка не должна оставаться пустой
