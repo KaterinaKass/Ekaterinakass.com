@@ -95,7 +95,7 @@ function IconTile({ name, label, dark }: { name: string; label: string; dark: bo
   return (
     <figure className={`group relative aspect-square overflow-hidden rounded-[3px] md:rounded-[4px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
-        src={`${DIR}icon-${name}-v4.webp`}
+        src={`${DIR}icon-${name}-v5.webp`}
         alt={`3D icon: ${label}`}
         fill
         // без ленивой загрузки и без обработки на сервере: плитка не должна оставаться пустой
