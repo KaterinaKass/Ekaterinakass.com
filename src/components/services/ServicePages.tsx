@@ -100,7 +100,7 @@ function ServiceCards({ list, locale, columns }: { list: Service[]; locale: Loca
 function PriceButton({ locale, className }: { locale: Locale; className: string }) {
   const ui = UI[locale];
   return (
-    <Link href={ui.pricingPath} className={`${className} flex min-h-[76px] w-full items-center justify-between gap-6 rounded-full bg-accent px-7 py-5 text-[20px] leading-[1.15] font-semibold tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-ink md:min-h-[104px] md:px-12 md:text-[28px]`}>
+    <Link href={ui.pricingPath} className={`${className} flex min-h-[76px] w-full items-center justify-between gap-6 rounded-full border border-ink px-7 py-5 text-[20px] leading-[1.15] font-semibold tracking-[-0.01em] text-ink transition-colors duration-300 hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-[104px] md:px-12 md:text-[28px]`}>
       {ui.priceLink}
       <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6 shrink-0 md:size-8"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
     </Link>
