@@ -92,10 +92,28 @@ const LIGHT = [
 ];
 
 function IconTile({ name, label, dark }: { name: string; label: string; dark: boolean }) {
+  const img = useRef<HTMLImageElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const timer = useRef(0);
+
+  // Сеть иногда теряет один файл из шестнадцати: плитка запрашивает его снова, до пяти раз
+  const retry = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setAttempt((n) => Math.min(n + 1, 5)), 300 * (attempt + 1));
+  };
+  useEffect(() => {
+    // ошибка могла случиться раньше, чем React подключил onError
+    const el = img.current;
+    if (el?.complete && el.naturalWidth === 0) timer.current = window.setTimeout(() => setAttempt(1), 300);
+    return () => window.clearTimeout(timer.current);
+  }, []);
+
   return (
     <figure className={`group relative aspect-square overflow-hidden rounded-[3px] md:rounded-[4px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
-        src={`${DIR}icon-${name}-v5.webp`}
+        ref={img}
+        src={`${DIR}icon-${name}-v5.webp${attempt ? `?r=${attempt}` : ""}`}
+        onError={retry}
         alt={`3D icon: ${label}`}
         fill
         // без ленивой загрузки и без обработки на сервере: плитка не должна оставаться пустой
