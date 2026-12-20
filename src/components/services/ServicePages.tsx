@@ -48,9 +48,6 @@ function Shell({ locale, alternate, title, h1, lead, crumbs, children }: { local
               <p className="mt-6 mb-8 max-w-[58ch] text-[18px] leading-[1.5] text-ink md:mt-8 md:mb-10 md:text-[22px]">{lead}</p>
               <QuoteButtons cta={ui.cta} whatsapp={ui.whatsapp} />
               {children}
-              <p className="mt-16 text-[16px] md:mt-24">
-                <Link href={alternate} hrefLang={other(locale)} lang={other(locale)} className={LINK}>{ui.langNote}</Link>
-              </p>
             </div>
           </div>
         </div>
@@ -99,6 +96,17 @@ function ServiceCards({ list, locale, columns }: { list: Service[]; locale: Loca
   );
 }
 
+/** Большая кнопка во всю ширину, ведёт на страницу цен. */
+function PriceButton({ locale, className }: { locale: Locale; className: string }) {
+  const ui = UI[locale];
+  return (
+    <Link href={ui.pricingPath} className={`${className} flex min-h-[76px] w-full items-center justify-between gap-6 rounded-full bg-accent px-7 py-5 text-[20px] leading-[1.15] font-semibold tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-ink md:min-h-[104px] md:px-12 md:text-[28px]`}>
+      {ui.priceLink}
+      <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6 shrink-0 md:size-8"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+    </Link>
+  );
+}
+
 export function ServicePage({ service, locale }: { service: Service; locale: Locale }) {
   const ui = UI[locale];
   const t = service[locale];
@@ -144,7 +152,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
       <Block title={ui.price}>
         <p className="mb-4 max-w-[34ch] text-[20px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink md:text-[24px]">{PRICE_TEXT[locale][service.id]}</p>
         <p className={TEXT}>{t.price} {ui.vat}</p>
-        <p className="mt-5 text-[16px] md:text-[18px]"><Link href={ui.pricingPath} className={LINK}>{ui.priceLink}</Link></p>
+        <PriceButton locale={locale} className="mt-8" />
       </Block>
       <Block title={ui.faq}><FaqList faq={t.faq} /></Block>
       <Block title={ui.other}>
@@ -167,7 +175,7 @@ export function ServicesIndex({ locale }: { locale: Locale }) {
         <h2 className="sr-only">{ui.services}</h2>
         <ServiceCards list={SERVICES} locale={locale} columns="sm:grid-cols-2" />
       </div>
-      <p className="mt-10 text-[16px] md:text-[18px]"><Link href={ui.pricingPath} className={LINK}>{ui.priceLink}</Link></p>
+      <PriceButton locale={locale} className="mt-10 md:mt-14" />
     </Shell>
   );
 }

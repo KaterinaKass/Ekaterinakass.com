@@ -441,7 +441,7 @@ export const UI = {
       ["Design", "You see early versions and comment on them, so there are no surprises at the end."],
       ["Handoff", "You get the files, or the finished site, and help with the launch."],
     ],
-    cta: "Ask for a quote", whatsapp: "WhatsApp", langNote: "Lire cette page en français",
+    cta: "Ask for a quote", whatsapp: "WhatsApp",
     index: {
       title: "Design Services in Luxembourg: Web, UX/UI, Branding",
       description: "All design services by Ekaterina Kasakina in Luxembourg: web design, UX/UI, product and mobile app design, UX research, branding, graphic, motion and 3D design.",
@@ -458,7 +458,7 @@ export const UI = {
       ["Design", "Vous voyez les premières versions et les commentez : pas de surprise à la fin."],
       ["Livraison", "Vous recevez les fichiers ou le site terminé, avec une aide au lancement."],
     ],
-    cta: "Demander un devis", whatsapp: "WhatsApp", langNote: "Read this page in English",
+    cta: "Demander un devis", whatsapp: "WhatsApp",
     index: {
       title: "Services de design au Luxembourg : web, UX/UI, branding",
       description: "Tous les services de design d’Ekaterina Kasakina au Luxembourg : web design, UX/UI, product design, applications mobiles, recherche UX, branding, graphisme, motion et 3D.",
