@@ -8,7 +8,7 @@ import { contentFr } from "@/content.fr";
 import type { Locale } from "@/i18n/config";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { listGraph, pricingGraph, serviceGraph } from "@/lib/schema";
-import { AID_URL, PRICING } from "@/pricing";
+import { AID_URL, PRICE_TEXT, PRICING } from "@/pricing";
 import { SERVICES, servicePath, UI, type Faq, type Service } from "@/services";
 import { FrameLines, MenuPill } from "@/components/Chrome";
 import { Footer } from "@/components/Footer";
@@ -142,7 +142,8 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
         </ol>
       </Block>
       <Block title={ui.price}>
-        <p className={TEXT}>{t.price}</p>
+        <p className="mb-4 max-w-[34ch] text-[20px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink md:text-[24px]">{PRICE_TEXT[locale][service.id]}</p>
+        <p className={TEXT}>{t.price} {ui.vat}</p>
         <p className="mt-5 text-[16px] md:text-[18px]"><Link href={ui.pricingPath} className={LINK}>{ui.priceLink}</Link></p>
       </Block>
       <Block title={ui.faq}><FaqList faq={t.faq} /></Block>
@@ -185,16 +186,17 @@ export function PricingPage({ locale }: { locale: Locale }) {
             <tr>{p.head.map((h) => <th key={h} scope="col" className="border-b border-ink py-4 pr-8 text-[15px] font-medium text-muted">{h}</th>)}</tr>
           </thead>
           <tbody>
-            {p.rows.map(([name, grows, small]) => (
+            {p.rows.map(([id, name, grows]) => (
               <tr key={name} className="block border-b border-line py-5 md:table-row md:py-0">
                 <th scope="row" className="block pb-2 text-[20px] font-semibold md:table-cell md:w-[26%] md:py-5 md:pr-8 md:text-[18px]">{name}</th>
-                {[grows, small].map((cell, i) => (
-                  <td key={i} data-label={p.head[i + 1]} className="block py-1 before:block before:text-[14px] before:text-muted before:content-[attr(data-label)] md:table-cell md:py-5 md:pr-8 md:before:content-none">{cell}</td>
+                {[PRICE_TEXT[locale][id], grows].map((cell, i) => (
+                  <td key={i} data-label={p.head[i + 1]} className={`${i ? "" : "font-medium md:w-[42%]"} block py-1 before:block before:text-[14px] before:text-muted before:content-[attr(data-label)] md:table-cell md:py-5 md:pr-8 md:before:content-none`}>{cell}</td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
+        <p className="mt-6 max-w-[62ch] text-[15px] leading-[1.55] text-muted">{p.note}</p>
       </section>
       <Block title={p.aidTitle}>
         <div className="flex flex-col gap-4">{p.aid.map((a) => <p key={a} className={TEXT}>{a}</p>)}</div>

@@ -1,5 +1,5 @@
 // Страницы услуг для поиска: /services/<slug> (английский) и /fr/services/<slug> (французский).
-// Тексты пишем только по фактам из CV и кейсов. Цен здесь нет, пока владелец их не назовёт (см. src/pricing.ts).
+// Тексты пишем только по фактам из CV и кейсов. Цены «от» лежат в src/pricing.ts.
 import type { Locale } from "@/i18n/config";
 
 export type Faq = { q: string; a: string };
@@ -434,7 +434,7 @@ export const servicePath = (s: Service, l: Locale) => (l === "fr" ? `/fr/service
 export const UI = {
   en: {
     home: "Home", services: "Services", pricing: "Prices", servicesPath: "/services", pricingPath: "/pricing", homePath: "/",
-    get: "What you get", how: "How it works", work: "Related work", price: "What it costs", priceLink: "How prices are calculated", faq: "Questions and answers", other: "Other services",
+    get: "What you get", how: "How it works", work: "Related work", price: "What it costs", vat: "Prices exclude VAT.", priceLink: "How prices are calculated", faq: "Questions and answers", other: "Other services",
     steps: [
       ["Brief", "You describe the task in a few lines. I ask what is missing."],
       ["Quote", "You get the scope, the price and the dates in writing before any work starts."],
@@ -451,7 +451,7 @@ export const UI = {
   },
   fr: {
     home: "Accueil", services: "Services", pricing: "Tarifs", servicesPath: "/fr/services", pricingPath: "/fr/tarifs", homePath: "/fr",
-    get: "Ce que vous recevez", how: "Comment ça se passe", work: "Projets liés", price: "Combien ça coûte", priceLink: "Comment le prix est calculé", faq: "Questions et réponses", other: "Autres services",
+    get: "Ce que vous recevez", how: "Comment ça se passe", work: "Projets liés", price: "Combien ça coûte", vat: "Prix hors TVA.", priceLink: "Comment le prix est calculé", faq: "Questions et réponses", other: "Autres services",
     steps: [
       ["Brief", "Vous décrivez la tâche en quelques lignes. Je demande ce qui manque."],
       ["Devis", "Vous recevez par écrit le périmètre, le prix et les dates avant le début du travail."],

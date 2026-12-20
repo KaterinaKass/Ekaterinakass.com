@@ -1,6 +1,7 @@
 // Структурированные данные (schema.org) для Google, Bing и ИИ-поиска. Только факты, которые видны на сайте и в CV.
 import { content } from "@/content";
 import { SERVICES, servicePath, UI, type Faq, type Service } from "@/services";
+import { PRICE_FROM } from "@/pricing";
 import type { Locale } from "@/i18n/config";
 import { SITE_NAME, SITE_URL } from "./meta";
 
@@ -8,6 +9,12 @@ const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : SITE_URL + path);
 const PERSON = `${SITE_URL}/#person`;
 const BUSINESS = `${SITE_URL}/#business`;
 const LUX = { "@type": "Country", name: "Luxembourg" };
+
+/** Цена «от» для поисковиков: минимальная цена в евро без НДС. */
+const priceSpec = (id: string) => {
+  const { from, unit } = PRICE_FROM[id];
+  return { "@type": unit ? "UnitPriceSpecification" : "PriceSpecification", priceCurrency: "EUR", minPrice: from, valueAddedTaxIncluded: false, ...(unit && { unitCode: unit }) };
+};
 
 export function homeGraph(l: Locale) {
   return {
@@ -41,7 +48,7 @@ export function homeGraph(l: Locale) {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: UI[l].services,
-          itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s[l].name, url: abs(servicePath(s, l)) } })),
+          itemListElement: SERVICES.map((s) => ({ "@type": "Offer", priceSpecification: priceSpec(s.id), itemOffered: { "@type": "Service", name: s[l].name, url: abs(servicePath(s, l)) } })),
         },
       },
     ],
@@ -66,7 +73,7 @@ export function serviceGraph(s: Service, l: Locale) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: t.h1, serviceType: t.name, description: t.description, url: abs(servicePath(s, l)), areaServed: LUX, provider: person },
+      { "@type": "Service", name: t.h1, serviceType: t.name, description: t.description, url: abs(servicePath(s, l)), areaServed: LUX, provider: person, offers: { "@type": "Offer", priceSpecification: priceSpec(s.id) } },
       crumbs([[ui.home, ui.homePath], [ui.services, ui.servicesPath], [t.name, servicePath(s, l)]]),
       faqPage(t.faq),
     ],
