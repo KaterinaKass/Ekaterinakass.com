@@ -71,24 +71,24 @@ const PATHS = [
 const FLOW = ["Alert: payments to sign", "Open the To sign list", "Check names and amounts", "Select one or several", "See the balance after", "Sign once for all", "Payments go out before cut-off"];
 
 const DARK = [
-  ["ten", "Ten percent offer with a Spuerkeess card and coins"],
+  ["ten", "Ten percent offer with a Spuerkeess card and a gift box"],
   ["candles", "Trading candles, silver and gold"],
   ["bitcoin", "Bitcoin coin held by chains"],
   ["coins", "Gold and silver coins"],
-  ["safe", "Safe with coins"],
+  ["safe", "Safe with gold bars"],
   ["analytics", "Laptop with charts"],
   ["cash", "Open case full of cash"],
   ["lock", "Padlock"],
 ];
 const LIGHT = [
-  ["plane", "Plane above a metallic Spuerkeess card"],
+  ["plane", "Plane above a metallic Spuerkeess card and a suitcase"],
   ["qr", "Black card, receipt with a QR code and switches"],
-  ["paint", "Card, paint can and brush"],
-  ["toggle", "Switches"],
+  ["paint", "Card, paint can, brush and colour swatches"],
+  ["toggle", "Switches and gears"],
   ["percent", "Percent sign and coins"],
   ["calendar", "Calendar, payment date"],
   ["sign", "Signing a document"],
-  ["shield", "Shield"],
+  ["shield", "Shield and key"],
 ];
 
 function IconTile({ name, label, dark }: { name: string; label: string; dark: boolean }) {
@@ -112,7 +112,7 @@ function IconTile({ name, label, dark }: { name: string; label: string; dark: bo
     <figure className={`group relative aspect-square overflow-hidden rounded-[3px] md:rounded-[4px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
         ref={img}
-        src={`${DIR}icon-${name}-v5.webp${attempt ? `?r=${attempt}` : ""}`}
+        src={`${DIR}icon-${name}-v6.webp${attempt ? `?r=${attempt}` : ""}`}
         onError={retry}
         alt={`3D icon: ${label}`}
         fill
