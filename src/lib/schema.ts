@@ -1,7 +1,7 @@
 // Структурированные данные (schema.org) для Google, Bing и ИИ-поиска. Только факты, которые видны на сайте и в CV.
 import { content } from "@/content";
 import { SERVICES, servicePath, UI, type Faq, type Service } from "@/services";
-import { PRICE_FROM } from "@/pricing";
+import { PRICE } from "@/pricing";
 import type { Locale } from "@/i18n/config";
 import { SITE_NAME, SITE_URL } from "./meta";
 
@@ -10,10 +10,10 @@ const PERSON = `${SITE_URL}/#person`;
 const BUSINESS = `${SITE_URL}/#business`;
 const LUX = { "@type": "Country", name: "Luxembourg" };
 
-/** Цена «от» для поисковиков: минимальная цена в евро без НДС. */
+/** Средняя цена для поисковиков: евро без НДС, точная сумма — в смете. */
 const priceSpec = (id: string) => {
-  const { from, unit } = PRICE_FROM[id];
-  return { "@type": unit ? "UnitPriceSpecification" : "PriceSpecification", priceCurrency: "EUR", minPrice: from, valueAddedTaxIncluded: false, ...(unit && { unitCode: unit }) };
+  const { price, unit } = PRICE[id];
+  return { "@type": unit ? "UnitPriceSpecification" : "PriceSpecification", priceCurrency: "EUR", price, valueAddedTaxIncluded: false, description: "Average price in Luxembourg. The exact price is in the quote.", ...(unit && { unitCode: unit }) };
 };
 
 export function homeGraph(l: Locale) {

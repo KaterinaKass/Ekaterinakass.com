@@ -19,9 +19,9 @@ export function GET() {
     ...SERVICES.map((s) => link(s.en.name, servicePath(s, "en"), s.en.description)),
     "",
     "## Prices",
-    link("How much does design cost in Luxembourg", UI.en.pricingPath, "Starting prices, what changes them, and the state aid for SMEs."),
+    link("How much does design cost in Luxembourg", UI.en.pricingPath, "Average prices in Luxembourg, what changes them, and the state aid for SMEs."),
     "",
-    "Guide prices excluding VAT (December 2026):",
+    "Average prices in Luxembourg, excluding VAT (December 2026):",
     ...SERVICES.map((s) => `- ${s.en.name}: ${PRICE_TEXT.en[s.id]}`),
     "",
     "## Work",
@@ -33,7 +33,7 @@ export function GET() {
     "",
     "## Français",
     ...SERVICES.map((s) => link(s.fr.name, servicePath(s, "fr"), s.fr.description)),
-    link("Tarifs", UI.fr.pricingPath, "Prix de départ d’un site, d’une application ou d’un logo."),
+    link("Tarifs", UI.fr.pricingPath, "Prix moyens au Luxembourg d’un site, d’une application ou d’un logo."),
     "",
   ].join("\n");
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -1,5 +1,5 @@
 // Страницы услуг для поиска: /services/<slug> (английский) и /fr/services/<slug> (французский).
-// Тексты пишем только по фактам из CV и кейсов. Цены «от» лежат в src/pricing.ts.
+// Тексты пишем только по фактам из CV и кейсов. Средние цены лежат в src/pricing.ts.
 import type { Locale } from "@/i18n/config";
 
 export type Faq = { q: string; a: string };
