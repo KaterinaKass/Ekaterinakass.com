@@ -8,6 +8,7 @@ import { content } from "@/content";
 import { useContent } from "@/i18n/LocaleProvider";
 import { packRows, PACK_MQ } from "@/lib/packRows";
 import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
+import { useMarquee, type MarqueePaint } from "@/lib/useMarquee";
 import { SplitChars } from "./SplitChars";
 
 const { process: copy } = content;
@@ -388,10 +389,10 @@ function ResultsTile({ className }: { className: string }) {
   };
 
   return (
-    <div ref={tile} className={`${TILE} bg-dots flex min-h-[300px] flex-col border-accent p-[26px] text-cream lg:min-h-0 ${className}`}>
+    <div ref={tile} className={`${TILE} flex min-h-[300px] flex-col border-accent bg-accent p-[26px] text-cream lg:min-h-0 ${className}`}>
       <DotsHover />
-      {/* слева, под цифрами, точки приглушены синим градиентом; справа видны как были */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-accent from-10% via-accent/80 via-40% to-accent/0 to-75%" />
+      {/* точки видны только вокруг курсора; слева, под цифрами, они чуть приглушены */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-accent/60 via-accent/35 via-40% to-accent/0 to-75%" />
       {copy.results.map((item, i) => (
         <div
           key={item.value + i}
@@ -412,7 +413,7 @@ function ResultsTile({ className }: { className: string }) {
 
 /* ---------- точки фона карточки с цифрами: «линза» и волна под курсором ---------- */
 
-// шаг и точка — как у .bg-dots в globals.css, чтобы холст ложился точно поверх фона
+// фон карточки чистый: точки проявляются только рядом с курсором. Шаг и точка — как у .bg-dots в globals.css
 const DOT_STEP = 18;
 const DOT_R = 1.25;
 const LENS = 120; // радиус влияния курсора, px
@@ -462,7 +463,7 @@ function DotsHover() {
             const k = Math.min(1, f * (0.75 + wave));
             // «линза»: точки чуть расходятся от курсора и растут
             const push = (f * 7) / (d || 1);
-            ctx.fillStyle = `rgba(247,241,237,${0.16 + 0.7 * k})`;
+            ctx.fillStyle = `rgba(247,241,237,${0.86 * k})`;
             ctx.beginPath();
             ctx.arc(px + dx * push, py + dy * push, DOT_R + 2 * k, 0, Math.PI * 2);
             ctx.fill();
@@ -794,19 +795,26 @@ function AccessTile({ className }: { className: string }) {
 
 /* ---------- инструменты: бегущая лента логотипов ---------- */
 
+// иконка под курсором подпрыгивает и наклоняется, соседние чуть расступаются
+const paintTool: MarqueePaint = (el, f, side) => {
+  el.style.transform = f ? `translate(${(side * f * 26).toFixed(1)}px, ${(-12 * f).toFixed(1)}px) rotate(${(side * f * 22).toFixed(1)}deg) scale(${(1 + 0.2 * f).toFixed(3)})` : "";
+};
+
 function ToolsTile({ className }: { className: string }) {
   const twice = [...copy.tools, ...copy.tools];
   const reel = [...twice, ...twice];
+  const track = useRef<HTMLDivElement>(null);
+  useMarquee(track, 210, paintTool);
   return (
     // без плитки и чёрного фона: иконки плывут прямо по фону страницы и обрываются на линиях рамки.
     // Ширину 100vw задаёт место вызова (отрицательные поля), секция обрезает лишнее по горизонтали.
     <div className={`flex items-center ${className}`}>
       {/* лента обрезается по вертикальным линиям рамки (5% от краёв), как бегущая строка на странице About */}
-      <div className="relative mx-[5%] min-w-0 flex-1 overflow-hidden py-5">
-        <div className="tools-marquee flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
+      <div className="relative mx-[5%] min-w-0 flex-1 overflow-hidden py-5 md:-my-3 md:py-8">
+        <div ref={track} className="tools-marquee relative flex w-max items-center" style={{ "--marquee-duration": `${MOTION.marqueePerTool * copy.tools.length}s` } as React.CSSProperties}>
           {reel.map((name, i) => (
             <div key={`${name}-${i}`} aria-hidden={i >= copy.tools.length || undefined} className="flex shrink-0 flex-col items-center gap-3 pr-9 md:pr-11">
-              <Image src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={96} height={96} className="size-[84px] object-contain drop-shadow-[0_12px_18px_rgba(36,36,36,.14)] md:size-[104px]" unoptimized draggable={false} />
+              <Image data-mq src={`/images/apps/${name.toLowerCase().replace(/ /g, "-")}.webp`} alt={i < copy.tools.length ? name : ""} width={96} height={96} className="size-[84px] object-contain drop-shadow-[0_12px_18px_rgba(36,36,36,.14)] md:size-[104px]" unoptimized draggable={false} />
               <span className="text-[13px] font-medium whitespace-nowrap text-muted">{name}</span>
             </div>
           ))}

@@ -10,6 +10,7 @@ import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 import { packRows } from "@/lib/packRows";
 import { SplitChars } from "@/components/SplitChars";
 import { ContactFormBody } from "@/components/ContactForm";
+import { useMarquee, type MarqueePaint } from "@/lib/useMarquee";
 import { DotIconField, LineIcon, Odometer, TONES } from "@/components/ProcessSection";
 
 const { about: copy } = content;
@@ -409,21 +410,35 @@ function Services() {
 
 const FACT = "text-[clamp(20px,2.4vw,32px)] leading-none font-medium tracking-[-0.02em] whitespace-nowrap text-ink";
 
+// буквы рядом с курсором поднимаются волной и синеют
+const paintLetter: MarqueePaint = (el, f) => {
+  el.style.transform = f ? `translateY(${(-0.32 * f).toFixed(3)}em)` : "";
+  el.style.color = f > 0.3 ? "var(--accent)" : "";
+};
+
 function Facts() {
   const copy = useContent().about;
+  const track = useRef<HTMLDivElement>(null);
+  useMarquee(track, 130, paintLetter);
   const reel = [...copy.facts, ...copy.facts, ...copy.facts, ...copy.facts];
   return (
     <section className="my-6 py-6 md:my-10 md:py-10">
       {/* лента обрезается по вертикальным линиям рамки (5% от краёв, как FrameLines); py — запас под хвосты букв g, y, p */}
-      <div className="mx-[5%] overflow-hidden py-[0.15em] text-[clamp(20px,2.4vw,32px)] motion-reduce:hidden">
-        {/* с движением: лента; останавливается под курсором */}
+      <div className="-my-[0.35em] mx-[5%] overflow-hidden py-[0.5em] text-[clamp(20px,2.4vw,32px)] motion-reduce:hidden">
+        {/* с движением: лента; под курсором замедляется и едет за мышью */}
         <div
-          className="tools-marquee marquee-hover-pause flex w-max"
+          ref={track}
+          className="tools-marquee relative flex w-max"
           style={{ "--marquee-duration": `${MOTION.marquee}s` } as CSSProperties}
         >
           {reel.map((f, i) => (
             <span key={i} aria-hidden={i >= copy.facts.length || undefined} className={`${FACT} flex items-center`}>
-              {f}
+              <span className="sr-only">{f}</span>
+              <span aria-hidden className="whitespace-pre">
+                {Array.from(f).map((ch, k) => (
+                  <span key={k} data-mq className="inline-block transition-colors duration-200">{ch}</span>
+                ))}
+              </span>
               <span className="px-8 text-accent">·</span>
             </span>
           ))}

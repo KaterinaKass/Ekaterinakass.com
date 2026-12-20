@@ -223,11 +223,6 @@ html.font-neue .font-wide {
   .tools-marquee { animation: none; }
 }
 
-/* Лента фактов на странице About: останавливается под курсором (как у оригинала, reference/sarottofabio-about) */
-.marquee-hover-pause:hover {
-  animation-play-state: paused;
-}
-
 /* облачко-подсказка под полем формы: короткий подъём, как у появления полей */
 @keyframes cf-tip-in {
   from {
