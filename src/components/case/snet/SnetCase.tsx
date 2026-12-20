@@ -14,7 +14,7 @@ import { SignDemo } from "./SignDemo";
 const DIR = "/images/cases/snet/";
 const URL = "https://www.spuerkeess.lu/en/professionals/s-net-business/";
 
-const TILE = "relative overflow-hidden rounded-[20px] md:rounded-[28px]";
+const TILE = "relative overflow-hidden rounded-[4px] md:rounded-[6px]";
 const PAD = "p-6 md:p-10 lg:p-12";
 
 /** Видео на всю плитку: сначала заставка, файл грузится за экран до появления, играет только пока виден. При reduced motion — заставка. */
@@ -42,10 +42,10 @@ function TileVideo({ name, alt, position = "center", priority = false, sizes }: 
 
   return (
     <>
-      <Image src={`${DIR}${name}-poster.jpg`} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" style={{ objectPosition: position }} />
+      <Image src={`${DIR}${name}-v2-poster.jpg`} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" style={{ objectPosition: position }} />
       <video
         ref={ref}
-        src={load ? `${DIR}${name}.mp4` : undefined}
+        src={load ? `${DIR}${name}-v2.mp4` : undefined}
         muted
         loop
         playsInline
@@ -93,12 +93,14 @@ const LIGHT = [
 
 function IconTile({ name, label, dark }: { name: string; label: string; dark: boolean }) {
   return (
-    <figure className={`rv group relative aspect-square overflow-hidden rounded-[16px] md:rounded-[28px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
+    <figure className={`group relative aspect-square overflow-hidden rounded-[3px] md:rounded-[4px] ${dark ? "bg-[#0b1017] text-white" : "bg-[#f1f4f8] text-[#003060]"}`}>
       <Image
-        src={`${DIR}icon-${name}-v2.webp`}
+        src={`${DIR}icon-${name}-v3.webp`}
         alt={`3D icon: ${label}`}
         fill
-        sizes="(min-width: 1024px) 23vw, 46vw"
+        // без ленивой загрузки и без обработки на сервере: плитка не должна оставаться пустой
+        unoptimized
+        loading="eager"
         className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.06]"
       />
       <Logo className="absolute bottom-[6%] left-1/2 h-auto w-[34%] -translate-x-1/2 md:w-[28%]" />
@@ -185,8 +187,8 @@ export function SnetCase() {
         <div className={`${TILE} aspect-square bg-[#8fdab6]`}>
           <TileVideo name="close" alt="Close view of the payment orders on a laptop" sizes={HALF} />
         </div>
-        <div className={`${TILE} aspect-square bg-[#f4f7fa]`}>
-          <TileVideo name="spin" alt="A laptop with the access rights screen turning around" sizes={HALF} />
+        <div className={`${TILE} aspect-square bg-[#DE0000]`}>
+          <TileVideo name="access" alt="Giving Anna the right to sign: switch it on, save, undo" sizes={HALF} />
         </div>
 
         {/* живые компоненты */}
@@ -198,7 +200,7 @@ export function SnetCase() {
           <ol className="mt-8 grid gap-y-3 md:mt-12 md:grid-cols-4 md:gap-y-12">
             {FLOW.map((step, i) => (
               <li key={step} className="rv flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-0">
-                <span className={`flex min-h-[64px] w-full items-center rounded-2xl px-5 text-[16px] leading-[1.35] md:min-h-[92px] md:w-auto md:flex-1 lg:text-[18px] ${i === 0 || i === FLOW.length - 1 ? "bg-[#8fdab6] text-[#003060]" : "bg-white/10"}`}>{step}</span>
+                <span className={`flex min-h-[64px] w-full items-center rounded-[4px] px-5 text-[16px] leading-[1.35] md:min-h-[92px] md:w-auto md:flex-1 lg:text-[18px] ${i === 0 || i === FLOW.length - 1 ? "bg-[#8fdab6] text-[#003060]" : "bg-white/10"}`}>{step}</span>
                 {i < FLOW.length - 1 && (
                   <svg viewBox="0 0 40 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="w-8 shrink-0 text-white/60 max-md:ml-5 max-md:h-8 max-md:rotate-90 md:mx-2 lg:mx-3 lg:w-10">
                     <path d="M1 6h37m-5-5 5 5-5 5" />
@@ -211,18 +213,18 @@ export function SnetCase() {
 
         {/* экраны */}
         <div className={`${TILE} bg-[#DE0000] p-4 md:col-span-2 md:p-14 lg:p-20`}>
-          <Image src={`${DIR}screen-main.webp`} alt="Payment orders: three orders wait for a signature, with signatures, status and balance" width={2880} height={1800} sizes="(min-width: 768px) 86vw, 92vw" className="rv h-auto w-full rounded-[8px] md:rounded-[20px]" />
+          <Image src={`${DIR}screen-main-v2.webp`} alt="Payment orders: three orders wait for a signature, with signatures, status and balance" width={2880} height={1800} sizes="(min-width: 768px) 86vw, 92vw" className="rv h-auto w-full rounded-[2px] md:rounded-[4px]" />
         </div>
         <div className={`${TILE} bg-white pt-8 pl-6 md:pt-14 md:pl-14`}>
           <h2 className="rv max-w-[440px] pr-6 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] text-[#003060] md:text-[32px]">One wrong line does not block the file</h2>
-          <div className="rv relative mt-8 aspect-[5/4] overflow-hidden rounded-tl-[16px] border-t border-l border-[#d5dee8] md:mt-10 md:rounded-tl-[22px]">
-            <Image src={`${DIR}screen-imports.webp`} alt="Import of 14 transfers with one IBAN to fix" fill sizes="(min-width: 768px) 75vw, 140vw" className="object-cover object-left-top" />
+          <div className="rv relative mt-8 aspect-[5/4] overflow-hidden rounded-tl-[2px] border-t border-l border-[#d5dee8] md:mt-10 md:rounded-tl-[4px]">
+            <Image src={`${DIR}screen-imports-v2.webp`} alt="Import of 14 transfers with one IBAN to fix" fill sizes="(min-width: 768px) 75vw, 140vw" className="object-cover object-left-top" />
           </div>
         </div>
         <div className={`${TILE} bg-[#003060] pt-8 pl-6 md:pt-14 md:pl-14`}>
           <h2 className="rv max-w-[440px] pr-6 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] text-white md:text-[32px]">Who can see, enter and sign, in one table</h2>
-          <div className="rv relative mt-8 aspect-[5/4] overflow-hidden rounded-tl-[16px] md:mt-10 md:rounded-tl-[22px]">
-            <Image src={`${DIR}screen-acc.webp`} alt="Access rights of five people and the signature rules" fill sizes="(min-width: 768px) 75vw, 140vw" className="object-cover object-left-top" />
+          <div className="rv relative mt-8 aspect-[5/4] overflow-hidden rounded-tl-[2px] md:mt-10 md:rounded-tl-[4px]">
+            <Image src={`${DIR}screen-acc-v2.webp`} alt="Access rights of five people and the signature rules" fill sizes="(min-width: 768px) 75vw, 140vw" className="object-cover object-left-top" />
           </div>
         </div>
 

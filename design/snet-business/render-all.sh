@@ -6,4 +6,4 @@ node render.js icon ten,candles,bitcoin,coins,safe,analytics,cash,lock,plane,qr,
 node render.js video monitor 1920 1080 14 24 0.19
 node render.js video open 1920 1080 9 24
 node render.js video close 1080 1080 9 20
-node render.js video spin 1080 1080 10 24
+node demo.js
