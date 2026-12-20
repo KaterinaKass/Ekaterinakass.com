@@ -520,7 +520,7 @@ function Skill({ label, interactive, register }: { label: string; interactive: b
       }}
       {...attributes}
       {...listeners}
-      className={`${PILL} touch-none will-change-transform ${interactive ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
+      className={`${PILL} grow justify-center touch-none will-change-transform ${interactive ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
       style={{ opacity: isDragging ? MOTION.skills.ghostOpacity : 1 }}
     >
       {label}
@@ -550,7 +550,7 @@ function SkillsTile({ className }: { className: string }) {
   const lastSwap = useRef({ x: -Infinity, y: -Infinity });
   const list = useRef<HTMLUListElement>(null);
 
-  // телефон: теги расставляются так, чтобы строки заполнялись плотно, без пустот справа (packRows).
+  // теги расставляются так, чтобы строки заполнялись плотно, без пустот справа (packRows).
   // Пересчёт — при смене ширины плитки; порядок после перетаскивания пользователем не трогаем, пока ширина та же.
   useEffect(() => {
     const ul = list.current;
@@ -558,10 +558,14 @@ function SkillsTile({ className }: { className: string }) {
     let lastW = 0;
     const pack = () => {
       const w = ul.clientWidth;
-      if (!window.matchMedia(PACK_MQ).matches || !w || w === lastW || modeRef.current !== "sorted") return;
+      if (!w || w === lastW || modeRef.current !== "sorted") return;
       lastW = w;
       setItems((cur) => {
-        const widths = cur.map((l) => els.current.get(l)?.offsetWidth ?? 0);
+        // плашки растянуты до края строки, поэтому для раскладки меряем их собственную ширину без растяжки
+        const tags = cur.map((l) => els.current.get(l));
+        tags.forEach((el) => el && (el.style.flexGrow = "0"));
+        const widths = tags.map((el) => el?.offsetWidth ?? 0);
+        tags.forEach((el) => el && (el.style.flexGrow = ""));
         if (widths.some((x) => !x)) return cur;
         const next = packRows(widths, w, parseFloat(getComputedStyle(ul).columnGap) || 0).map((i) => cur[i]);
         return next.join() === cur.join() ? cur : next;
@@ -729,7 +733,7 @@ function SkillsTile({ className }: { className: string }) {
       >
         {/* теги сразу меняются местами в списке, поэтому сдвигать соседей не нужно */}
         <SortableContext items={items} strategy={() => null}>
-          <ul ref={list} className="flex flex-wrap gap-[10px] md:pr-10">
+          <ul ref={list} className={`flex flex-wrap gap-[10px] ${canHover || calm ? "" : "md:pr-10"}`}>
             {items.map((label) => (
               <Skill key={label} label={label} interactive={sorted} register={register} />
             ))}
@@ -747,8 +751,8 @@ function SkillsTile({ className }: { className: string }) {
 function ContrastSample({ ok, label, ratio }: { ok: boolean; label: string; ratio: string }) {
   return (
     <div
-      className={`flex flex-1 flex-col items-center gap-2 rounded-xl border bg-cream px-2 pt-3 pb-2.5 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-        ok ? "border-accent/50 group-hover:-translate-y-1 group-hover:scale-[1.04]" : "border-line/50"
+      className={`flex flex-1 flex-col items-center gap-2 rounded-xl border bg-cream px-2 pt-3 pb-2.5 ${
+        ok ? "border-accent/50" : "border-line/50"
       }`}
     >
       {/* пары цветов настоящие: светло-серый #c4bbb4 на фоне сайта (1.7:1) и тёмный текст сайта (13.9:1) */}
@@ -765,7 +769,7 @@ function ContrastSample({ ok, label, ratio }: { ok: boolean; label: string; rati
         </svg>
         {ratio}
       </span>
-      <span className="text-[12px] leading-none font-medium text-muted">{label}</span>
+      <span className="text-center text-[12px] leading-none font-medium text-muted">{label}</span>
     </div>
   );
 }
